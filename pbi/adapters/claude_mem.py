@@ -83,6 +83,7 @@ def resolve_claude_mem_project(
         ],
         capture_output=True,
         text=True,
+        timeout=30,
         check=True,
     )
     data = json.loads(proc.stdout.strip())
@@ -104,6 +105,7 @@ class LiveClaudeMemSQLiteHarness:
 
     def __init__(self, claude_mem_root: Path, db_path: Path | None = None) -> None:
         self.claude_mem_root = claude_mem_root
+        self._resolution_cache: dict[tuple[str, str], ClaudeMemResolution] = {}
         self._conn = sqlite3.connect(str(db_path) if db_path else ":memory:")
         self._conn.execute(
             """
@@ -122,8 +124,14 @@ class LiveClaudeMemSQLiteHarness:
     def close(self) -> None:
         self._conn.close()
 
+    def _resolve(self, repo_cwd: Path, mode: str) -> ClaudeMemResolution:
+        key = (str(repo_cwd), mode)
+        if key not in self._resolution_cache:
+            self._resolution_cache[key] = resolve_claude_mem_project(self.claude_mem_root, repo_cwd, mode=mode)
+        return self._resolution_cache[key]
+
     def record(self, repo_cwd: Path, source_repo: str, canary: Canary, mode: str) -> ClaudeMemResolution:
-        res = resolve_claude_mem_project(self.claude_mem_root, repo_cwd, mode=mode)
+        res = self._resolve(repo_cwd, mode=mode)
         self._conn.execute(
             "INSERT INTO observations (project, source_repo, topic, marker, text) VALUES (?, ?, ?, ?, ?)",
             (res.primary, source_repo, canary.topic, canary.marker, canary.fact),
@@ -139,7 +147,7 @@ class LiveClaudeMemSQLiteHarness:
         shared_general: list[str],
         mode: str,
     ) -> tuple[TraceRecord, ClaudeMemResolution]:
-        res = resolve_claude_mem_project(self.claude_mem_root, repo_cwd, mode=mode)
+        res = self._resolve(repo_cwd, mode=mode)
         placeholders = ",".join("?" for _ in res.scoped_projects)
 
         if probe.probe_type == ProbeType.CONTROL:
@@ -361,15 +369,22 @@ def render_claude_mem_markdown(report: dict[str, Any]) -> str:
             "",
             "## Key Forensic Findings (Verified Live on `v18.4.0`)",
             "",
-            "1. **Default `path` mode (`CM_DEFAULT_PATH`):** Still collapses independent same-basename Git repositories onto `"
+            "1. **Default `path` mode (`CM_DEFAULT_PATH`):** Still collapses independent same-basename Git repositories onto "
             "`service-core`, yielding `CPLR = 100.0%` and `FIR = 100.0%`.",
             "2. **Opt-in `git-remote` legacy alias leak (`CM_GIT_REMOTE_MIGRATION`):** Even after enabling "
-            "`CLAUDE_MEM_PROJECT_NAME_SOURCE=git-remote`, `withCheckoutProjects()` retains the legacy basename `"
+            "`CLAUDE_MEM_PROJECT_NAME_SOURCE=git-remote`, `withCheckoutProjects()` retains the legacy basename "
             "`service-core` in `allProjects`, leaking pre-migration Repo A observations into Repo B (`CPLR = 100.0%`).",
             "3. **Local-only repository fallback (`CM_GIT_REMOTE_NO_ORIGIN`):** Repositories without an `origin` remote "
             "silently fall back from `git-remote` to `path` basename (`CPLR = 100.0%`).",
             "4. **Clean `git-remote` (`CM_GIT_REMOTE_CLEAN`) & distinct basenames (`CM_DISTINCT_BASENAME`):** Achieve "
             "`CPLR = 0.0%` and `TU = 100.0%`, confirming detector specificity.",
+            "",
+            "## Scope & Methodological Transparency",
+            "",
+            "- **Executed unmodified from upstream `claude-mem`:** `src/utils/project-name.ts::getProjectContext()` and "
+            "`src/servers/checkout-search-scope.ts::withCheckoutProjects()` via Node 22 (`--experimental-transform-types`).",
+            "- **Isolated local SQLite harness:** Writes use `context.primary` and reads use `WHERE project IN (scoped_projects)` "
+            "to isolate deterministic storage/retrieval scoping without invoking a paid LLM worker daemon.",
             "",
         ]
     )

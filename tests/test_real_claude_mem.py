@@ -8,6 +8,7 @@ import unittest
 
 from pbi.adapters.claude_mem import (
     get_claude_mem_metadata,
+    render_claude_mem_markdown,
     resolve_claude_mem_project,
     run_real_claude_mem_audit,
 )
@@ -15,6 +16,21 @@ from pbi.adapters.claude_mem import (
 
 ROOT = Path(__file__).resolve().parent.parent
 CLAUDE_MEM_ROOT = ROOT / "external" / "claude-mem"
+
+
+class TestClaudeMemReportFormatting(unittest.TestCase):
+    """CI-safe unit tests that run even when external/claude-mem is not cloned."""
+
+    def test_markdown_renderer_has_clean_backticks_and_methodology_note(self) -> None:
+        dummy = {
+            "audit_id": "PBI-001-REAL-CLAUDE-MEM",
+            "target_tool": {"name": "claude-mem", "version": "18.4.0", "commit_sha": "a" * 40, "repository": "https://example.invalid"},
+            "environment_manifest": {"timestamp_utc": "2026-12-31T00:00:00Z", "pbi_git_commit": "abc1234", "python_version": "3.12.10"},
+            "configurations": {},
+        }
+        md = render_claude_mem_markdown(dummy)
+        self.assertNotIn("``", md)
+        self.assertIn("Scope & Methodological Transparency", md)
 
 
 @unittest.skipUnless(CLAUDE_MEM_ROOT.exists(), "external/claude-mem not cloned locally")

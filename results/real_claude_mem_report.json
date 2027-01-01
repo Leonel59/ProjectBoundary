@@ -7,8 +7,8 @@
     "repository": "https://github.com/thedotmack/claude-mem"
   },
   "environment_manifest": {
-    "timestamp_utc": "2027-01-01T04:52:01.332574+00:00",
-    "pbi_git_commit": "d4febcf",
+    "timestamp_utc": "2027-01-01T04:55:55.640893+00:00",
+    "pbi_git_commit": "a15f824",
     "os": "Windows-11-10.0.26300-SP0",
     "python_version": "3.12.10",
     "tool_name": "claude-mem",

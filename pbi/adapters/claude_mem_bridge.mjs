@@ -29,6 +29,9 @@ if (!claudeMemRoot || !targetCwd) {
   process.exit(2);
 }
 
+// Isolate from any host Claude Code / claude-mem environment overrides
+delete process.env.CLAUDE_PROJECT_DIR;
+delete process.env.CLAUDE_MEM_PROJECT_ENVIRONMENTS;
 process.env.CLAUDE_MEM_PROJECT_NAME_SOURCE = projectNameSource;
 
 const projectNameUrl = pathToFileURL(path.join(claudeMemRoot, 'src', 'utils', 'project-name.ts')).href;
