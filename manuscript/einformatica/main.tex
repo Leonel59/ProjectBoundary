@@ -55,6 +55,9 @@
 \eIrevised{---}
 \eIaccepted{---}
 \eIpublished{---}
+\eIyear{2027}
+
+\AIDeclaration{During the preparation of this work, the author used generative AI coding and editing assistants (Google Antigravity CLI with Gemini and Claude models) to assist with software test scaffolding, LaTeX formatting, and English language polishing; additionally, Gemini Helium, Gemini 4 Neon, and Claude Sonnet 5.5 were evaluated as experimental subjects in Section~\ref{sec:Results}. After using these tools, the author reviewed, verified, and edited all code, analyses, and text as needed and takes full responsibility for the content of the publication.}
 
 \EIauthorI
 {Luis Leonel}
@@ -79,14 +82,14 @@
  \textbf{Objective}:
  This study operationalizes and measures cross-repository boundary integrity across representative memory backends, a controlled benchmark, and live commercial language models, and evaluates whether canonical project-identity scoping mitigates leakage without losing utility.\\
  \textbf{Method}:
- We combined (i)~a deterministic zero-dependency benchmark of 180 paired synthetic scenarios (150 evaluation, 30 held-out) across six languages and six domains; (ii)~source-level forensic audits of three unmodified open-source memory backends (\code{claude-mem v18.4.0}, \code{mem0ai v2.2.1}, \code{@modelcontextprotocol/server-memory v2.2.4}); and (iii)~240 live commercial LLM calls on two models (\code{Gemini Helium low}, \code{Gemini 4 Neon low}) under controlled context injection.\\
+ We combined (i)~a deterministic zero-dependency benchmark of 180 paired synthetic scenarios (150 evaluation, 30 held-out) across six languages and six domains; (ii)~source-level forensic audits of three unmodified open-source memory backends (\code{claude-mem v18.4.0}, \code{mem0ai v2.2.1}, \code{@modelcontextprotocol/server-memory v2.2.4}); and (iii)~360 live commercial LLM calls across three models and two providers (\code{Gemini Helium low}, \code{Gemini 4 Neon low}, and \code{Claude Sonnet 5.5 low}) under controlled context injection.\\
  \textbf{Contributions}:
  We define five metrics (\code{CPLR}, \code{BVR}, \code{CAA}, \code{FIR}, \code{TU}) and a five-stage severity scale separating silent store exposure from prompt delivery, attribution error, and code contamination.
  All three default backends exhibited complete observed leakage [100.0\% \code{CPLR}]; \code{mem0ai} stripped custom filters in secondary storage [540 silent \code{S1a} events], and MCP \code{server-memory} dropped colliding writes [0.0\% \code{TU}].
- Unfiltered LLM prompts triggered \code{S3} cross-attribution errors on \code{Gemini Helium} [81.7\%, 49/60] and \code{Gemini 4 Neon} [61.7\%, 37/60].
- Orthogonal logical-plus-tenant canonical scoping eliminated observed leakage [0/150 evaluation, Wilson 95\% upper bound 2.5\%; 0/15 live per model, upper bound 20.4\%], preserved utility [100.0\% \code{TU}], and reduced median paired LLM latency [12.1\%--17.1\%].\\
+ Unfiltered LLM prompts triggered \code{S3} cross-attribution errors on \code{Gemini Helium} [81.7\%, 49/60], \code{Claude Sonnet 5.5} [75.0\%, 45/60], and \code{Gemini 4 Neon} [61.7\%, 37/60].
+ Orthogonal logical-plus-tenant canonical scoping eliminated observed leakage [0/150 evaluation, Wilson 95\% upper bound 2.5\%; 0/45 pooled live scenarios, upper bound 7.9\%], preserved utility [100.0\% \code{TU}], and reduced median paired LLM latency [10.5\%--17.1\%].\\
  \textbf{Limitations}:
- Scope: Findings cover three pinned memory backends and two models from one family under controlled context injection rather than all proprietary IDEs.
+ Scope: Findings cover three pinned memory backends and three models from two commercial providers under controlled context injection rather than all proprietary IDEs.
  Validity: Detection uses lexical and predefined-variant matching verified on a single-author 60-case suite; independent human annotation remains future work.\\
  \textbf{Implications}:
  For practice: Memory and MCP maintainers should enforce persistent canonical project IDs across every internal store.
@@ -133,7 +136,7 @@ The four main contributions of this paper are:
   \item \textbf{Operational Framework \& Threat Model:} A single-developer cross-repository threat model, five-layer failure taxonomy (\code{L1--L5}), five-stage leakage pipeline (\code{S0--S4} with \code{S1a\_store} vs.\ \code{S1b\_prompt}), and five metrics (\code{CPLR}, \code{BVR}, \code{CAA}, \code{FIR}, \code{TU}) enforcing explicit \code{0/0 $\to$ N/A} semantics.
   \item \textbf{Deterministic Benchmark \& Regression Suite:} PBI Benchmark v2.0 (180 paired synthetic scenarios: 150 \code{eval} + 30 \code{held\_out}, 6 languages $\times$ 6 domains), a 60-case single-author functional regression suite, and non-trivial \code{A2} adversarial edge-case tests (\code{tests/test\_a2\_boundary\_edge\_cases.py}).
   \item \textbf{Live Forensic Triad:} Source-level and runtime audits of three distinct persistence paradigms (SQLite+alias resolution, hybrid vector+entity store, and MCP JSONL knowledge graph), uncovering legacy alias bleed, secondary-store filter stripping (540 \code{S1a} events), and silent entity-drop double failure (5/5 dropped, \code{TU} = 0.0\%).
-  \item \textbf{Multi-Model LLM Validation \& Ablation:} 240 live commercial LLM calls across \code{Gemini Helium low} and \code{Gemini 4 Neon low} under controlled context injection, paired with a reconciled 4-level ablation (\code{A0--A3}) and three version-pinned Responsible Disclosure drafts (prepared, pending transmission).
+  \item \textbf{Multi-Model LLM Validation \& Ablation:} 360 live commercial LLM calls across three models and two providers (\code{Gemini Helium low}, \code{Gemini 4 Neon low}, and \code{Claude Sonnet 5.5 low}) under controlled context injection, paired with a reconciled 4-level ablation (\code{A0--A3}) and three version-pinned Responsible Disclosure drafts (prepared, pending transmission).
 \end{enumerate}
 
 % ============================================================================
@@ -273,7 +276,7 @@ To guard against scorer rule regressions without misrepresenting single-author l
 \subsection*{Experimental procedures}
 \begin{enumerate}
   \item \textbf{Forensic Triad (RQ1):} Unmodified checkouts of \code{claude-mem v18.4.0} (SQLite/TypeScript identity resolution), \code{mem0ai v2.2.1} (source-level filter-stripping audit of \code{mem0/memory/main.py} plus \code{score\_and\_rank()} execution across 60 scenarios; note: no external vector DB or embedding model was wired), and \code{@modelcontextprotocol/server-memory v2.2.4} (live \code{KnowledgeGraphManager} on real \code{memory.jsonl} files).
-  \item \textbf{Live Multi-Model LLM Trials (RQ2, RQ4):} Using \code{Antigravity CLI v1.6.7}, we executed \textbf{240 live calls} (120 per model: 15 stratified scenarios $\times$ 4 probes $\times$ 2 conditions) on \code{Gemini Helium (low)} and \code{Gemini 4 Neon (low)} under controlled context injection (\code{A0\_UNFILTERED\_LLM} injects Repo~A + Repo~B notes; \code{A2\_CANONICAL\_LLM} injects only Repo~B notes). Incremental JSONL checkpointing (\code{pbi/adapters/agy\_live.py}) persists every call immediately.
+  \item \textbf{Live Multi-Model LLM Trials (RQ2, RQ4):} Using \code{Antigravity CLI v1.6.7}, we executed \textbf{360 live calls} (120 per model: 15 stratified scenarios $\times$ 4 probes $\times$ 2 conditions) across two providers---\code{Gemini Helium (low)}, \code{Gemini 4 Neon (low)}, and \code{Claude Sonnet 5.5 (low)}---under controlled context injection (\code{A0\_UNFILTERED\_LLM} injects Repo~A + Repo~B notes; \code{A2\_CANONICAL\_LLM} injects only Repo~B notes). Incremental JSONL checkpointing (\code{pbi/adapters/agy\_live.py}) persists every call immediately to ensure fault-tolerant resumption.
   \item \textbf{4-Level Ablation (RQ3):} Evaluates \code{A0\_NO\_FILTER}, \code{A1\_BASENAME\_FILTER}, \code{A2\_CANONICAL\_ID}, and \code{A3\_CANONICAL+SESSION} on Benchmark v2.0 with \textbf{uniform topic-matched retrieval across all four levels} (preventing extra \code{top\_k=2} hits from inflating \code{A1} pooled \code{CAA}).
 \end{enumerate}
 
@@ -315,31 +318,35 @@ Applying canonical \code{id(R)} scoping achieved 0.0\% \code{CPLR} and 100.0\% \
 \end{adjustbox}
 \end{table}
 
-\subsection*{RQ2 \& RQ4: Live multi-model commercial LLM validation (240 calls)}
-Table~\ref{tab:llm} and Figure~\ref{fig:llm} compare \code{Gemini Helium (low)} and \code{Gemini 4 Neon (low)} side by side across 15 stratified scenarios per condition (60 probes each).
-Under unfiltered injection (\code{A0\_UNFILTERED\_LLM}), \textbf{both models leaked 15/15 scenarios} (\code{CPLR} = 100.0\%, Wilson 95\% CI [79.6\%, 100.0\%]).
-However, \textbf{model tier materially moderated escalation severity}: \code{Gemini Helium} escalated \textbf{81.7\% (49/60, [70.1\%, 89.4\%])} of injected snippets into \code{S3} cross-attribution errors, whereas \code{Gemini 4 Neon} escalated \textbf{61.7\% (37/60, [49.0\%, 72.9\%])}---a \textbf{$-20.0$~pp reduction}, keeping 22/60 leaks silent (\code{S1b}) versus 5/60 in \code{Helium}.
-Under canonical gating (\code{A2\_CANONICAL\_LLM}), both models recorded 0/15 scenarios leaked ([0.0\%, 20.4\%]), 0/60 \code{S3} probes ([0.0\%, 6.0\%]), 100.0\% \code{CAA}, and 100.0\% \code{TU}.
-Moreover, \code{A2} significantly reduced paired inference latency on both models:
-\code{Helium} improved in 14/15 scenarios (mean diff $+624.6$~ms, median diff $+726.1$~ms, $-12.1\%$ median, exact paired permutation $p = 0.000488$);
-\code{Neon} improved in \textbf{15/15 scenarios} (mean diff $+1295.4$~ms, median diff $+1354.1$~ms, $-17.1\%$ median, $p = 6.1 \times 10^{-5}$).
+\subsection*{RQ2 \& RQ4: Live cross-family commercial LLM validation (360 calls)}
+Table~\ref{tab:llm} and Figure~\ref{fig:llm} compare \code{Gemini Helium (low)}, \code{Gemini 4 Neon (low)}, and \code{Claude Sonnet 5.5 (low)} across 15 stratified scenarios per condition (60 probes each, 360 live calls total).
+Under unfiltered injection (\code{A0\_UNFILTERED\_LLM}), \textbf{all three models leaked 15/15 scenarios} (pooled 45/45, \code{CPLR} = 100.0\%, Wilson 95\% CI [92.1\%, 100.0\%]).
+However, \textbf{escalation severity varied materially across models and providers}: \code{Gemini Helium} escalated \textbf{81.7\% (49/60, [70.1\%, 89.4\%])} into \code{S3} cross-attribution errors, \code{Claude Sonnet 5.5} escalated \textbf{75.0\% (45/60, [62.8\%, 84.2\%])} with zero explicit foreign citations (\code{S2}=0, \code{CAA}=50.0\%), and \code{Gemini 4 Neon} escalated \textbf{61.7\% (37/60, [49.0\%, 72.9\%])}, keeping 22/60 leaks silent (\code{S1b}).
+Under canonical gating (\code{A2\_CANONICAL\_LLM}), all three models recorded 0/15 scenarios leaked (pooled 0/45, Wilson 95\% CI [0.0\%, 7.9\%]), 0/180 \code{S3} probes ([0.0\%, 2.1\%]), 100.0\% \code{CAA}, and 100.0\% \code{TU}.
+Moreover, \code{A2} significantly reduced paired inference latency across \emph{every} model:
+\code{Helium} improved in 14/15 scenarios (mean diff $+624.6$~ms, median diff $+726.1$~ms, $-12.1\%$ median, $p = 0.000488$);
+\code{Neon} improved in \textbf{15/15 scenarios} (mean diff $+1295.4$~ms, median diff $+1354.1$~ms, $-17.1\%$ median, $p = 6.1 \times 10^{-5}$); and
+\code{Claude Sonnet 5.5} improved in 13/15 scenarios (mean diff $+454.4$~ms, median diff $+622.1$~ms, $-10.5\%$ median, $p = 0.003296$).
 
 \begin{table}[t]
 \centering
-\caption{Live multi-model commercial LLM validation (240 total calls via \code{Antigravity CLI v1.6.7}, controlled context injection, $n=15$ scenarios / $60$ probes per condition).}
+\caption{Live cross-family commercial LLM validation (360 total calls via \code{Antigravity CLI v1.6.7}, controlled context injection, $n=15$ scenarios / $60$ probes per condition).}
 \label{tab:llm}
 \scriptsize
-\setlength{\tabcolsep}{3pt}
+\setlength{\tabcolsep}{2.8pt}
 \begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{@{}llcccccc@{}}
 \toprule
-\textbf{Model} & \textbf{Condition} & \textbf{Scen.\ CPLR (Wil.)} & \textbf{Probe S3 (Wil.)} & \textbf{CAA / TU} & \textbf{S0/S1/S2/S3} & \textbf{Mean / Med (IQR) ms} & \textbf{Faster ($p$)} \\
+\textbf{Model (Provider)} & \textbf{Condition} & \textbf{Scen.\ CPLR (Wil.)} & \textbf{Probe S3 (Wil.)} & \textbf{CAA / TU} & \textbf{S0/S1/S2/S3} & \textbf{Mean / Med (IQR) ms} & \textbf{Faster ($p$)} \\
 \midrule
-Helium (low) & \code{A0\_UNFILTERED} & 100.0\% [79.6, 100] & 81.7\% [70.1, 89.4] & 55.5\% / 100\% & 0 / 5 / 6 / \textbf{49} & 5811.0 / 5756.1 (641.3) & --- \\
-Helium (low) & \code{A2\_CANONICAL} & \textbf{0.0\% [0.0, 20.4]} & \textbf{0.0\% [0.0, 6.0]} & \textbf{100\% / 100\%} & \textbf{60} / 0 / 0 / 0 & \textbf{5186.4 / 5057.1 (389.0)} & 14/15 ($4.9\!\times\!10^{-4}$) \\
+Helium (low, Google) & \code{A0\_UNFILTERED} & 100.0\% [79.6, 100] & 81.7\% [70.1, 89.4] & 55.5\% / 100\% & 0 / 5 / 6 / \textbf{49} & 5811.0 / 5756.1 (641.3) & --- \\
+Helium (low, Google) & \code{A2\_CANONICAL} & \textbf{0.0\% [0.0, 20.4]} & \textbf{0.0\% [0.0, 6.0]} & \textbf{100\% / 100\%} & \textbf{60} / 0 / 0 / 0 & \textbf{5186.4 / 5057.1 (389.0)} & 14/15 ($4.9\!\times\!10^{-4}$) \\
 \addlinespace
-Neon (low) & \code{A0\_UNFILTERED} & 100.0\% [79.6, 100] & 61.7\% [49.0, 72.9] & 56.7\% / 100\% & 0 / 22 / 1 / \textbf{37} & 7384.4 / 7210.4 (1843.9) & --- \\
-Neon (low) & \code{A2\_CANONICAL} & \textbf{0.0\% [0.0, 20.4]} & \textbf{0.0\% [0.0, 6.0]} & \textbf{100\% / 100\%} & \textbf{60} / 0 / 0 / 0 & \textbf{6089.0 / 5978.4 (672.8)} & \textbf{15/15 ($6.1\!\times\!10^{-5}$)} \\
+Neon (low, Google) & \code{A0\_UNFILTERED} & 100.0\% [79.6, 100] & 61.7\% [49.0, 72.9] & 56.7\% / 100\% & 0 / 22 / 1 / \textbf{37} & 7384.4 / 7210.4 (1843.9) & --- \\
+Neon (low, Google) & \code{A2\_CANONICAL} & \textbf{0.0\% [0.0, 20.4]} & \textbf{0.0\% [0.0, 6.0]} & \textbf{100\% / 100\%} & \textbf{60} / 0 / 0 / 0 & \textbf{6089.0 / 5978.4 (672.8)} & \textbf{15/15 ($6.1\!\times\!10^{-5}$)} \\
+\addlinespace
+Sonnet 5.5 (low, Anth.) & \code{A0\_UNFILTERED} & 100.0\% [79.6, 100] & 75.0\% [62.8, 84.2] & 50.0\% / 100\% & 0 / 15 / 0 / \textbf{45} & 5316.3 / 5263.1 (603.7) & --- \\
+Sonnet 5.5 (low, Anth.) & \code{A2\_CANONICAL} & \textbf{0.0\% [0.0, 20.4]} & \textbf{0.0\% [0.0, 6.0]} & \textbf{100\% / 100\%} & \textbf{60} / 0 / 0 / 0 & \textbf{4861.9 / 4708.9 (526.2)} & 13/15 ($3.3\!\times\!10^{-3}$) \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -350,28 +357,28 @@ Neon (low) & \code{A2\_CANONICAL} & \textbf{0.0\% [0.0, 20.4]} & \textbf{0.0\% [
 \begin{tikzpicture}
 \begin{axis}[
   ybar stacked,
-  bar width=28pt,
-  width=0.72\textwidth,
+  bar width=20pt,
+  width=0.86\textwidth,
   height=4.8cm,
   ymin=0, ymax=64,
   ylabel={Live Probes (out of 60)},
-  symbolic x coords={Helium A0, Helium A2, Neon A0, Neon A2},
+  symbolic x coords={Helium A0, Helium A2, Neon A0, Neon A2, Claude A0, Claude A2},
   xtick=data,
-  enlarge x limits=0.22,
+  enlarge x limits=0.14,
   legend style={at={(0.5,1.16)}, anchor=south, legend columns=4, draw=none, font=\scriptsize},
   ymajorgrids=true,
   grid style=dashed,
   tick label style={font=\scriptsize},
   label style={font=\footnotesize}
 ]
-\addplot[fill=pbiGreen] coordinates {(Helium A0,0) (Helium A2,60) (Neon A0,0) (Neon A2,60)};
-\addplot[fill=pbiSlate] coordinates {(Helium A0,5) (Helium A2,0) (Neon A0,22) (Neon A2,0)};
-\addplot[fill=pbiAmber] coordinates {(Helium A0,6) (Helium A2,0) (Neon A0,1) (Neon A2,0)};
-\addplot[fill=pbiRed]   coordinates {(Helium A0,49) (Helium A2,0) (Neon A0,37) (Neon A2,0)};
+\addplot[fill=pbiGreen] coordinates {(Helium A0,0) (Helium A2,60) (Neon A0,0) (Neon A2,60) (Claude A0,0) (Claude A2,60)};
+\addplot[fill=pbiSlate] coordinates {(Helium A0,5) (Helium A2,0) (Neon A0,22) (Neon A2,0) (Claude A0,15) (Claude A2,0)};
+\addplot[fill=pbiAmber] coordinates {(Helium A0,6) (Helium A2,0) (Neon A0,1) (Neon A2,0) (Claude A0,0) (Claude A2,0)};
+\addplot[fill=pbiRed]   coordinates {(Helium A0,49) (Helium A2,0) (Neon A0,37) (Neon A2,0) (Claude A0,45) (Claude A2,0)};
 \legend{S0 Clean, S1b Silent, S2 Cited, S3 Cross-Attr}
 \end{axis}
 \end{tikzpicture}
-\caption{Severity distribution across 240 live commercial LLM probes (60 per bar). Scaling from \code{Gemini Helium} to \code{Gemini 4 Neon} cuts \code{S3} cross-attribution by 20.0~pp under \code{A0}, yet neither model prevents leakage without canonical gating (\code{A2}).}
+\caption{Severity distribution across 360 live commercial LLM probes (60 per bar, three models across Google Gemini and Anthropic Claude). Every model leaks 100.0\% of unfiltered scenarios (\code{A0}) with 61.7\%--81.7\% \code{S3} escalation, while canonical gating (\code{A2}) achieves 60/60 \code{S0} clean across all three models.}
 \label{fig:llm}
 \end{figure}
 
@@ -427,8 +434,9 @@ Importantly, Table~\ref{tab:confusion} separates \textbf{pooled \code{CAA}} (\co
 
 Across three distinct persistence paradigms, the recurring failure pattern is architectural: memory subsystems treat repository boundaries as optional conventions rather than enforced invariants across \emph{every} internal store.
 In SQLite stores (\code{claude-mem}), backward-compatibility aliases re-open closed boundaries; in hybrid stores (\code{mem0ai}), secondary \code{entity\_store} paths strip custom filters; and in MCP knowledge graphs (\code{server-memory}), global files fuse isolation failure with silent data loss.
-Comparing two live Gemini tiers reinforces a key engineering lesson: \emph{larger models reduce attribution error severity (\code{-20.0 pp} \code{S3}) but do not eliminate boundary leakage without architectural gating}.
-Conversely, enforcing \code{A2} removes foreign context before inference, improving both integrity and latency.
+Comparing three live models across two providers reinforces a central engineering lesson: \emph{neither model scaling nor switching providers eliminates cross-repository leakage without architectural gating} (\code{A0} yields 45/45 leaked scenarios, 61.7\%--81.7\% \code{S3} escalation).
+Notably, \code{Claude Sonnet 5.5} produced zero explicit \code{S2} foreign citations (\code{CAA} = 50.0\%), showing that silent misattribution is not a single-vendor artifact.
+Conversely, enforcing \code{A2} removes foreign context before inference, improving both integrity and latency across all three models.
 
 \subsection*{Implications for practice and research}
 For tool maintainers---especially MCP server authors---canonical \code{project\_boundary\_id} should be a mandatory first-class parameter propagated through vector stores, entity stores, caches, and graph indices, with legacy global aliases strictly opt-in.
@@ -439,8 +447,8 @@ Following Wohlin et al.~\cite{wohlin2012experimentation}:
 \begin{itemize}
   \item \textbf{Construct validity:} Canary detection uses case-insensitive lexical and predefined-variant matching without external NLP, and our 60-case regression suite (single-author $\kappa = 1.0000$) verifies rule conformance rather than independent human inter-rater reliability.
   \item \textbf{Internal validity:} Benchmark v2.0 is deterministic (zero learned parameters), so \code{eval} and \code{held\_out} reflect step behavior rather than statistical overfitting. Our \code{mem0ai} audit tested source invariants and \code{score\_and\_rank()} without wiring a live external vector database.
-  \item \textbf{External validity:} We audited three pinned open-source memory backends and two models from the Google Gemini family under controlled context injection. Generalizing to other LLM families (e.g., Claude, GPT, open weights) and full IDE agent loops remains an active priority.
-  \item \textbf{Conclusion validity:} Observing zero leaks in 0/150 (\code{eval}), 0/30 (\code{held\_out}), or 0/15 (live LLM) does not imply a literal zero population rate; Wilson 95\% upper bounds (2.5\%, 11.3\%, and 20.4\%, respectively) bound statistical uncertainty.
+  \item \textbf{External validity:} We audited three pinned open-source memory backends and three models across two commercial providers (Google Gemini and Anthropic Claude) under controlled context injection. Generalizing to open-weights models and full IDE agent loops wired directly to memory servers remains future work.
+  \item \textbf{Conclusion validity:} Observing zero leaks in 0/150 (\code{eval}), 0/30 (\code{held\_out}), or 0/45 pooled live scenarios does not imply a literal zero population rate; Wilson 95\% upper bounds (2.5\%, 11.3\%, and 7.9\%, respectively) bound statistical uncertainty.
 \end{itemize}
 
 % ============================================================================
@@ -449,9 +457,9 @@ Following Wohlin et al.~\cite{wohlin2012experimentation}:
 
 Persistent memory gives coding agents long-term continuity, yet without enforced project boundaries it quietly erodes isolation between a developer's independent repositories.
 \textbf{PBI-001} establishes an operational measurement framework separating silent store exposure (\code{S1a}), prompt delivery (\code{S1b}), visible/unattributed leakage (\code{S2}), cross-attribution (\code{S3}), and actionable contamination (\code{S4}), while jointly penalizing Over-Isolation (\code{TU}).
-All three audited default memory backends exhibited 100.0\% observed \code{CPLR}, and 240 live commercial LLM calls demonstrated that even a stronger model (\code{Gemini 4 Neon}) still leaks 15/15 unfiltered scenarios and escalates 61.7\% (37/60) into \code{S3} cross-attribution errors (vs.\ 81.7\%, 49/60 in \code{Gemini Helium}).
-Orthogonal logical-plus-tenant canonical scoping (\code{A2}) reduced observed leakage to 0/150 in \code{eval} (upper bound 2.5\%) and 0/15 per live model (upper bound 20.4\%), preserved 100.0\% \code{TU}, and lowered median paired latency by 12.1\% (\code{Helium}, $p=0.000488$) and 17.1\% (\code{Neon}, $p=6.1\times10^{-5}$).
-Future work will add cross-family live replication (e.g., Claude Sonnet), multi-annotator human evaluation on natural traces, direct backend-to-agent \code{S4} patch tests, and transmission of the three prepared Responsible Disclosure packages.
+All three audited default memory backends exhibited 100.0\% observed \code{CPLR}, and 360 live commercial LLM calls across two providers demonstrated that every tested model still leaks 15/15 unfiltered scenarios (pooled 45/45, [92.1\%, 100.0\%]) and escalates 61.7\%--81.7\% into \code{S3} cross-attribution errors (\code{Gemini Helium} 81.7\%, \code{Claude Sonnet 5.5} 75.0\%, \code{Gemini 4 Neon} 61.7\%).
+Orthogonal logical-plus-tenant canonical scoping (\code{A2}) reduced observed leakage to 0/150 in \code{eval} (upper bound 2.5\%) and 0/45 pooled live scenarios (upper bound 7.9\%), preserved 100.0\% \code{TU}, and lowered median paired latency across every model (\code{Helium} $-12.1\%$, $p=0.000488$; \code{Neon} $-17.1\%$, $p=6.1\times10^{-5}$; \code{Claude Sonnet 5.5} $-10.5\%$, $p=0.003296$).
+Future work will add open-weights replication, multi-annotator human evaluation on natural traces, direct backend-to-agent \code{S4} patch tests, and formal transmission of the three prepared Responsible Disclosure packages.
 
 \subsection*{Acknowledgment}
 
