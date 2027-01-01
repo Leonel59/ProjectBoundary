@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use Project Boundary Integrity (PBI-001) or the PBI Benchmark in your research, please cite it as below."
 title: "Project Boundary Integrity (PBI-001): Measuring Cross-Repository Context Leakage in AI Coding Agents"
-version: "1.0.0"
+version: "1.0.1"
 doi: "10.5281/zenodo.25859700"
 date-released: "2026-12-31"
 repository-code: "https://github.com/Leonel59/ProjectBoundary"
@@ -9,6 +9,7 @@ authors:
   - family-names: "Mejia Romero"
     given-names: "Luis Leonel"
     alias: "Leonel59"
+    orcid: "https://orcid.org/0009-0002-4199-7460"
 keywords:
   - ai-coding-agents
   - context-isolation

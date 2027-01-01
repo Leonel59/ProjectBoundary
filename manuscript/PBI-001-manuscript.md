@@ -1,6 +1,6 @@
 # Project Boundary Integrity (PBI-001): Measuring Cross-Repository Context Leakage in AI Coding Agents
 
-**Author:** Luis Leonel Mejia Romero (`Leonel59`)  
+**Author:** Luis Leonel Mejia Romero (`Leonel59`) · **ORCID:** [`0009-0002-4199-7460`](https://orcid.org/0009-0002-4199-7460)  
 **Artifact Identifier:** `PBI-001` · **Version:** `1.0.0` · **DOI:** [`10.5281/zenodo.25859700`](https://doi.org/10.5281/zenodo.25859700) · **Date:** December 31, 2026  
 **Repository:** `https://github.com/Leonel59/ProjectBoundary`  
 **Target Venues:** *IET Software* (Wiley/IET) · *Software Quality Journal* (Springer) · *Information and Software Technology* (Elsevier)  

@@ -56,9 +56,10 @@ class TestPhase5ReleaseAndManuscript(unittest.TestCase):
         for req in ("LICENSE", "CHANGELOG.md", ".zenodo.json", "CITATION.cff", "docs/08-release-v1-zenodo-checklist.md"):
             self.assertTrue((REPO_ROOT / req).exists(), f"Missing release file: {req}")
         zenodo = json.loads((REPO_ROOT / ".zenodo.json").read_text(encoding="utf-8"))
-        self.assertEqual(zenodo["version"], "1.0.0")
+        self.assertIn(zenodo["version"], ("1.0.0", "1.0.1"))
         self.assertEqual(zenodo["license"], "MIT")
         self.assertTrue(len(zenodo["creators"]) >= 1)
+        self.assertEqual(zenodo["creators"][0].get("orcid"), "0009-0002-4199-7460")
 
     def test_frozen_checksums_and_release_integrity_pass(self) -> None:
         errors = verify_release_v1.verify_checksums() + verify_release_v1.verify_release_integrity()

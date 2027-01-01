@@ -3,6 +3,15 @@
 All notable changes to **Project Boundary Integrity (`PBI-001`)** are documented in this file.
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1] — 2027-01-01
+
+### Changed — Author Metadata, Overleaf Publication Layout & Portal Polish
+- Recorded full author name (**Luis Leonel Mejia Romero**) and verified ORCID (`https://orcid.org/0009-0002-4199-7460`) across `CITATION.cff`, `.zenodo.json`, `LICENSE`, `README.md`, and the scientific manuscript.
+- Recorded immutable Zenodo DOI (`10.5281/zenodo.25859700`) across citations and manuscript metadata.
+- Added journal-grade Overleaf LaTeX package (`manuscript/overleaf/main.tex`, `manuscript/PBI-001-Overleaf.zip`) with `adjustbox` table fitting, breakable `\nolinkurl` paths, and 4 native TikZ/PGFPlots vector figures.
+- Enabled GitHub Pages (`.nojekyll`) and fixed mobile responsive layout + dark-surface inline code styling in `assets/styles.css`.
+- Added GitHub community standards (`SECURITY.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`) and updated `results/release_v1_checksums.sha256`.
+
 ## [1.0.0] — 2026-12-31
 
 ### Added — Research Specification & Brand Identity (Phase 0)
