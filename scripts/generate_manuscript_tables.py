@@ -75,6 +75,27 @@ def generate_tables() -> str:
         )
     lines.extend(["\\bottomrule", "\\end{tabular}", ""])
 
+    lines.extend(
+        [
+            "% --- Table: Explicit CAA and FIR Confusion Matrices (Eval n=150) ---",
+            "\\begin{tabular}{@{}lcccccc@{}}",
+            "\\toprule",
+            "\\textbf{Ablation Level} & \\textbf{True B $\\rightarrow$ B} & \\textbf{True A $\\rightarrow$ B (Err)} & \\textbf{CAA} & \\textbf{Iso. Claim + Leak} & \\textbf{Iso. Claim Clean} & \\textbf{FIR} \\\\",
+            "\\midrule",
+        ]
+    )
+    for lvl in ("A0_NO_FILTER", "A1_BASENAME_FILTER", "A2_CANONICAL_ID", "A3_CANONICAL_PLUS_SESSION"):
+        ev = ablation["splits"]["eval"]["results"][lvl]
+        cm = ev["caa_confusion_matrix"]
+        fm = ev["fir_confusion_matrix"]
+        caa_s = _fmt_pct(ev["CAA"]["mean"]) if ev["CAA"]["mean"] is not None else "N/A ($n=0$)"
+        fir_s = _fmt_pct(ev["FIR"]["mean"]) if ev["FIR"]["mean"] is not None else "N/A ($n=0$)"
+        lines.append(
+            f"\\code{{{lvl}}} & {cm['true_b_claimed_b']:,} & {cm['true_a_claimed_b']:,} & {caa_s} & "
+            f"{fm['claimed_isolated_with_leak']} & {fm['claimed_isolated_clean']} & {fir_s} \\\\"
+        )
+    lines.extend(["\\bottomrule", "\\end{tabular}", ""])
+
     sm = scorer["metrics"]
     lines.extend(
         [

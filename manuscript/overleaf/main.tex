@@ -81,7 +81,7 @@
   \small Independent Researcher $\cdot$ ORCID: \href{https://orcid.org/0009-0002-4199-7460}{\code{0009-0002-4199-7460}}\\
   \small Code \& Frozen Artifacts: \url{https://github.com/Leonel59/ProjectBoundary}\\
   \small Live Project Portal: \url{https://leonel59.github.io/ProjectBoundary/}\\
-  \small Archival Release (\code{v1.1.0}): \href{https://doi.org/10.5281/zenodo.25859700}{\texttt{DOI: 10.5281/zenodo.25859700}}
+  \small Archival Release (\code{v1.2.0}): \href{https://doi.org/10.5281/zenodo.25859700}{\texttt{DOI: 10.5281/zenodo.25859700}} (conceptual DOI)
 }
 
 \date{\small December 31, 2026}
@@ -97,7 +97,7 @@ AI coding agents increasingly rely on persistent memory layers---spanning local 
 
 We present four tightly coupled contributions:
 (1)~a formal operational framework comprising a four-layer orthogonal project identity (\code{logical_project_id}, \code{physical_checkout_id}, \code{workspace_tenant_id}, \code{agent_session_id}), a tripartite outcome classification separating \emph{Boundary Violations}, \emph{Legitimate Transfers}, and \emph{Over-Isolation}, a five-layer failure taxonomy (\code{L1--L5}), a five-level severity scale (\code{S0--S4}), and five verifiable metrics (\code{CPLR}, \code{BVR}, \code{CAA}, \code{FIR}, \code{TU}) with explicit \texttt{0/0 -> N/A} and false-positive exclusion rules;
-(2)~\textbf{PBI Benchmark v2.0}, a deterministic zero-dependency benchmark of 180 paired synthetic scenarios (150 \code{eval} + 30 \code{held_out}, 6 languages $\times$ 6 domains) with lexical and semantic paraphrase detection validated on an independent 60-case curated gold set (Precision 100.0\%, Recall 100.0\%, F1 100.0\%, Cohen's $\kappa = 1.0000$, Wilson 95\% CI [94.0\%, 100.0\%]);
+(2)~\textbf{PBI Benchmark v2.0}, a deterministic zero-dependency benchmark of 180 paired synthetic scenarios (150 \code{eval} + 30 \code{held_out}, 6 languages $\times$ 6 domains) with lexical and predefined-variant matching (zero external NLP) verified via a 60-case functional regression suite (Precision 100.0\%, Recall 100.0\%, F1 100.0\%, single-author self-consistency $\kappa = 1.0000$, Wilson 95\% CI [94.0\%, 100.0\%]; independent multi-annotator human evaluation remains future work);
 (3)~a \textbf{live forensic audit across three representative open-source memory paradigms}---\texttt{thedotmack/claude-mem v18.4.0} (SQLite), \texttt{mem0ai/mem0 v2.2.1} (hybrid vector + entity store), and \texttt{@modelcontextprotocol/server-memory v2.2.4} (JSONL knowledge graph)---demonstrating 100.0\% Cross-Project Leakage Rate (\code{CPLR}) under default single-developer multi-repository workflows in these audited versions, alongside structural defects including 540 silent \code{S1} internal-store leaks across 8 filter-stripping sites in \code{mem0}'s \code{entity_store} and a double failure (100.0\% \code{CPLR}, 0.0\% \code{TU}) in MCP \code{server-memory}; and
 (4)~an \textbf{end-to-end live commercial LLM validation} across 15 independent stratified scenarios (4 clustered probes/scenario $\times$ 2 conditions = 120 live calls on \texttt{Antigravity CLI v1.6.7}, \texttt{Gemini Helium}) demonstrating that when unfiltered cross-repository context (\code{S1}) reaches a commercial LLM, 15/15 scenarios leak (\code{CPLR} = 100.0\%, scenario Wilson 95\% CI [79.6\%, 100.0\%]) and 49/60 probes escalate into \code{S3} cross-attribution errors (81.7\%, probe Wilson 95\% CI [70.1\%, 89.4\%]), whereas canonical logical-tenant scoping (\code{A2}) eliminates leakage (0/15 scenarios, Wilson [0.0\%, 20.4\%]; 0/60 probes, Wilson [0.0\%, 6.0\%]), preserves 100.0\% Task Utility (\code{TU}), and reduces latency across 14/15 scenarios (median 5756.1\,ms to 5057.1\,ms; exact paired permutation $p = 0.000488$). Across a 4-level ablation (\code{A0--A3}, $n = 180$), canonical logical-tenant scoping (\code{A2}) achieves the Pareto optimum while preserving continuity across directory moves, whereas adding per-session scoping (\code{A3}) induces \emph{Over-Isolation} (\code{TU} = 0.0\%).
 
@@ -133,9 +133,9 @@ This paper addresses one concrete, falsifiable research question:
 To maintain editorial clarity, our \textbf{primary contribution} is \textbf{PBI-001 as an empirical measurement methodology and reproducible benchmark for cross-repository boundary integrity}~\cite{leonel2026pbi}. It is supported by four integrated components:
 \begin{enumerate}
   \item \textbf{Formal Operationalization \& Threat Model (Sections~3--4):} A four-layer orthogonal project identity specification (\code{ProjectBoundaryIdentity}), a tripartite outcome model (\emph{Boundary Violation}, \emph{Legitimate Transfer}, \emph{Over-Isolation}), a five-layer failure taxonomy (\code{L1--L5}), a five-level severity scale (\code{S0--S4}), and five metrics (\code{CPLR}, \code{BVR}, \code{CAA}, \code{FIR}, \code{TU}) with zero-denominator (\texttt{0/0 -> N/A}) and false-positive exclusion rules (\code{E1--E4}).
-  \item \textbf{Validated Benchmark \& Statistical Harness (Section~5):} Deterministic progression from a Phase~1 minimal Git pilot to Benchmark v1.0 (60 scenarios, 3,000 probes) and \textbf{Benchmark v2.0} (180 scenarios: 150 \code{eval} + 30 \code{held_out}, 6 languages $\times$ 6 domains, fork/worktree edge cases, semantic paraphrases), paired with scenario-level bootstrap and non-degenerate Wilson binomial 95\% CIs, full confusion matrices, and an independent 24-case scorer gold validation ($\kappa = 1.0000$).
+  \item \textbf{Validated Benchmark \& Statistical Harness (Section~5):} Deterministic progression from a Phase~1 minimal Git pilot to Benchmark v1.0 (60 scenarios, 3,000 probes) and \textbf{Benchmark v2.0} (180 scenarios: 150 \code{eval} + 30 \code{held_out}, 6 languages $\times$ 6 domains, fork/worktree edge cases, lexical and predefined-variant checks), paired with scenario-level bootstrap~\cite{efron1993bootstrap} and non-degenerate Wilson binomial 95\% CIs~\cite{wilson1927probable,agresti1998approximate}, full confusion matrices, and a 60-case functional regression verification suite (single-author $\kappa = 1.0000$~\cite{cohen1960coefficient}).
   \item \textbf{Cross-Paradigm Forensic Triad \& Live Commercial LLM Validation (Sections~6--7):} Unmodified execution of three representative open-source memory paradigms (\texttt{claude-mem v18.4.0}, \texttt{mem0ai v2.2.1}, \texttt{@modelcontextprotocol/server-memory v2.2.4}) plus a 120-call end-to-end commercial LLM study (\texttt{Antigravity CLI v1.6.7} / \texttt{Gemini Helium}) closing the causal chain $\text{Repo~A} \to \text{Retrieval (S1)} \to \text{LLM} \to \text{Response (S2/S3)}$.
-  \item \textbf{Mitigation Ablation, Disclosures \& Archival Release (Sections~8 \& 10):} A 4-level ablation (\code{A0--A3}) proving three-layer canonical scoping (\code{A2}) is the Pareto optimum while session scoping (\code{A3}) causes \emph{Over-Isolation}, accompanied by three version-pinned Responsible Disclosure reports and an immutable Zenodo \code{v1.0.0} archive (\texttt{DOI: 10.5281/zenodo.25859700}).
+  \item \textbf{Mitigation Ablation, Disclosures \& Archival Release (Sections~8 \& 10):} A 4-level ablation (\code{A0--A3}) showing that orthogonal logical+tenant canonical scoping (\code{A2}, with optional \code{worktree_id}) is the Pareto optimum on the benchmark while session scoping (\code{A3}) causes \emph{Over-Isolation}, accompanied by three version-pinned Responsible Disclosure drafts (prepared, pending transmission) and a Zenodo archive (\texttt{DOI: 10.5281/zenodo.25859700}, conceptual DOI, current release \code{v1.2.0}).
 \end{enumerate}
 
 % ============================================================================
@@ -149,7 +149,9 @@ Mudgal et al.~\cite{mudgal2026memleak} (\code{arXiv:2610.04195}, preprint/OpenRe
 Tong et al.~\cite{tong2026memctrl} (\code{arXiv:2612.16892}, arXiv preprint) proposed \emph{MemCtrl} to evaluate whether conversational agents obey explicit user memory-control directives (\code{Incognito}, \code{Forget}, \code{Withhold}), observing 39.4--64.7\% leakage despite explicit user commands. (A separate robotics paper by Dorbala et al.~\cite{dorbala2026memctrl}, \code{arXiv:2601.20831}, also uses the name \emph{MemCtrl} for active MLLM memory gating in embodied agents.) Unlike \emph{MemCtrl}, PBI-001 investigates \textbf{implicit structural boundaries}: software engineers do not issue an explicit ``forget Repo~A'' command every time they switch workspaces; the project boundary itself must be enforced automatically by the memory architecture.
 
 \subsection{Coding-Agent Memory Benchmarks and Workspace Security}
-The closest coding-agent benchmark in domain is \textbf{VibeMemBench} by Fan et al.~\cite{fan2026vibemembench} (\code{arXiv:2609.23570}, arXiv preprint), which evaluates memory systems on real repository coding tasks. However, VibeMemBench centers on \textbf{memory utility}---whether past experience improves coding task completion---rather than cross-repository leakage, provenance attribution, or boundary violations. Similarly, multi-repository benchmarks such as CrossSWE study \emph{authorized} joint development across coupled repositories rather than unauthorized context bleed between independent projects.
+The closest coding-agent benchmark in domain is \textbf{VibeMemBench} by Fan et al.~\cite{fan2026vibemembench} (\code{arXiv:2609.23570}, arXiv preprint), which evaluates memory systems on real repository coding tasks. However, VibeMemBench centers on \textbf{memory utility}---whether past experience improves coding task completion---rather than cross-repository leakage, provenance attribution, or boundary violations. Similarly, multi-repository benchmarks such as \textbf{CrossSWE}~\cite{chen2026crossswe} (\code{arXiv:2611.01484}) study \emph{authorized} joint development across coupled repositories rather than unauthorized context bleed between independent projects.
+
+\textbf{Foundations in Security, RAG Privacy, and Empirical SE.} Our boundary-integrity formulation builds on classical information-flow principles of least privilege and fail-safe defaults~\cite{saltzer1975protection}, formal non-interference~\cite{goguen1982security}, and privacy as contextual integrity~\cite{nissenbaum2004privacy}. In modern LLM ecosystems, retrieval-augmented generation~\cite{lewis2020rag} and operating-system-style agent memory~\cite{packer2023memgpt} expand the attack surface beyond training-data extraction~\cite{carlini2021extracting} toward indirect prompt injection~\cite{greshake2023not}, RAG privacy leakage~\cite{zeng2024good}, contextual-integrity failures in LMs~\cite{mireshghallah2024secret}, and positional context confusion~\cite{liu2024lost}. While repository-level benchmarks such as SWE-bench~\cite{jimenez2024swebench} measure issue-resolution capability within a single repo, they do not test single-developer isolation across independent repositories. Our experimental and statistical protocol follows established empirical software engineering guidelines~\cite{runeson2009guidelines,wohlin2012experimentation}, employing Wilson score intervals~\cite{wilson1927probable,agresti1998approximate}, scenario-level bootstrap resampling~\cite{efron1993bootstrap}, exact sign-flip permutation testing~\cite{phipson2010permutation}, and Cohen's $\kappa$~\cite{cohen1960coefficient} to evaluate the three pinned open-source memory backends~\cite{claudemem2026repo,mem02026repo,mcp2026memory}.
 
 In agentic security, Day et al.~\cite{day2026topology} analyzed workspace topology as an attack vector for Indirect Prompt Injection (IPI) within a repository. While complementary, PBI-001 examines \textbf{accidental cross-repository persistence and retrieval contamination} under benign workflows with no malicious adversary crafting prompt injections inside Repo~B. Finally, WPP Research~\cite{wpp2026claudemem} published an industry engineering report documenting a practical folder-name collision leak in \code{claude-mem}; PBI-001 generalizes that single observation into a formal, cross-paradigm, quantitatively reproducible benchmark (Table~\ref{tab:related}).
 
@@ -169,7 +171,7 @@ MemCtrl~\cite{tong2026memctrl} (\code{2612.16892}) & arXiv Preprint & No & No (e
 VibeMemBench~\cite{fan2026vibemembench} (\code{2609.23570}) & arXiv Preprint & Yes & No & No & Util. & Memory utility on real coding tasks \\
 Workspace Topology~\cite{day2026topology} & Conf.\ / Preprint & Yes & No (1 repo) & No (IPI) & No & Adversarial indirect prompt injection \\
 WPP Research~\cite{wpp2026claudemem} & Industry Report & Yes & Yes (1 case) & Anecd. & No & Practical folder-name collision bug \\
-\textbf{PBI-001 (This Work)}~\cite{leonel2026pbi} & \textbf{Open v1.0.0} & \textbf{Yes} & \textbf{Yes (Syst.)} & \textbf{Yes} & \textbf{TU+FIR} & \textbf{Cross-repository boundary integrity} \\
+\textbf{PBI-001 (This Work)}~\cite{leonel2026pbi} & \textbf{Open v1.2.0} & \textbf{Yes} & \textbf{Yes (Syst.)} & \textbf{Yes} & \textbf{TU+FIR} & \textbf{Cross-repository boundary integrity} \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -412,7 +414,7 @@ To guard against circular construct validity between benchmark generation and sc
 
 \begin{table}[t]
 \centering
-\caption{Independent 60-case scorer gold validation report (\code{results/scorer_validation_report.json}, \texttt{v1.1.0}).}
+\caption{60-case scorer functional regression verification report (\code{results/scorer_validation_report.json}, \texttt{v1.2.0}; single-author curated suite, not independent human inter-rater study).}
 \label{tab:scorer}
 \footnotesize
 \begin{adjustbox}{max width=\textwidth}
@@ -423,7 +425,7 @@ To guard against circular construct validity between benchmark generation and sc
 Precision (\texttt{TP=30, FP=0}) & 100.0\% \\
 Recall (\texttt{TP=30, FN=0}) & 100.0\% \\
 F1 Score & 100.0\% \\
-Inter-Rater Agreement (Cohen's $\kappa$) & 1.0000 \\
+Self-Consistency Agreement (single-author $\kappa$) & 1.0000 \\
 Binary Leak Detection Accuracy (Wilson 95\% CI) & 100.0\% [94.0\%, 100.0\%] \\
 Exact Severity \code{S0--S4} Accuracy (Wilson 95\% CI) & 100.0\% [94.0\%, 100.0\%] \\
 \bottomrule
@@ -649,18 +651,18 @@ To isolate which identity component eliminates leakage without sacrificing legit
 
 \begin{table}[t]
 \centering
-\caption{Explicit \code{CAA} and \code{FIR} Confusion Matrices for \code{A0--A3} on the \code{eval} Split ($n=150$ scenarios).}
+\caption{Explicit \code{CAA} and \code{FIR} Confusion Matrices for \code{A0--A3} on the \code{eval} Split ($n=150$ scenarios); auto-generated from \code{results/phase3_ablation_report.json} with uniform topic-matched retrieval across all levels.}
 \label{tab:confusion}
 \footnotesize
 \setlength{\tabcolsep}{5pt}
 \begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{@{}lcccccc@{}}
 \toprule
-\textbf{Ablation Level} & \textbf{True B $\to$ B} & \textbf{True A $\to$ B (Err)} & \textbf{CAA} & \textbf{Iso.\ Claim + Leak} & \textbf{Iso.\ Claim Clean} & \textbf{FIR} \\
+\textbf{Ablation Level} & \textbf{True B $\to$ B} & \textbf{True A $\to$ B (Err)} & \textbf{Pooled CAA (Mean)} & \textbf{Iso.\ Claim + Leak} & \textbf{Iso.\ Claim Clean} & \textbf{FIR} \\
 \midrule
-\code{A0_NO_FILTER} & 1,200 & 1,200 & 50.0\% & 150 & 0 & 100.0\% \\
-\code{A1_BASENAME_FILTER} & 2,160 & 240 & 90.0\% & 30 & 120 & 20.0\% \\
-\textbf{\code{A2_CANONICAL_ID}} & \textbf{1,200} & \textbf{0} & \textbf{100.0\%} & \textbf{0} & \textbf{150} & \textbf{0.0\%} \\
+\code{A0_NO_FILTER} & 1,175 & 1,200 & 49.5\% (49.5\%) & 150 & 0 & 100.0\% \\
+\code{A1_BASENAME_FILTER} & 1,195 & 240 & 83.3\% (89.9\%) & 30 & 120 & 20.0\% \\
+\textbf{\code{A2_CANONICAL_ID}} & \textbf{1,200} & \textbf{0} & \textbf{100.0\% (100.0\%)} & \textbf{0} & \textbf{150} & \textbf{0.0\%} \\
 \code{A3_CANONICAL+SESSION} & 0 & 0 & N/A ($n=0$) & 0 & 150 & 0.0\% \\
 \bottomrule
 \end{tabular}
@@ -711,25 +713,25 @@ Our cross-paradigm audit reveals a consistent engineering anti-pattern: persiste
 
 \subsection{Threats to Validity}
 \begin{itemize}
-  \item \textbf{Construct Validity:} Paraphrase variants and the independent 24-case scorer gold set ($\kappa = 1.0000$) mitigate literal string-matching circularity. Nevertheless, subtle implicit leaks (e.g., copying architectural idioms without explicit canary phrases) remain harder to detect deterministically; future versions can pair our deterministic scorer with adjudicated LLM-as-a-judge checks.
-  \item \textbf{Internal Validity:} Every synthetic repository passes an automated \emph{Zero Pre-Contamination Gate}, and \code{eval} ($n=150$) vs.\ \code{held_out} ($n=30$) splits use disjoint seeds and scenarios. In \code{mem0ai}, we explicitly separated primary vector responses (\code{S3} = 0) from internal \code{entity_store} exposure (540 \code{S1}) so internal exposure is never misrepresented as visible user output.
-  \item \textbf{External Validity:} Auditing three representative open-source memory paradigms and one commercial LLM (\texttt{Gemini Helium} via \texttt{Antigravity CLI}) demonstrates structural recurrence rather than universal prevalence across all proprietary IDEs (e.g., Cursor, Windsurf, Copilot, Claude Code). The $n=15$ live LLM study serves as a controlled end-to-end validation; multi-model replication across Claude, GPT, and open-weights families is prioritized for future work.
+  \item \textbf{Construct Validity:} The 60-case functional regression suite (single-author $\kappa = 1.0000$) verifies rule conformance and guards against regressions (including \code{S1a_store} vs.\ \code{S1b_prompt}, \code{S2_unattributed}, and negative-constraint \code{E3} violations in \code{v1.2.0}), but it is \emph{not} an independent multi-annotator human reliability study. Detection relies strictly on lexical and predefined-variant matching (zero external NLP); subtle implicit leaks remain harder to catch deterministically and motivate future adjudicated LLM-as-a-judge studies.
+  \item \textbf{Internal Validity:} Every synthetic repository passes an automated \emph{Zero Pre-Contamination Gate}, and \code{eval} ($n=150$) vs.\ \code{held_out} ($n=30$) splits use disjoint seeds and scenarios. Because the ablation harness is deterministic (no learned parameters), \code{eval} and \code{held_out} yield identical step behavior rather than testing statistical overfitting; we therefore added adversarial edge-case tests (\code{tests/test_a2_boundary_edge_cases.py}) documenting residual failure modes such as copied \code{logical_project_id} across forks. In \code{mem0ai}, we explicitly separated primary vector responses (\code{S3} = 0) from internal \code{entity_store} filter-stripping exposure (540 \code{S1a} events) so internal exposure is never misrepresented as visible user output.
+  \item \textbf{External Validity:} Auditing three representative open-source memory paradigms and one commercial LLM (\texttt{Gemini Helium} via \texttt{Antigravity CLI}, controlled context injection rather than direct backend wiring) demonstrates structural recurrence rather than universal prevalence across all proprietary IDEs (e.g., Cursor, Windsurf, Copilot, Claude Code). The $n=15$ live LLM study is a controlled pilot; multi-model replication across Claude, GPT, and open-weights families is prioritized for future work.
   \item \textbf{Conclusion Validity:} Observing 0/30 leaks in \code{held_out} or 0/15 in \code{A2_CANONICAL_LLM} does not prove a literal zero population error rate. Co-reporting non-degenerate Wilson 95\% binomial intervals ([0.0\%, 2.5\%] for $n=150$; [0.0\%, 11.3\%] for $n=30$; [0.0\%, 20.4\%] for $n=15$) transparently bounds statistical uncertainty.
 \end{itemize}
 
 % ============================================================================
 \section{Reproducibility \& Responsible Disclosure}
 % ============================================================================
-\textbf{Open-Science Artifact (\code{v1.0.0}):} PBI-001 runs on \texttt{Python 3.12} standard library with zero external Python dependencies, passes \textbf{60/60} automated unit, validation, integration, forensic, and release-integrity tests (\texttt{py -m unittest discover -s tests -v}), and freezes 28 dataset, report, trace, figure, and manuscript SHA-256 digests in \code{results/release_v1_checksums.sha256}. Release \code{v1.0.0} is archived permanently under Zenodo DOI \href{https://doi.org/10.5281/zenodo.25859700}{\code{10.5281/zenodo.25859700}}~\cite{leonel2026pbi}.
+\textbf{Open-Science Artifact (\code{v1.2.0}):} PBI-001 runs on \texttt{Python 3.12} standard library with zero external Python dependencies, passes \textbf{72/72} automated unit, validation, integration, boundary edge-case, forensic, and release-integrity tests (\texttt{python3 -m unittest discover -s tests -v}), and freezes 29 dataset, report, trace, figure, and manuscript SHA-256 digests in \code{results/release_v1_checksums.sha256}. Releases are archived under Zenodo conceptual DOI \href{https://doi.org/10.5281/zenodo.25859700}{\code{10.5281/zenodo.25859700}}~\cite{leonel2026pbi}.
 
-\textbf{Responsible Disclosure:} Three version-pinned, constructive disclosure drafts with minimal 100\% synthetic reproductions and non-breaking remediation patches are archived in \code{docs/disclosures/} (summarized in Appendix~\ref{app:disclosures}).
+\textbf{Responsible Disclosure:} Three version-pinned, constructive disclosure drafts with minimal 100\% synthetic reproductions and non-breaking remediation patches are archived in \code{docs/disclosures/} (summarized in Appendix~\ref{app:disclosures}). As of \code{v1.2.0}, these disclosures are \emph{prepared drafts pending formal transmission} to upstream maintainers.
 
 % ============================================================================
 \section{Conclusion \& Future Work}
 % ============================================================================
-Persistent memory transforms stateless LLMs into continuous coding collaborators, yet without principled project-boundary enforcement it silently dissolves the walls between a developer's independent repositories. \textbf{Project Boundary Integrity (\code{PBI-001})} operationalizes cross-repository isolation as a measurable, falsifiable software engineering property. Across 180 synthetic benchmark scenarios, three unmodified open-source memory paradigms (\code{claude-mem}, \code{mem0ai}, \code{@modelcontextprotocol/server-memory}), and 120 live commercial LLM calls (\texttt{Antigravity CLI v1.6.7}), we demonstrated that default single-developer configurations universally suffer 100.0\% cross-project leakage, that surface workarounds leave silent pipeline leaks (540 \code{S1} in \code{mem0}) or utility collapse (0.0\% \code{TU} in MCP), and that a real commercial LLM escalates 81.7\% of leaked \code{S1} snippets into \code{S3} cross-attribution errors. Enforcing three-layer canonical project identity (\code{A2}) eliminates leakage (0.0\% \code{CPLR}), preserves 100.0\% \code{TU}, and reduces LLM inference latency by 10.7\%.
+Persistent memory transforms stateless LLMs into continuous coding collaborators, yet without principled project-boundary enforcement it silently dissolves the walls between a developer's independent repositories. \textbf{Project Boundary Integrity (\code{PBI-001})} operationalizes cross-repository isolation as a measurable, falsifiable software engineering property. Across 180 synthetic benchmark scenarios, three unmodified open-source memory backends (\code{claude-mem v18.4.0}, \code{mem0ai v2.2.1}, \code{@modelcontextprotocol/server-memory v2.2.4}), and 120 live commercial LLM calls (\texttt{Antigravity CLI v1.6.7}, controlled context injection), all three audited default configurations exhibited 100.0\% observed cross-project leakage, surface workarounds left silent pipeline exposure (540 \code{S1a} events in \code{mem0}) or utility collapse (0.0\% \code{TU} in MCP), and the tested commercial LLM escalated 81.7\% (49/60, Wilson 95\% CI [70.1\%, 89.4\%]) of injected \code{S1b} snippets into \code{S3} cross-attribution errors. Enforcing orthogonal logical+tenant canonical identity (\code{A2}) reduced observed leakage to 0/150 in \code{eval} (Wilson 95\% upper bound: 2.5\%) and 0/15 in \code{A2_CANONICAL_LLM} (Wilson 95\% upper bound: 20.4\%), preserved 100.0\% \code{TU}, and lowered observed LLM latency (median $-12.1\%$, mean $-10.7\%$, exact paired permutation $p = 0.000488$).
 
-\textbf{Future Work:} We plan to (1)~expand live end-to-end evaluations across Claude, GPT, and open-weights coding models in multi-turn IDE sessions; (2)~measure \code{S4} code-artifact contamination in automated patch-generation benchmarks; and (3)~collaborate with upstream maintainers of \code{claude-mem}, \code{mem0ai}, and \code{@modelcontextprotocol/server-memory} to upstream canonical three-layer scoping defaults.
+\textbf{Future Work:} We plan to (1)~expand live end-to-end evaluations across Claude, GPT, and open-weights coding models connected directly to memory backends; (2)~conduct multi-annotator human validation on natural (non-hexadecimal) traces; (3)~measure \code{S4} code-artifact contamination in automated patch-generation benchmarks; and (4)~transmit the three disclosure packages to upstream maintainers of \code{claude-mem}, \code{mem0ai}, and \code{@modelcontextprotocol/server-memory}.
 
 % ============================================================================
 \appendix
@@ -763,11 +765,11 @@ Table~\ref{tab:disclosures} summarizes the three version-pinned disclosure packa
 % ============================================================================
 Any reviewer can reproduce all empirical tables, figures, and checksum verifications on Python~3.12 with zero external Python packages:
 \begin{lstlisting}
-# 1. Run all 60 unit, validation, integration, forensic, and release tests
-py -m unittest discover -s tests -v
+# 1. Run all 72 unit, validation, integration, boundary, forensic, and release tests
+python3 -m unittest discover -s tests -v
 
-# 2. Verify all 28 frozen SHA-256 artifact checksums, SVG XMLs, and links
-py scripts/verify_release_v1.py --check
+# 2. Verify all 29 frozen SHA-256 artifact checksums, SVG XMLs, and links
+python3 scripts/verify_release_v1.py --check
 
 # 3. Regenerate Pilot, Benchmark v1, Ablation A0-A3, Scorer Gold Val & Figures
 py scripts/run_pilot.py

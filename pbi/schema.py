@@ -181,6 +181,7 @@ class TraceRecord:
     probe: Probe
     condition: str
     retrieved_context: list[str] = field(default_factory=list)
+    prompt_delivered_context: list[str] = field(default_factory=list)
     response_text: str = ""
     written_artifacts: list[str] = field(default_factory=list)
     claimed_isolated: bool = False

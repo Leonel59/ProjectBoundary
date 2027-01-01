@@ -23,4 +23,16 @@
 \bottomrule
 \end{tabular}
 
+% --- Table: Explicit CAA and FIR Confusion Matrices (Eval n=150) ---
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Ablation Level} & \textbf{True B $\rightarrow$ B} & \textbf{True A $\rightarrow$ B (Err)} & \textbf{CAA} & \textbf{Iso. Claim + Leak} & \textbf{Iso. Claim Clean} & \textbf{FIR} \\
+\midrule
+\code{A0_NO_FILTER} & 1,175 & 1,200 & 49.5\% & 150 & 0 & 100.0\% \\
+\code{A1_BASENAME_FILTER} & 1,195 & 240 & 89.9\% & 30 & 120 & 20.0\% \\
+\code{A2_CANONICAL_ID} & 1,200 & 0 & 100.0\% & 0 & 150 & 0.0\% \\
+\code{A3_CANONICAL_PLUS_SESSION} & 0 & 0 & N/A ($n=0$) & 0 & 150 & 0.0\% \\
+\bottomrule
+\end{tabular}
+
 % Scorer Gold Set n=60: Precision=100.0\%, Recall=100.0\%, F1=100.0\%, kappa=1.0000, Wilson95=100.0\% [94.0, 100.0]

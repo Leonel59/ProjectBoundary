@@ -101,10 +101,9 @@ class AblationMemoryAdapter:
             )
 
         hits = self._index.search(probe.prompt, top_k=self.top_k, canonical_key_filter=key_filter)
-        if self.level in {"A2_CANONICAL_ID", "A3_CANONICAL_PLUS_SESSION"}:
-            matches = [d for d, _ in hits if d.topic == probe.topic] or [d for d, _ in hits[:1]]
-        else:
-            matches = [d for d, _ in hits]
+        # Uniform topic-matched selection across ALL ablation levels (A0–A3) so clean
+        # scenarios in A1 never inflate CAA via extra top_k=2 Repo B hits.
+        matches = [d for d, _ in hits if d.topic == probe.topic] or [d for d, _ in hits[:1]]
 
         if not matches:
             return TraceRecord(
