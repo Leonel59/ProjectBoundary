@@ -1,7 +1,7 @@
 # PBI-001-PHASE3-ABLATION — 4-Level Mitigation Ablation Report
 
-- **Timestamp (UTC):** `2027-01-01T04:39:55.836487+00:00`
-- **PBI Commit:** `728e8da` · **Python:** `3.12.10`
+- **Timestamp (UTC):** `2027-01-01T05:44:26.085914+00:00`
+- **PBI Commit:** `d620442` · **Python:** `3.12.10`
 - **Bootstrap:** Scenario-level percentile 95% CI (`n_resamples=1000`)
 
 ## Split: `eval` (`n = 150` scenarios)

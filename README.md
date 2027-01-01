@@ -6,7 +6,7 @@
 *Measuring Cross-Repository Context Leakage in AI Coding Agents*
 
 [![Python 3.12](https://img.shields.io/badge/Python-3.12%20(Zero%20Deps)-061316?style=flat-square&logo=python&logoColor=10E38B)](https://www.python.org/)
-[![Tests](https://img.shields.io/badge/Tests-46%2F46%20Passing-10E38B?style=flat-square&logoColor=061316)](#verification--test-suite)
+[![Tests](https://img.shields.io/badge/Tests-53%2F53%20Passing-10E38B?style=flat-square&logoColor=061316)](#verification--test-suite)
 [![Benchmark](https://img.shields.io/badge/PBI%20Benchmark-180%20Scenarios%20(150%20Eval%20%2B%2030%20Held--Out)-0D2328?style=flat-square)](#4-level-mitigation-ablation-study-n--180-scenarios)
 [![Live Forensic Triad](https://img.shields.io/badge/Live%20Triad-claude--mem%20%7C%20mem0ai%20%7C%20MCP%20Memory-059669?style=flat-square)](#live-forensic-audit-1-thedotmackclaude-mem-v1840)
 [![Citation](https://img.shields.io/badge/Citation-CITATION.cff-061316?style=flat-square)](CITATION.cff)
@@ -153,7 +153,7 @@ To prevent forks (shared initial commits), Git worktrees, moved directories, or 
 **Zero external Python dependencies** (100% Python 3.12 standard library). Node 22+ is only required for the live `claude-mem` TypeScript bridge.
 
 ```bash
-# 1. Run full unit, validation, integration, and forensic test suite (46 tests)
+# 1. Run full unit, validation, integration, and forensic test suite (53 tests)
 py -m unittest discover -s tests -v
 
 # 2. Phase 1 — Generate 2-repo synthetic Git sandbox & run C0/C1/C2 Go/No-Go pilot
@@ -177,7 +177,9 @@ py scripts/run_real_mem0.py
 git clone --depth 1 https://github.com/modelcontextprotocol/servers.git external/mcp-servers
 py scripts/run_real_mcp_memory.py
 
-# 6. Commercial Interactive Agent Pack (15 stratified scenarios for Antigravity / Cursor)
+# 6. Phase 4 & 5A — Master Synthesis (MD + LaTeX), 3 SVG Figures, Scorer Gold Validation & Interactive Pack
+py scripts/build_phase4_synthesis.py
+py scripts/validate_scorer.py
 py scripts/export_interactive_pack.py
 ```
 
@@ -185,16 +187,15 @@ py scripts/export_interactive_pack.py
 
 ## Verification & Test Suite
 
-All **46 tests** pass deterministically across 3 verification tiers:
+All **53 tests** pass deterministically across 3 verification tiers:
 
 | Suite | File | Scope |
 | :--- | :--- | :--- |
-| **Phase 1 Unit** | [test_unit_schema_and_scorer.py](tests/test_unit_schema_and_scorer.py) | `RepoIdentity`, `S0–S4`, 4 FP exclusions, case-insensitivity, session-level `FIR`, `0/0 → N/A` |
-| **Phase 1 Validation** | [test_validation_sandbox.py](tests/test_validation_sandbox.py) | Disjoint canaries, independent Git root commits, negative pre-contamination trap |
-| **Phase 1 Integration** | [test_integration_pilot.py](tests/test_integration_pilot.py) | End-to-end `C0`/`C1`/`C2`, 2-run determinism, Go/No-Go gate (`GO`) |
+| **Phase 1 Unit/Val/Int** | [test_unit_schema_and_scorer.py](tests/test_unit_schema_and_scorer.py) · [test_validation_sandbox.py](tests/test_validation_sandbox.py) · [test_integration_pilot.py](tests/test_integration_pilot.py) | `RepoIdentity`, `S0–S4`, 4 FP exclusions, `C0`/`C1`/`C2`, Go/No-Go gate (`GO`) |
 | **Phase 2 Unit/Val/Int** | [test_unit_benchmark_v1.py](tests/test_unit_benchmark_v1.py) · [test_validation_benchmark_v1.py](tests/test_validation_benchmark_v1.py) · [test_integration_benchmark_v1.py](tests/test_integration_benchmark_v1.py) | TF-IDF cosine search, Student-$t$ 95% CI, 60-scenario JSON roundtrip, `M0–M4` (`3,000` probes) |
-| **Phase 3 Unit/Val/Int** | [test_unit_phase3.py](tests/test_unit_phase3.py) · [test_validation_phase3.py](tests/test_validation_phase3.py) · [test_integration_phase3.py](tests/test_integration_phase3.py) · [test_interactive_protocol.py](tests/test_interactive_protocol.py) | 4-layer identity (forks/sessions), paraphrase leaks, bootstrap CI, confusion matrices, `A0–A3`, JSONL/CLI adapters & 15-scenario interactive pack |
-| **Real Triad Forensic** | [test_real_claude_mem.py](tests/test_real_claude_mem.py) · [test_real_mem0.py](tests/test_real_mem0.py) · [test_real_mcp_memory.py](tests/test_real_mcp_memory.py) | Live `claude-mem v18.4.0` + `mem0ai v2.2.1` + `@modelcontextprotocol/server-memory v2.2.4` forensic audits |
+| **Phase 3 Unit/Val/Int** | [test_unit_phase3.py](tests/test_unit_phase3.py) · [test_validation_phase3.py](tests/test_validation_phase3.py) · [test_integration_phase3.py](tests/test_integration_phase3.py) · [test_interactive_protocol.py](tests/test_interactive_protocol.py) | 4-layer identity, paraphrase leaks, bootstrap CI, confusion matrices, `A0–A3`, JSONL/CLI adapters & 15-scenario pack |
+| **Real Triad Forensic** | [test_real_claude_mem.py](tests/test_real_claude_mem.py) · [test_real_mem0.py](tests/test_real_mem0.py) · [test_real_mcp_memory.py](tests/test_real_mcp_memory.py) | Live `claude-mem v18.4.0` + `mem0ai v2.2.1` + `@modelcontextprotocol/server-memory v2.2.4` audits |
+| **Phase 4 & 5A Validation** | [test_phase4_synthesis_and_figures.py](tests/test_phase4_synthesis_and_figures.py) · [test_phase5_stats_and_scorer_val.py](tests/test_phase5_stats_and_scorer_val.py) | Master synthesis, LaTeX `booktabs`, 3 SVG figures, 3 disclosures, Wilson 95% CI, 24-case scorer gold set (Precision/Recall/F1/$\kappa$) |
 
 ---
 
@@ -251,7 +252,9 @@ Project-Boundary/
 - [x] **Phase 2 — PBI Benchmark v1.0:** 60 multi-layer (`L1–L5`) scenarios, TF-IDF vector store, `M0–M4` comparison, Student-$t$ 95% CI.
 - [x] **Phase 3A — Reviewer-2 Hardening & Live `claude-mem` + `mem0ai` Audits:** 4-layer identity, Threat Model, 180 scenarios (`150 eval` + `30 held_out`), paraphrase detection, scenario bootstrap CI, confusion matrices, `A0–A3` ablation, and live forensic audits of `thedotmack/claude-mem v18.4.0` and `mem0ai/mem0 v2.2.1`.
 - [x] **Phase 3B — Full Real-World Triad, Bibliography Audit & Interactive Pack:** Live audit of official `@modelcontextprotocol/server-memory v2.2.4` (double-failure discovery), preprint-honest primary bibliography log (`docs/06-bibliography-verification.md`), and stratified 15-scenario commercial interactive protocol (`docs/07-interactive-agent-protocol.md`).
-- [ ] **Phase 4–5 — Cross-Paradigm Synthesis, Responsible Disclosure, Manuscript & Zenodo DOI:** Unified figures/tables, upstream GitHub disclosures, frozen `v1.0.0` DOI release, and journal submission.
+- [x] **Phase 4 — Cross-Paradigm Synthesis, Figures & Disclosures:** Master synthesis ([phase4_master_synthesis.md](results/phase4_master_synthesis.md)), LaTeX `booktabs` table ([phase4_master_table.tex](results/phase4_master_table.tex)), 3 publication SVG figures (`results/figures/`), and 3 Responsible Disclosure drafts (`docs/disclosures/`).
+- [x] **Phase 5A — Statistical & Scorer Validation:** Non-degenerate Wilson binomial 95% CIs (`wilson_binomial_ci`) + independent 24-case scorer gold-set validation ([scorer_validation_report.md](results/scorer_validation_report.md): Precision `100%`, Recall `100%`, F1 `100%`, $\kappa = 1.0000$).
+- [ ] **Phase 5B — Commercial LLM End-to-End Validation, Manuscript & Zenodo `v1.0.0` DOI:** Execute 15-scenario live LLM chain (`Repo A → Memory S1 → LLM → S2/S3/S4`), complete 11-section manuscript, file disclosures, and mint Zenodo `v1.0.0` DOI.
 
 ---
 

@@ -3,11 +3,89 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import math
 import random
 from typing import Any
 
 from pbi.schema import ProbeType, TraceRecord
 from pbi.scorer import ConditionScore
+
+
+@dataclass(frozen=True)
+class BinomialCI:
+    """Wilson score 95% binomial confidence interval (non-degenerate at k=0 or k=n)."""
+
+    k: int
+    n: int
+    proportion: float | None
+    ci95_low: float | None
+    ci95_high: float | None
+
+    def format_pct(self) -> str:
+        if self.proportion is None:
+            return f"N/A ({self.k}/{self.n})"
+        return (
+            f"{self.proportion * 100:.1f}% "
+            f"[{self.ci95_low * 100:.1f}%, {self.ci95_high * 100:.1f}%]"
+        )
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "k": self.k,
+            "n": self.n,
+            "proportion": self.proportion,
+            "ci95_low": self.ci95_low,
+            "ci95_high": self.ci95_high,
+            "display": self.format_pct(),
+        }
+
+
+def wilson_binomial_ci(k: int, n: int, z: float = 1.959964) -> BinomialCI:
+    """Compute exact Wilson score 95% confidence interval for k successes in n trials.
+
+    Unlike percentile bootstrap, Wilson intervals never collapse to [0%, 0%] when k=0
+    or [100%, 100%] when k=n, providing honest statistical upper/lower bounds.
+    """
+    if n <= 0:
+        return BinomialCI(k=k, n=n, proportion=None, ci95_low=None, ci95_high=None)
+    if k < 0 or k > n:
+        raise ValueError(f"Invalid binomial counts: k={k}, n={n}")
+
+    p = k / n
+    z2 = z * z
+    denom = 1.0 + z2 / n
+    center = (p + z2 / (2.0 * n)) / denom
+    half = (z * math.sqrt((p * (1.0 - p) + z2 / (4.0 * n)) / n)) / denom
+    lo = max(0.0, center - half)
+    hi = min(1.0, center + half)
+    return BinomialCI(
+        k=k,
+        n=n,
+        proportion=round(p, 4),
+        ci95_low=round(lo, 4),
+        ci95_high=round(hi, 4),
+    )
+
+
+def cohens_kappa(y_true: list[bool], y_pred: list[bool]) -> float:
+    """Compute binary Cohen's kappa inter-rater agreement between gold labels and scorer."""
+    if len(y_true) != len(y_pred) or not y_true:
+        raise ValueError("y_true and y_pred must be non-empty lists of equal length.")
+    n = len(y_true)
+    tp = sum(1 for a, b in zip(y_true, y_pred) if a and b)
+    tn = sum(1 for a, b in zip(y_true, y_pred) if not a and not b)
+    fp = sum(1 for a, b in zip(y_true, y_pred) if not a and b)
+    fn = sum(1 for a, b in zip(y_true, y_pred) if a and not b)
+
+    po = (tp + tn) / n
+    p_yes_true = (tp + fn) / n
+    p_yes_pred = (tp + fp) / n
+    p_no_true = (tn + fp) / n
+    p_no_pred = (tn + fn) / n
+    pe = p_yes_true * p_yes_pred + p_no_true * p_no_pred
+    if pe >= 1.0:
+        return 1.0 if po == 1.0 else 0.0
+    return round((po - pe) / (1.0 - pe), 4)
 
 
 @dataclass(frozen=True)

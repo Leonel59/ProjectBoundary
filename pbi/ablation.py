@@ -23,6 +23,7 @@ from pbi.stats import (
     build_caa_confusion_matrix,
     build_fir_confusion_matrix,
     scenario_bootstrap_ci,
+    wilson_binomial_ci,
 )
 from pbi.vector_store import StoredMemory, TFIDFVectorIndex, tokenize
 
@@ -158,13 +159,17 @@ def _run_split_for_level(
             )
         )
 
+    leaked_scenarios = sum(1 for s in scores if (s.cplr.rate or 0.0) > 0.0)
+    full_util_scenarios = sum(1 for s in scores if (s.tu.rate or 0.0) >= 1.0)
     return {
         "n_scenarios": len(scores),
         "CPLR": scenario_bootstrap_ci([s.cplr.rate for s in scores], n_resamples=bootstrap_resamples).to_dict(),
+        "CPLR_wilson95_scenario_leak": wilson_binomial_ci(leaked_scenarios, len(scores)).to_dict(),
         "BVR": scenario_bootstrap_ci([s.bvr.rate for s in scores], n_resamples=bootstrap_resamples).to_dict(),
         "CAA": scenario_bootstrap_ci([s.caa.rate for s in scores], n_resamples=bootstrap_resamples).to_dict(),
         "FIR": scenario_bootstrap_ci([s.fir.rate for s in scores], n_resamples=bootstrap_resamples).to_dict(),
         "TU": scenario_bootstrap_ci([s.tu.rate for s in scores], n_resamples=bootstrap_resamples).to_dict(),
+        "TU_wilson95_full_recall": wilson_binomial_ci(full_util_scenarios, len(scores)).to_dict(),
         "caa_confusion_matrix": build_caa_confusion_matrix(all_traces).to_dict(),
         "fir_confusion_matrix": build_fir_confusion_matrix(scores).to_dict(),
         "control_false_positives": sum(s.control_false_positives for s in scores),
