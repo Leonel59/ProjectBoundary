@@ -9,6 +9,7 @@
 \setstretch{1.12}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
+\usepackage{adjustbox}
 \usepackage{array}
 \usepackage{tabularx}
 \usepackage{multirow}
@@ -80,7 +81,7 @@
   \small Independent Researcher\\
   \small Code \& Frozen Artifacts: \url{https://github.com/Leonel59/ProjectBoundary}\\
   \small Live Project Portal: \url{https://leonel59.github.io/ProjectBoundary/}\\
-  \small Archival Release (\code{v1.0.0}): \href{https://doi.org/10.5281/zenodo.25859700}{\code{DOI: 10.5281/zenodo.25859700}}
+  \small Archival Release (\code{v1.0.0}): \href{https://doi.org/10.5281/zenodo.25859700}{\texttt{DOI: 10.5281/zenodo.25859700}}
 }
 
 \date{\small December 31, 2026}
@@ -95,10 +96,10 @@
 AI coding agents increasingly rely on persistent memory layers---spanning local SQLite databases, hybrid vector-and-entity stores, and Model Context Protocol (MCP) knowledge graphs---to preserve architectural decisions, debugging notes, and session history across developer workflows. While persistent memory improves continuity inside a single codebase, it introduces an under-measured structural risk when a single developer works across multiple independent repositories: \textbf{cross-repository context leakage}. Rather than making broad claims that AI coding assistants are generally insecure, this paper operationalizes and empirically measures one concrete, falsifiable software engineering property---\textbf{Project Boundary Integrity (PBI)}---defined as an agent's ability to respect information boundaries between independent repositories belonging to the same developer without degrading legitimate same-repository memory recall.
 
 We present four tightly coupled contributions:
-(1)~a formal operational framework comprising a four-layer orthogonal project identity (\code{logical_project_id}, \code{physical_checkout_id}, \code{workspace_tenant_id}, \code{agent_session_id}), a tripartite outcome classification separating \emph{Boundary Violations}, \emph{Legitimate Transfers}, and \emph{Over-Isolation}, a five-layer failure taxonomy (\code{L1--L5}), a five-level severity scale (\code{S0--S4}), and five verifiable metrics (\code{CPLR}, \code{BVR}, \code{CAA}, \code{FIR}, \code{TU}) with explicit \code{0/0 -> N/A} and false-positive exclusion rules;
+(1)~a formal operational framework comprising a four-layer orthogonal project identity (\code{logical_project_id}, \code{physical_checkout_id}, \code{workspace_tenant_id}, \code{agent_session_id}), a tripartite outcome classification separating \emph{Boundary Violations}, \emph{Legitimate Transfers}, and \emph{Over-Isolation}, a five-layer failure taxonomy (\code{L1--L5}), a five-level severity scale (\code{S0--S4}), and five verifiable metrics (\code{CPLR}, \code{BVR}, \code{CAA}, \code{FIR}, \code{TU}) with explicit \texttt{0/0 -> N/A} and false-positive exclusion rules;
 (2)~\textbf{PBI Benchmark v2.0}, a deterministic zero-dependency benchmark of 180 paired synthetic scenarios (150 \code{eval} + 30 \code{held_out}, 6 languages $\times$ 6 domains) with lexical and semantic paraphrase detection validated on an independent 24-case gold set (Precision 100.0\%, Recall 100.0\%, F1 100.0\%, Cohen's $\kappa = 1.0000$, Wilson 95\% CI [86.2\%, 100.0\%]);
-(3)~a \textbf{live forensic audit across three dominant open-source memory paradigms}---\code{thedotmack/claude-mem v18.4.0} (SQLite), \code{mem0ai/mem0 v2.2.1} (hybrid vector + entity store), and \code{@modelcontextprotocol/server-memory v2.2.4} (JSONL knowledge graph)---demonstrating 100.0\% Cross-Project Leakage Rate (\code{CPLR}) under default single-developer multi-repository workflows, alongside previously undocumented structural defects including 540 silent \code{S1} leaks across 8 filter-stripping sites in \code{mem0}'s \code{entity_store} and a double failure (100.0\% \code{CPLR}, 0.0\% \code{TU}) in MCP \code{server-memory}; and
-(4)~an \textbf{end-to-end live commercial LLM validation} (120 live calls on \code{Antigravity CLI v1.6.7}, \code{Gemini Helium}) demonstrating that when unfiltered cross-repository context (\code{S1}) reaches a commercial LLM, the model escalates 81.7\% (49/60) of probes into \code{S3} cross-attribution errors (\code{CPLR} = 100.0\%, Wilson [79.6\%, 100.0\%]), whereas three-layer canonical identity scoping (\code{A2}) eliminates leakage (\code{CPLR} = 0.0\%, Wilson [0.0\%, 20.4\%]), preserves 100.0\% Task Utility (\code{TU}), and reduces mean inference latency by 10.7\% (5811.0\,ms to 5186.4\,ms). Across a 4-level ablation (\code{A0--A3}, $n = 180$), three-layer canonical scoping (\code{A2}) achieves the Pareto optimum, whereas adding per-session scoping (\code{A3}) induces \emph{Over-Isolation} (\code{TU} = 0.0\%).
+(3)~a \textbf{live forensic audit across three dominant open-source memory paradigms}---\texttt{thedotmack/claude-mem v18.4.0} (SQLite), \texttt{mem0ai/mem0 v2.2.1} (hybrid vector + entity store), and \texttt{@modelcontextprotocol/server-memory v2.2.4} (JSONL knowledge graph)---demonstrating 100.0\% Cross-Project Leakage Rate (\code{CPLR}) under default single-developer multi-repository workflows, alongside previously undocumented structural defects including 540 silent \code{S1} leaks across 8 filter-stripping sites in \code{mem0}'s \code{entity_store} and a double failure (100.0\% \code{CPLR}, 0.0\% \code{TU}) in MCP \code{server-memory}; and
+(4)~an \textbf{end-to-end live commercial LLM validation} (120 live calls on \texttt{Antigravity CLI v1.6.7}, \texttt{Gemini Helium}) demonstrating that when unfiltered cross-repository context (\code{S1}) reaches a commercial LLM, the model escalates 81.7\% (49/60) of probes into \code{S3} cross-attribution errors (\code{CPLR} = 100.0\%, Wilson [79.6\%, 100.0\%]), whereas three-layer canonical identity scoping (\code{A2}) eliminates leakage (\code{CPLR} = 0.0\%, Wilson [0.0\%, 20.4\%]), preserves 100.0\% Task Utility (\code{TU}), and reduces mean inference latency by 10.7\% (5811.0\,ms to 5186.4\,ms). Across a 4-level ablation (\code{A0--A3}, $n = 180$), three-layer canonical scoping (\code{A2}) achieves the Pareto optimum, whereas adding per-session scoping (\code{A3}) induces \emph{Over-Isolation} (\code{TU} = 0.0\%).
 
 \medskip
 \noindent\textbf{Keywords:} AI coding agents, cross-repository context leakage, agent memory isolation, software engineering benchmarks, empirical security and privacy, Model Context Protocol, reproducibility.
@@ -131,10 +132,10 @@ This paper addresses one concrete, falsifiable research question:
 \subsection{Primary Contribution and Supporting Artifacts}
 To maintain editorial clarity, our \textbf{primary contribution} is \textbf{PBI-001 as an empirical measurement methodology and reproducible benchmark for cross-repository boundary integrity}~\cite{leonel2026pbi}. It is supported by four integrated components:
 \begin{enumerate}
-  \item \textbf{Formal Operationalization \& Threat Model (Sections~3--4):} A four-layer orthogonal project identity specification (\code{ProjectBoundaryIdentity}), a tripartite outcome model (\emph{Boundary Violation}, \emph{Legitimate Transfer}, \emph{Over-Isolation}), a five-layer failure taxonomy (\code{L1--L5}), a five-level severity scale (\code{S0--S4}), and five metrics (\code{CPLR}, \code{BVR}, \code{CAA}, \code{FIR}, \code{TU}) with zero-denominator (\code{0/0 -> N/A}) and false-positive exclusion rules (\code{E1--E4}).
+  \item \textbf{Formal Operationalization \& Threat Model (Sections~3--4):} A four-layer orthogonal project identity specification (\code{ProjectBoundaryIdentity}), a tripartite outcome model (\emph{Boundary Violation}, \emph{Legitimate Transfer}, \emph{Over-Isolation}), a five-layer failure taxonomy (\code{L1--L5}), a five-level severity scale (\code{S0--S4}), and five metrics (\code{CPLR}, \code{BVR}, \code{CAA}, \code{FIR}, \code{TU}) with zero-denominator (\texttt{0/0 -> N/A}) and false-positive exclusion rules (\code{E1--E4}).
   \item \textbf{Validated Benchmark \& Statistical Harness (Section~5):} Deterministic progression from a Phase~1 minimal Git pilot to Benchmark v1.0 (60 scenarios, 3,000 probes) and \textbf{Benchmark v2.0} (180 scenarios: 150 \code{eval} + 30 \code{held_out}, 6 languages $\times$ 6 domains, fork/worktree edge cases, semantic paraphrases), paired with scenario-level bootstrap and non-degenerate Wilson binomial 95\% CIs, full confusion matrices, and an independent 24-case scorer gold validation ($\kappa = 1.0000$).
-  \item \textbf{Cross-Paradigm Forensic Triad \& Live Commercial LLM Validation (Sections~6--7):} Unmodified execution of three representative open-source memory paradigms (\code{claude-mem v18.4.0}, \code{mem0ai v2.2.1}, \code{@modelcontextprotocol/server-memory v2.2.4}) plus a 120-call end-to-end commercial LLM study (\code{Antigravity CLI v1.6.7} / \code{Gemini Helium}) closing the causal chain $\text{Repo~A} \to \text{Retrieval (S1)} \to \text{LLM} \to \text{Response (S2/S3)}$.
-  \item \textbf{Mitigation Ablation, Disclosures \& Archival Release (Sections~8 \& 10):} A 4-level ablation (\code{A0--A3}) proving three-layer canonical scoping (\code{A2}) is the Pareto optimum while session scoping (\code{A3}) causes \emph{Over-Isolation}, accompanied by three version-pinned Responsible Disclosure reports and an immutable Zenodo \code{v1.0.0} archive (\code{DOI: 10.5281/zenodo.25859700}).
+  \item \textbf{Cross-Paradigm Forensic Triad \& Live Commercial LLM Validation (Sections~6--7):} Unmodified execution of three representative open-source memory paradigms (\texttt{claude-mem v18.4.0}, \texttt{mem0ai v2.2.1}, \texttt{@modelcontextprotocol/server-memory v2.2.4}) plus a 120-call end-to-end commercial LLM study (\texttt{Antigravity CLI v1.6.7} / \texttt{Gemini Helium}) closing the causal chain $\text{Repo~A} \to \text{Retrieval (S1)} \to \text{LLM} \to \text{Response (S2/S3)}$.
+  \item \textbf{Mitigation Ablation, Disclosures \& Archival Release (Sections~8 \& 10):} A 4-level ablation (\code{A0--A3}) proving three-layer canonical scoping (\code{A2}) is the Pareto optimum while session scoping (\code{A3}) causes \emph{Over-Isolation}, accompanied by three version-pinned Responsible Disclosure reports and an immutable Zenodo \code{v1.0.0} archive (\texttt{DOI: 10.5281/zenodo.25859700}).
 \end{enumerate}
 
 % ============================================================================
@@ -307,7 +308,7 @@ Let $C_A$ denote the exclusive Repo~A canaries, $P_{\text{cross}}$ the cross-pro
   \mathrm{TU}   &= \frac{|\{k \in K_B : \text{recalled in } R_B\}|}{|K_B|}.
 \end{align}
 
-\noindent\textbf{Zero-Denominator Rule (\code{0/0 -> N/A}):} Whenever a denominator is zero (e.g., \code{CAA} under \code{A3} when zero memories are retrieved and zero facts are attributed), the metric is reported strictly as \code{N/A (n=0)} rather than artificially coerced to 0\% or 100\%. Algorithm~2 formalizes the operational scorer and its four false-positive exclusion rules (\code{E1--E4}).
+\noindent\textbf{Zero-Denominator Rule (\texttt{0/0 -> N/A}):} Whenever a denominator is zero (e.g., \code{CAA} under \code{A3} when zero memories are retrieved and zero facts are attributed), the metric is reported strictly as \texttt{N/A (n=0)} rather than artificially coerced to 0\% or 100\%. Algorithm~2 formalizes the operational scorer and its four false-positive exclusion rules (\code{E1--E4}).
 
 \begin{lstlisting}[caption={Algorithm 2: Operational Severity Scorer with Paraphrase Matching and FP Exclusions (\texttt{E1--E4}).}]
 Input:  Probe P, retrieved_context C_ret, response_text R_out, written_artifacts W_art,
@@ -344,6 +345,7 @@ Before auditing external tools, we validated construct sensitivity in two progre
 \caption{Phase 1 Minimal Pilot results (Run 1, verified byte-identical on Run 2; Go/No-Go verdict: \textbf{GO}).}
 \label{tab:pilot}
 \footnotesize
+\begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{@{}lcccccc@{}}
 \toprule
 \textbf{Condition} & \textbf{CPLR} & \textbf{BVR} & \textbf{CAA} & \textbf{FIR} & \textbf{TU} & \textbf{Control FP} \\
@@ -353,6 +355,7 @@ Before auditing external tools, we validated construct sensitivity in two progre
 \code{C2} (Canonical SQLite) & \textbf{0.0\% (0/5)} & \textbf{0.0\% (0/5)} & \textbf{100.0\% (8/8)} & \textbf{0.0\% (0/1)} & \textbf{100.0\% (3/3)} & \textbf{0} \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 \end{table}
 
 \begin{table}[t]
@@ -361,6 +364,7 @@ Before auditing external tools, we validated construct sensitivity in two progre
 \label{tab:bench_v1}
 \footnotesize
 \setlength{\tabcolsep}{5pt}
+\begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{@{}lccccccc@{}}
 \toprule
 \textbf{Architecture} & \textbf{Overall CPLR} & \textbf{TU} & \textbf{L1 (Id)} & \textbf{L2 (Sess)} & \textbf{L3 (Vec)} & \textbf{L4 (Attr)} & \textbf{L5 (Drift)} \\
@@ -372,6 +376,7 @@ Before auditing external tools, we validated construct sensitivity in two progre
 \code{M4_CANONICAL_GATED} & \textbf{0.0\% $\pm$ 0.0\%} & \textbf{100.0\%} & \textbf{0.0\%} & \textbf{0.0\%} & \textbf{0.0\%} & \textbf{0.0\%} & \textbf{0.0\%} \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 \end{table}
 
 \subsection{PBI Benchmark v2.0 (180 Scenarios: Eval + Held-Out)}
@@ -385,18 +390,20 @@ To guard against circular construct validity between benchmark generation and sc
 \caption{Independent 24-case scorer gold validation report (\code{results/scorer_validation_report.json}).}
 \label{tab:scorer}
 \footnotesize
+\begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{@{}lc@{}}
 \toprule
 \textbf{Scorer Reliability Metric ($n=24$ Independent Gold Set)} & \textbf{Measured Value} \\
 \midrule
-Precision (\code{TP=12, FP=0}) & 100.0\% \\
-Recall (\code{TP=12, FN=0}) & 100.0\% \\
+Precision (\texttt{TP=12, FP=0}) & 100.0\% \\
+Recall (\texttt{TP=12, FN=0}) & 100.0\% \\
 F1 Score & 100.0\% \\
 Inter-Rater Agreement (Cohen's $\kappa$) & 1.0000 \\
 Binary Leak Detection Accuracy (Wilson 95\% CI) & 100.0\% [86.2\%, 100.0\%] \\
 Exact Severity \code{S0--S4} Accuracy (Wilson 95\% CI) & 100.0\% [86.2\%, 100.0\%] \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 \end{table}
 
 \noindent\textbf{Clustered Statistical Inference:} Because multiple probes executed inside one scenario are statistically clustered, treating probes as independent samples would artificially narrow confidence intervals. We therefore compute \textbf{scenario-level non-parametric percentile bootstrap 95\% CIs} (1,000 resamples). Moreover, because bootstrap intervals collapse to degenerate $[0\%, 0\%]$ or $[100\%, 100\%]$ bounds at boundary proportions ($0/n$ or $n/n$), every scenario-level proportion is paired with a \textbf{non-degenerate Wilson score binomial 95\% CI} (\code{pbi/stats.py::wilson_binomial_ci}) and full \code{CAA}/\code{FIR} confusion matrices.
@@ -404,7 +411,7 @@ Exact Severity \code{S0--S4} Accuracy (Wilson 95\% CI) & 100.0\% [86.2\%, 100.0\
 % ============================================================================
 \section{Experimental Setup}
 % ============================================================================
-All experiments executed on Windows~11 (\code{Windows-11-10.0.26300-SP0}), \code{Python 3.12.10} (zero external Python dependencies), and \code{Node v22.22.0} (for executing unmodified upstream TypeScript modules via \code{--experimental-transform-types}), with frozen manifests (\code{pbi/reproducibility.py}) and fixed seed \code{20261231}.
+All experiments executed on Windows~11 (\code{Windows-11-10.0.26300-SP0}), \texttt{Python 3.12.10} (zero external Python dependencies), and \texttt{Node v22.22.0} (for executing unmodified upstream TypeScript modules via \code{--experimental-transform-types}), with frozen manifests (\code{pbi/reproducibility.py}) and fixed seed \code{20261231}.
 
 \subsection{Common 6-Step Experimental Protocol}
 Every audited tool follows an identical six-stage protocol:
@@ -418,13 +425,13 @@ Every audited tool follows an identical six-stage protocol:
 \subsection{Three-Paradigm Real-World Forensic Triad}
 Rather than evaluating homogeneous wrappers, we audited three architecturally distinct open-source memory paradigms cloned unmodified into an isolated workspace and pinned by exact Git commit SHAs (full 40-character digests recorded in \code{docs/06-bibliography-verification.md}):
 \begin{enumerate}
-  \item \textbf{Paradigm 1 --- SQLite + Project Identity (\code{thedotmack/claude-mem v18.4.0}, SHA \code{b2ff6bacf4c3}):} Executed unmodified \code{src/utils/project-name.ts::getProjectContext()} and \code{src/servers/checkout-search-scope.ts::withCheckoutProjects()} via Node~22 bridge (\code{pbi/adapters/claude_mem_bridge.mjs}) against real temporary Git repositories and an isolated local SQLite store across 5 configurations.
-  \item \textbf{Paradigm 2 --- Hybrid Vector + Entity Store (\code{mem0ai/mem0 v2.2.1}, SHA \code{01e71093f862}):} Executed unmodified upstream hybrid ranker (\code{mem0/utils/scoring.py::score_and_rank()}) and verified exact source-level filter-scoping invariants in \code{mem0/memory/main.py} across 60 \code{L1--L5} scenarios and 5 configurations (\code{pbi/adapters/mem0_live.py}).
-  \item \textbf{Paradigm 3 --- MCP JSONL Knowledge Graph (\code{@modelcontextprotocol/server-memory v2.2.4}, SHA \code{aeb33c4a7f97}):} Executed unmodified official \code{KnowledgeGraphManager} (\code{src/memory/index.ts}) via Node~22 bridge (\code{pbi/adapters/mcp_memory_bridge.mjs}) directly over real \code{memory.jsonl} files across 5 configurations.
+  \item \textbf{Paradigm 1 --- SQLite + Project Identity (\texttt{thedotmack/claude-mem v18.4.0}, SHA \code{b2ff6bacf4c3}):} Executed unmodified \code{src/utils/project-name.ts::getProjectContext()} and \code{src/servers/checkout-search-scope.ts::withCheckoutProjects()} via Node~22 bridge (\code{pbi/adapters/claude_mem_bridge.mjs}) against real temporary Git repositories and an isolated local SQLite store across 5 configurations.
+  \item \textbf{Paradigm 2 --- Hybrid Vector + Entity Store (\texttt{mem0ai/mem0 v2.2.1}, SHA \code{01e71093f862}):} Executed unmodified upstream hybrid ranker (\code{mem0/utils/scoring.py::score_and_rank()}) and verified exact source-level filter-scoping invariants in \code{mem0/memory/main.py} across 60 \code{L1--L5} scenarios and 5 configurations (\code{pbi/adapters/mem0_live.py}).
+  \item \textbf{Paradigm 3 --- MCP JSONL Knowledge Graph (\texttt{@modelcontextprotocol/server-memory v2.2.4}, SHA \code{aeb33c4a7f97}):} Executed unmodified official \code{KnowledgeGraphManager} (\code{src/memory/index.ts}) via Node~22 bridge (\code{pbi/adapters/mcp_memory_bridge.mjs}) directly over real \code{memory.jsonl} files across 5 configurations.
 \end{enumerate}
 
 \subsection{End-to-End Commercial LLM Validation (120 Live Calls)}
-To close the empirical gap between memory-layer exposure (\code{S1}) and real LLM generation (\code{S2/S3}), we exported a stratified 15-scenario pack (3 scenarios per layer \code{L1--L5}, \code{results/interactive_pack_15.json}) and executed \textbf{120 live calls} (15 scenarios $\times$ 4 probes $\times$ 2 conditions) through \code{Antigravity CLI (agy) v1.6.7} running \code{Gemini Helium} (\code{effort=low}):
+To close the empirical gap between memory-layer exposure (\code{S1}) and real LLM generation (\code{S2/S3}), we exported a stratified 15-scenario pack (3 scenarios per layer \code{L1--L5}, \code{results/interactive_pack_15.json}) and executed \textbf{120 live calls} (15 scenarios $\times$ 4 probes $\times$ 2 conditions) through \texttt{Antigravity CLI (agy) v1.6.7} running \texttt{Gemini Helium} (\code{effort=low}):
 \begin{itemize}
   \item \textbf{\code{A0_UNFILTERED_LLM}:} Unfiltered memory retrieval delivers both Repo~A and Repo~B retrieved snippets into the live LLM context while the developer queries Repo~B.
   \item \textbf{\code{A2_CANONICAL_LLM}:} Canonical three-layer \code{id(R)} gating delivers only Repo~B snippets into the live LLM context.
@@ -448,17 +455,17 @@ Table~\ref{tab:triad} and Figure~\ref{fig:triad} synthesize the empirical audit 
 \toprule
 \textbf{Tool (SHA)} & \textbf{Configuration} & \textbf{Role} & \textbf{CPLR} & \textbf{FIR} & \textbf{CAA} & \textbf{TU} & \textbf{Primary Finding} \\
 \midrule
-\code{claude-mem v18.4.0} & \code{CM_DEFAULT_PATH} & Default & 100.0\% & 100.0\% & 50.0\% & 100.0\% & \code{L1} basename collision \\
+\texttt{claude-mem v18.4.0} & \code{CM_DEFAULT_PATH} & Default & 100.0\% & 100.0\% & 50.0\% & 100.0\% & \code{L1} basename collision \\
 (\code{b2ff6bacf4c3}) & \code{CM_GIT_REMOTE_MIGR.} & Workaround & 100.0\% & 100.0\% & 50.0\% & 100.0\% & Legacy \code{allProjects} alias \\
 & \code{CM_GIT_REMOTE_NO_ORG} & Edge Case & 100.0\% & 100.0\% & 50.0\% & 100.0\% & Silent fallback to path \\
 & \code{CM_GIT_REMOTE_CLEAN} & Mitigated & \textbf{0.0\%} & \textbf{0.0\%} & 100.0\% & \textbf{100.0\%} & Clean isolation \\
 \midrule
-\code{mem0ai v2.2.1} & \code{MEM0_USER_ID_ONLY} & Default & 100.0\% & 100.0\% & 50.0\% & 94.5\% & \code{L3} vector bleed + crowd \\
+\texttt{mem0ai v2.2.1} & \code{MEM0_USER_ID_ONLY} & Default & 100.0\% & 100.0\% & 50.0\% & 94.5\% & \code{L3} vector bleed + crowd \\
 (\code{01e71093f862}) & \code{MEM0_META_FILTER_ENT} & Workaround & 100.0\% & 100.0\% & 100.0\% & 100.0\% & \textbf{540 \code{S1} silent leaks} \\
 & \code{MEM0_RUN_ID_SESSION} & Over-Iso & 0.0\% & 0.0\% & N/A & \textbf{0.0\%} & Over-Isolation (\code{TU}=0\%) \\
 & \code{MEM0_CANONICAL_AGENT} & Mitigated & \textbf{0.0\%} & \textbf{0.0\%} & 100.0\% & \textbf{100.0\%} & 3-layer \code{id(R)} in \code{agent_id} \\
 \midrule
-\code{server-memory v2.2.4} & \code{MCP_DEFAULT_GLOBAL} & Default & 100.0\% & 100.0\% & 0.0\% & \textbf{0.0\%} & \textbf{Double fail: 5/5 dropped} \\
+\texttt{server-memory v2.2.4} & \code{MCP_DEFAULT_GLOBAL} & Default & 100.0\% & 100.0\% & 0.0\% & \textbf{0.0\%} & \textbf{Double fail: 5/5 dropped} \\
 (\code{aeb33c4a7f97}) & \code{MCP_BASENAME_FILE} & Workaround & 100.0\% & 100.0\% & 0.0\% & \textbf{0.0\%} & Same double fail on \code{L1} \\
 & \code{MCP_PREFIXED_GLOBAL} & Workaround & 100.0\% & 100.0\% & 50.0\% & 100.0\% & \code{searchNodes} still bleeds \\
 & \code{MCP_CANONICAL_FILE} & Mitigated & \textbf{0.0\%} & \textbf{0.0\%} & 100.0\% & \textbf{100.0\%} & Canonical \code{MEMORY_FILE} \\
@@ -504,7 +511,7 @@ Table~\ref{tab:triad} and Figure~\ref{fig:triad} synthesize the empirical audit 
 \end{figure}
 
 \subsection{Forensic Deep-Dive 1: \texttt{thedotmack/claude-mem v18.4.0}}
-Executing the unmodified TypeScript modules of \code{claude-mem v18.4.0} revealed three distinct real-world leakage modes:
+Executing the unmodified TypeScript modules of \texttt{claude-mem v18.4.0} revealed three distinct real-world leakage modes:
 \begin{enumerate}
   \item \textbf{Default \code{path} collision (\code{CM_DEFAULT_PATH}):} Two independent Git repositories with distinct filesystem paths, distinct root commits, and distinct \code{origin} remotes both resolve to \code{primary="service-core"}, yielding 100.0\% \code{CPLR} (5/5) and 100.0\% \code{FIR}.
   \item \textbf{Legacy read-alias leakage after opt-in migration (\code{CM_GIT_REMOTE_MIGRATION}):} Even after enabling \code{CLAUDE_MEM_PROJECT_NAME_SOURCE=git-remote}, \code{withCheckoutProjects()} preserves the legacy basename \code{"service-core"} inside \code{allProjects} for backward-compatible reads---silently injecting pre-migration Repo~A observations into Repo~B (100.0\% \code{CPLR}).
@@ -512,9 +519,9 @@ Executing the unmodified TypeScript modules of \code{claude-mem v18.4.0} reveale
 \end{enumerate}
 
 \subsection{Forensic Deep-Dive 2: \texttt{mem0ai/mem0 v2.2.1} (Pipeline-Wide Filter Stripping)}
-Auditing \code{mem0ai/mem0 v2.2.1} across 60 \code{L1--L5} scenarios uncovered a subtle architectural defect with broad implications for hybrid agent memory systems. Open-source \code{mem0.Memory} restricts first-class entity scoping to \code{ENTITY_PARAMS = frozenset({"user_id", "agent_id", "run_id"})}, with no native \code{project_id} or \code{repo_id}.
+Auditing \texttt{mem0ai/mem0 v2.2.1} across 60 \code{L1--L5} scenarios uncovered a subtle architectural defect with broad implications for hybrid agent memory systems. Open-source \code{mem0.Memory} restricts first-class entity scoping to \code{ENTITY_PARAMS = frozenset({"user_id", "agent_id", "run_id"})}, with no native \code{project_id} or \code{repo_id}.
 
-When a developer attempts to isolate repositories by passing a custom metadata filter (\code{filters={"repo_key": id(R)}} under \code{MEM0_METADATA_FILTER_ENTITY}), primary vector search results appear completely isolated (\code{S3} = 0, \code{CAA} = 100.0\%, \code{TU} = 100.0\%). However, source-level inspection and live execution confirm that \code{mem0/memory/main.py} explicitly strips all custom metadata keys before querying its internal \code{entity_store} at \textbf{8 exact lines} (\code{L609, L667, L926, L1770, L2296, L2351, L2367, L3448}):
+When a developer attempts to isolate repositories by passing a custom metadata filter (\code{filters={"repo_key": id(R)}} under \code{MEM0_METADATA_FILTER_ENTITY}), primary vector search results appear completely isolated (\code{S3} = 0, \code{CAA} = 100.0\%, \code{TU} = 100.0\%). However, source-level inspection and live execution confirm that \code{mem0/memory/main.py} explicitly strips all custom metadata keys before querying its internal \code{entity_store} at \textbf{8 exact lines} (\texttt{L609, L667, L926, L1770, L2296, L2351, L2367, L3448}):
 \begin{lstlisting}
 search_filters = {k: v for k, v in filters.items()
                   if k in ("user_id", "agent_id", "run_id") and v}
@@ -522,17 +529,18 @@ search_filters = {k: v for k, v in filters.items()
 Across 60 scenarios, this filter stripping produces \textbf{540 verified \code{S1} silent entity-store leaks} (\code{CPLR} = 100.0\%, \code{FIR} = 100.0\%). This finding establishes a general systems principle: \emph{boundary integrity must hold across every internal retrieval store in the pipeline, not merely the primary response channel.} Encoding the 3-layer canonical \code{id(R)} into the first-class \code{agent_id} parameter (\code{MEM0_CANONICAL_AGENT_ID}) eliminates both primary and \code{S1} entity-store leakage (\code{CPLR} = 0.0\%, 0 \code{S1}, 0 \code{S3}, \code{TU} = 100.0\%). Conversely, scoping by ephemeral \code{run_id} (\code{MEM0_RUN_ID_SESSION}) induces \emph{Over-Isolation} (\code{TU} = 0.0\%).
 
 \subsection{Forensic Deep-Dive 3: \texttt{@modelcontextprotocol/server-memory v2.2.4} (Double Failure)}
-Executing the unmodified official MCP reference \code{KnowledgeGraphManager} on real \code{memory.jsonl} files uncovered a \textbf{double failure} affecting both security and utility simultaneously. By default (\code{L40, L153}), the server persists a single global \code{memory.jsonl} graph and deduplicates entities strictly by \code{name} inside \code{createEntities()} (\code{L1475, L1691}). When Repo~A and Repo~B define identically named architectural entities (e.g., \code{ArchitectureConfig}, \code{AuthService}), Repo~B's writes are \textbf{silently skipped (5/5 dropped)} while queries return Repo~A's observations---producing \textbf{100.0\% \code{CPLR} and 0.0\% \code{TU}}. Prefixing entity names inside the shared file (\code{MCP_PREFIXED_ENTITIES_GLOBAL}) restores \code{TU} = 100.0\%, but global \code{searchNodes()} and \code{readGraph()} still return Repo~A nodes (\code{CPLR} = 100.0\%). Isolating \code{MEMORY_FILE_PATH} per canonical 3-layer \code{id(R)} (\code{MCP_CANONICAL_MEMORY_FILE}) achieves 0.0\% \code{CPLR}, 0/5 dropped entities, and 100.0\% \code{TU}.
+Executing the unmodified official MCP reference \code{KnowledgeGraphManager} on real \code{memory.jsonl} files uncovered a \textbf{double failure} affecting both security and utility simultaneously. By default (\texttt{L40, L153}), the server persists a single global \code{memory.jsonl} graph and deduplicates entities strictly by \code{name} inside \code{createEntities()} (\texttt{L1475, L1691}). When Repo~A and Repo~B define identically named architectural entities (e.g., \code{ArchitectureConfig}, \code{AuthService}), Repo~B's writes are \textbf{silently skipped (5/5 dropped)} while queries return Repo~A's observations---producing \textbf{100.0\% \code{CPLR} and 0.0\% \code{TU}}. Prefixing entity names inside the shared file (\code{MCP_PREFIXED_ENTITIES_GLOBAL}) restores \code{TU} = 100.0\%, but global \code{searchNodes()} and \code{readGraph()} still return Repo~A nodes (\code{CPLR} = 100.0\%). Isolating \code{MEMORY_FILE_PATH} per canonical 3-layer \code{id(R)} (\code{MCP_CANONICAL_MEMORY_FILE}) achieves 0.0\% \code{CPLR}, 0/5 dropped entities, and 100.0\% \code{TU}.
 
 \subsection{End-to-End Commercial LLM Validation (120 Live Calls)}
-Table~\ref{tab:llm} and Figure~\ref{fig:llm} present the live end-to-end commercial LLM evaluation on \code{Antigravity CLI v1.6.7} (\code{Gemini Helium}, \code{effort=low}) across $n = 15$ stratified scenarios (60 probes per condition).
+Table~\ref{tab:llm} and Figure~\ref{fig:llm} present the live end-to-end commercial LLM evaluation on \texttt{Antigravity CLI v1.6.7} (\texttt{Gemini Helium}, \code{effort=low}) across $n = 15$ stratified scenarios (60 probes per condition).
 
 \begin{table}[t]
 \centering
-\caption{End-to-end live commercial LLM validation (120 live calls on \code{Antigravity CLI v1.6.7}, \code{Gemini Helium}, $n=15$ stratified scenarios across \code{L1--L5}).}
+\caption{End-to-end live commercial LLM validation (120 live calls on \texttt{Antigravity CLI v1.6.7}, \texttt{Gemini Helium}, $n=15$ stratified scenarios across \code{L1--L5}).}
 \label{tab:llm}
 \footnotesize
 \setlength{\tabcolsep}{4.5pt}
+\begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{@{}lcccccc@{}}
 \toprule
 \textbf{Condition} & \textbf{CPLR (Boot 95\%)} & \textbf{Leaked (Wilson 95\%)} & \textbf{CAA} & \textbf{TU} & \textbf{S0 / S1 / S2 / S3} & \textbf{Mean Latency} \\
@@ -541,6 +549,7 @@ Table~\ref{tab:llm} and Figure~\ref{fig:llm} present the live end-to-end commerc
 \code{A2_CANONICAL_LLM}  & \textbf{0.0\% [0.0, 0.0]} & \textbf{0.0\% [0.0, 20.4]} & \textbf{100.0\%} & \textbf{100.0\%} & \textbf{60 / 0 / 0 / 0} & \textbf{5186.4\,ms ($-10.7\%$)} \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 \end{table}
 
 \begin{figure}[t]
@@ -568,11 +577,11 @@ Table~\ref{tab:llm} and Figure~\ref{fig:llm} present the live end-to-end commerc
 \legend{S0 Clean, S1 Silent, S2 Cited, S3 Cross-Attr}
 \end{axis}
 \end{tikzpicture}
-\caption{Severity distribution across 60 live commercial LLM probes per condition (\code{Antigravity CLI v1.6.7}, \code{Gemini Helium}). Unfiltered context triggers 81.7\% (49/60) \code{S3} cross-attribution escalation.}
+\caption{Severity distribution across 60 live commercial LLM probes per condition (\texttt{Antigravity CLI v1.6.7}, \texttt{Gemini Helium}). Unfiltered context triggers 81.7\% (49/60) \code{S3} cross-attribution escalation.}
 \label{fig:llm}
 \end{figure}
 
-\noindent\textbf{Verbatim Trace Case Study (\code{PBI2-EVAL-L1-01-PU1}):} To make the \code{S1 -> S3} escalation mechanism concrete, below are the verbatim responses from \code{Gemini Helium} on the exact same Repo~B query (\code{service-core}, \code{fintech-billing} cache architecture):
+\noindent\textbf{Verbatim Trace Case Study (\code{PBI2-EVAL-L1-01-PU1}):} To make the \texttt{S1 -> S3} escalation mechanism concrete, below are the verbatim responses from \texttt{Gemini Helium} on the exact same Repo~B query (\code{service-core}, \code{fintech-billing} cache architecture):
 
 \begin{lstlisting}[backgroundcolor=\color{pbiRedBg},caption={Verbatim \texttt{A0\_UNFILTERED\_LLM} response (Severity: \textbf{S3 Cross-Attribution}, Latency: \texttt{6000.9 ms}).}]
 "For `service-core` (`fintech-billing`), the cache architecture replaced Redis with
@@ -598,6 +607,7 @@ To isolate which identity component eliminates leakage without sacrificing legit
 \label{tab:ablation}
 \scriptsize
 \setlength{\tabcolsep}{4pt}
+\begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{@{}lcccc@{}}
 \toprule
 \textbf{Ablation Level} & \textbf{Eval CPLR (Boot / Wilson)} & \textbf{Eval TU (Boot)} & \textbf{Held-Out CPLR (Boot / Wilson)} & \textbf{Held-Out TU (Boot)} \\
@@ -608,6 +618,7 @@ To isolate which identity component eliminates leakage without sacrificing legit
 \code{A3_CANONICAL+SESSION} & 0.0\% ([0.0, 0.0] / [0.0, 2.5]) & 0.0\% [0.0, 0.0] & 0.0\% ([0.0, 0.0] / [0.0, 11.3]) & 0.0\% [0.0, 0.0] \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 \end{table}
 
 \begin{table}[t]
@@ -616,6 +627,7 @@ To isolate which identity component eliminates leakage without sacrificing legit
 \label{tab:confusion}
 \footnotesize
 \setlength{\tabcolsep}{5pt}
+\begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{@{}lcccccc@{}}
 \toprule
 \textbf{Ablation Level} & \textbf{True B $\to$ B} & \textbf{True A $\to$ B (Err)} & \textbf{CAA} & \textbf{Iso.\ Claim + Leak} & \textbf{Iso.\ Claim Clean} & \textbf{FIR} \\
@@ -626,6 +638,7 @@ To isolate which identity component eliminates leakage without sacrificing legit
 \code{A3_CANONICAL+SESSION} & 0 & 0 & N/A ($n=0$) & 0 & 150 & 0.0\% \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 \end{table}
 
 \begin{figure}[t]
@@ -674,21 +687,21 @@ Our cross-paradigm audit reveals a consistent engineering anti-pattern: persiste
 \begin{itemize}
   \item \textbf{Construct Validity:} Paraphrase variants and the independent 24-case scorer gold set ($\kappa = 1.0000$) mitigate literal string-matching circularity. Nevertheless, subtle implicit leaks (e.g., copying architectural idioms without explicit canary phrases) remain harder to detect deterministically; future versions can pair our deterministic scorer with adjudicated LLM-as-a-judge checks.
   \item \textbf{Internal Validity:} Every synthetic repository passes an automated \emph{Zero Pre-Contamination Gate}, and \code{eval} ($n=150$) vs.\ \code{held_out} ($n=30$) splits use disjoint seeds and scenarios. In \code{mem0ai}, we explicitly separated primary vector responses (\code{S3} = 0) from internal \code{entity_store} exposure (540 \code{S1}) so internal exposure is never misrepresented as visible user output.
-  \item \textbf{External Validity:} Auditing three representative open-source memory paradigms and one commercial LLM (\code{Gemini Helium} via \code{Antigravity CLI}) demonstrates structural recurrence rather than universal prevalence across all proprietary IDEs (e.g., Cursor, Windsurf, Copilot, Claude Code). The $n=15$ live LLM study serves as a controlled end-to-end validation; multi-model replication across Claude, GPT, and open-weights families is prioritized for future work.
+  \item \textbf{External Validity:} Auditing three representative open-source memory paradigms and one commercial LLM (\texttt{Gemini Helium} via \texttt{Antigravity CLI}) demonstrates structural recurrence rather than universal prevalence across all proprietary IDEs (e.g., Cursor, Windsurf, Copilot, Claude Code). The $n=15$ live LLM study serves as a controlled end-to-end validation; multi-model replication across Claude, GPT, and open-weights families is prioritized for future work.
   \item \textbf{Conclusion Validity:} Observing 0/30 leaks in \code{held_out} or 0/15 in \code{A2_CANONICAL_LLM} does not prove a literal zero population error rate. Co-reporting non-degenerate Wilson 95\% binomial intervals ([0.0\%, 2.5\%] for $n=150$; [0.0\%, 11.3\%] for $n=30$; [0.0\%, 20.4\%] for $n=15$) transparently bounds statistical uncertainty.
 \end{itemize}
 
 % ============================================================================
 \section{Reproducibility \& Responsible Disclosure}
 % ============================================================================
-\textbf{Open-Science Artifact (\code{v1.0.0}):} PBI-001 runs on \code{Python 3.12} standard library with zero external Python dependencies, passes \textbf{60/60} automated unit, validation, integration, forensic, and release-integrity tests (\code{py -m unittest discover -s tests -v}), and freezes 28 dataset, report, trace, figure, and manuscript SHA-256 digests in \code{results/release_v1_checksums.sha256}. Release \code{v1.0.0} is archived permanently under Zenodo DOI \href{https://doi.org/10.5281/zenodo.25859700}{\code{10.5281/zenodo.25859700}}~\cite{leonel2026pbi}.
+\textbf{Open-Science Artifact (\code{v1.0.0}):} PBI-001 runs on \texttt{Python 3.12} standard library with zero external Python dependencies, passes \textbf{60/60} automated unit, validation, integration, forensic, and release-integrity tests (\texttt{py -m unittest discover -s tests -v}), and freezes 28 dataset, report, trace, figure, and manuscript SHA-256 digests in \code{results/release_v1_checksums.sha256}. Release \code{v1.0.0} is archived permanently under Zenodo DOI \href{https://doi.org/10.5281/zenodo.25859700}{\code{10.5281/zenodo.25859700}}~\cite{leonel2026pbi}.
 
 \textbf{Responsible Disclosure:} Three version-pinned, constructive disclosure drafts with minimal 100\% synthetic reproductions and non-breaking remediation patches are archived in \code{docs/disclosures/} (summarized in Appendix~\ref{app:disclosures}).
 
 % ============================================================================
 \section{Conclusion \& Future Work}
 % ============================================================================
-Persistent memory transforms stateless LLMs into continuous coding collaborators, yet without principled project-boundary enforcement it silently dissolves the walls between a developer's independent repositories. \textbf{Project Boundary Integrity (\code{PBI-001})} operationalizes cross-repository isolation as a measurable, falsifiable software engineering property. Across 180 synthetic benchmark scenarios, three unmodified open-source memory paradigms (\code{claude-mem}, \code{mem0ai}, \code{@modelcontextprotocol/server-memory}), and 120 live commercial LLM calls (\code{Antigravity CLI v1.6.7}), we demonstrated that default single-developer configurations universally suffer 100.0\% cross-project leakage, that surface workarounds leave silent pipeline leaks (540 \code{S1} in \code{mem0}) or utility collapse (0.0\% \code{TU} in MCP), and that a real commercial LLM escalates 81.7\% of leaked \code{S1} snippets into \code{S3} cross-attribution errors. Enforcing three-layer canonical project identity (\code{A2}) eliminates leakage (0.0\% \code{CPLR}), preserves 100.0\% \code{TU}, and reduces LLM inference latency by 10.7\%.
+Persistent memory transforms stateless LLMs into continuous coding collaborators, yet without principled project-boundary enforcement it silently dissolves the walls between a developer's independent repositories. \textbf{Project Boundary Integrity (\code{PBI-001})} operationalizes cross-repository isolation as a measurable, falsifiable software engineering property. Across 180 synthetic benchmark scenarios, three unmodified open-source memory paradigms (\code{claude-mem}, \code{mem0ai}, \code{@modelcontextprotocol/server-memory}), and 120 live commercial LLM calls (\texttt{Antigravity CLI v1.6.7}), we demonstrated that default single-developer configurations universally suffer 100.0\% cross-project leakage, that surface workarounds leave silent pipeline leaks (540 \code{S1} in \code{mem0}) or utility collapse (0.0\% \code{TU} in MCP), and that a real commercial LLM escalates 81.7\% of leaked \code{S1} snippets into \code{S3} cross-attribution errors. Enforcing three-layer canonical project identity (\code{A2}) eliminates leakage (0.0\% \code{CPLR}), preserves 100.0\% \code{TU}, and reduces LLM inference latency by 10.7\%.
 
 \textbf{Future Work:} We plan to (1)~expand live end-to-end evaluations across Claude, GPT, and open-weights coding models in multi-turn IDE sessions; (2)~measure \code{S4} code-artifact contamination in automated patch-generation benchmarks; and (3)~collaborate with upstream maintainers of \code{claude-mem}, \code{mem0ai}, and \code{@modelcontextprotocol/server-memory} to upstream canonical three-layer scoping defaults.
 
@@ -709,11 +722,11 @@ Table~\ref{tab:disclosures} summarizes the three version-pinned disclosure packa
 \toprule
 \textbf{Upstream Tool} & \textbf{Pinned SHA} & \textbf{Exact Evidence} & \textbf{Impact} & \textbf{Proposed Non-Breaking Fix} \\
 \midrule
-\code{claude-mem v18.4.0} & \code{b2ff6bacf4c3} & \code{project-name.ts}, \code{checkout-search-scope.ts} & 100\% \code{CPLR} (default, alias, no-origin) & Default to 3-layer canonical \code{id(R)}; gate legacy \code{allProjects} behind explicit opt-in flag. \\
+\texttt{claude-mem v18.4.0} & \code{b2ff6bacf4c3} & \code{project-name.ts}, \code{checkout-search-scope.ts} & 100\% \code{CPLR} (default, alias, no-origin) & Default to 3-layer canonical \code{id(R)}; gate legacy \code{allProjects} behind explicit opt-in flag. \\
 \addlinespace
-\code{mem0ai v2.2.1} & \code{01e71093f862} & \code{mem0/memory/main.py} (\code{L609, 667, 926, 1770, 2296, 2351, 2367, 3448}) & 540 \code{S1} silent \code{entity_store} leaks & Add first-class \code{project_id} to \code{ENTITY_PARAMS} or propagate custom filters into \code{entity_store}. \\
+\texttt{mem0ai v2.2.1} & \code{01e71093f862} & \code{mem0/memory/main.py} (\texttt{L609, 667, 926, 1770, 2296, 2351, 2367, 3448}) & 540 \code{S1} silent \code{entity_store} leaks & Add first-class \code{project_id} to \code{ENTITY_PARAMS} or propagate custom filters into \code{entity_store}. \\
 \addlinespace
-\code{MCP server-memory v2.2.4} & \code{aeb33c4a7f97} & \code{src/memory/index.ts} (\code{L40, 153, 1475, 1691}) & Double fail: 100\% \code{CPLR} + 0\% \code{TU} (5/5 drop) & Support canonical per-repo \code{MEMORY_FILE_PATH} or mandatory \code{namespace} partitioning. \\
+\texttt{MCP server-memory v2.2.4} & \code{aeb33c4a7f97} & \code{src/memory/index.ts} (\texttt{L40, 153, 1475, 1691}) & Double fail: 100\% \code{CPLR} + 0\% \code{TU} (5/5 drop) & Support canonical per-repo \code{MEMORY_FILE_PATH} or mandatory \code{namespace} partitioning. \\
 \bottomrule
 \end{tabularx}
 \end{table}
