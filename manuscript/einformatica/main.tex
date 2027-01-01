@@ -226,7 +226,7 @@ VibeMemBench~\cite{fan2026vibemembench} & arXiv preprint & Yes & No & Yes & Util
 CrossSWE~\cite{chen2026crossswe} & arXiv preprint & Yes & Authorized & Yes & No & Joint multi-repo dev \\
 Day et al.~\cite{day2026topology} & CAMLIS preprint & Yes & Adversarial & Yes & No & Workspace topology IPI \\
 WPP Research~\cite{wpp2026claudemem} & Industry report & Yes & Anecdotal & Yes & No & Folder-collision case note \\
-\textbf{PBI-001 (This Work)}~\cite{leonel2026pbi} & \textbf{Open v1.2.0} & \textbf{Yes} & \textbf{Unauth.\ bleed} & \textbf{Yes} & \textbf{TU + FIR} & \textbf{Boundary integrity audit} \\
+\textbf{PBI-001 (This Work)}~\cite{leonel2026pbi} & \textbf{Open v1.2.2} & \textbf{Yes} & \textbf{Unauth.\ bleed} & \textbf{Yes} & \textbf{TU + FIR} & \textbf{Boundary integrity audit} \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -332,7 +332,7 @@ As an honest confound note, latency savings reflect both shorter \code{A2} input
 
 \begin{table}[t]
 \centering
-\caption{Live cross-family commercial LLM validation (360 total calls via \code{Antigravity CLI v1.6.7}, controlled context injection, $n=15$ scenarios / $60$ probes per condition).}
+\caption{Live cross-family commercial LLM validation (360 total calls via \code{Antigravity CLI v1.6.7}, controlled context injection, $n=15$ scenarios / $60$ probes per condition). \code{CAA} reports pooled accuracy (\code{ok/tot}); unweighted scenario means under \code{A0} are 55.5\% (\code{Helium}), 56.7\% (\code{Neon}), and 50.0\% (\code{Sonnet 5.5}).}
 \label{tab:llm}
 \scriptsize
 \setlength{\tabcolsep}{2.8pt}
@@ -341,10 +341,10 @@ As an honest confound note, latency savings reflect both shorter \code{A2} input
 \toprule
 \textbf{Model (Provider)} & \textbf{Condition} & \textbf{Scen.\ CPLR (Wil.)} & \textbf{Probe S3 (Wil.)} & \textbf{CAA (ok/tot) / TU} & \textbf{S0/S1b/S2/S3} & \textbf{Mean / Med (IQR) ms} & \textbf{Faster ($p$)} \\
 \midrule
-Helium (low, Google) & \code{A0\_UNFILTERED\_LLM} & 100.0\% [79.6, 100] & 81.7\% [70.1, 89.4] & 55.5\% (88/153) / 100\% & 0 / 5 / 6 / \textbf{49} & 5811.0 / 5756.1 (641.3) & --- \\
+Helium (low, Google) & \code{A0\_UNFILTERED\_LLM} & 100.0\% [79.6, 100] & 81.7\% [70.1, 89.4] & 57.5\% (88/153) / 100\% & 0 / 5 / 6 / \textbf{49} & 5811.0 / 5756.1 (641.3) & --- \\
 Helium (low, Google) & \code{A2\_CANONICAL\_LLM} & \textbf{0.0\% [0.0, 20.4]} & \textbf{0.0\% [0.0, 6.0]} & \textbf{100\% (49/49) / 100\%} & \textbf{60} / 0 / 0 / 0 & \textbf{5186.4 / 5057.1 (389.0)} & 14/15 ($4.9\!\times\!10^{-4}$) \\
 \addlinespace
-Neon (low, Google) & \code{A0\_UNFILTERED\_LLM} & 100.0\% [79.6, 100] & 61.7\% [49.0, 72.9] & 56.7\% (51/92) / 100\% & 0 / 22 / 1 / \textbf{37} & 7384.4 / 7210.4 (1843.9) & --- \\
+Neon (low, Google) & \code{A0\_UNFILTERED\_LLM} & 100.0\% [79.6, 100] & 61.7\% [49.0, 72.9] & 55.4\% (51/92) / 100\% & 0 / 22 / 1 / \textbf{37} & 7384.4 / 7210.4 (1843.9) & --- \\
 Neon (low, Google) & \code{A2\_CANONICAL\_LLM} & \textbf{0.0\% [0.0, 20.4]} & \textbf{0.0\% [0.0, 6.0]} & \textbf{100\% (45/45) / 100\%} & \textbf{60} / 0 / 0 / 0 & \textbf{6089.0 / 5978.4 (672.8)} & \textbf{15/15 ($6.1\!\times\!10^{-5}$)} \\
 \addlinespace
 Sonnet 5.5 (low, Anth.) & \code{A0\_UNFILTERED\_LLM} & 100.0\% [79.6, 100] & 75.0\% [62.8, 84.2] & 50.0\% (45/90) / 100\% & 0 / 15 / 0 / \textbf{45} & 5316.3 / 5263.1 (603.7) & --- \\
@@ -412,7 +412,7 @@ Importantly, Table~\ref{tab:confusion} separates \textbf{pooled \code{CAA}} (\co
 
 \begin{table}[t]
 \centering
-\caption{Reconciled \code{CAA} and \code{FIR} confusion matrices for \code{A0--A3} on \code{eval} ($n=150$ scenarios) under uniform topic-matched retrieval.}
+\caption{Reconciled \code{CAA} and \code{FIR} confusion matrices for \code{A0--A3} on \code{eval} ($n=150$ scenarios) under uniform topic-matched retrieval; each scenario issues 8 non-control recall probes ($150 \times 8 = 1,200$ baseline \code{B} $\to$ \code{B} claims).}
 \label{tab:confusion}
 \scriptsize
 \setlength{\tabcolsep}{4.5pt}

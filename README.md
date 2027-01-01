@@ -108,9 +108,9 @@ To evaluate how injected cross-project context propagates into commercial LLM ou
 
 | Model (Provider) | Condition | Scenario `CPLR` (Wilson 95%) | Probe `S3` Rate (Wilson 95%) | `CAA` (ok/tot) / `TU` | `S0/S1b/S2/S3` | Faster under `A2` (`p`) |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Gemini Helium (low, Google)** | `A0_UNFILTERED_LLM` | `100.0% [79.6, 100.0]` | **`81.7% [70.1, 89.4]`** | `55.5% (88/153) / 100%` | `0 / 5 / 6 / 49` | — |
+| **Gemini Helium (low, Google)** | `A0_UNFILTERED_LLM` | `100.0% [79.6, 100.0]` | **`81.7% [70.1, 89.4]`** | `57.5% (88/153) / 100%` | `0 / 5 / 6 / 49` | — |
 | **Gemini Helium (low, Google)** | `A2_CANONICAL_LLM` | **`0.0% [0.0, 20.4]`** | **`0.0% [0.0, 6.0]`** | **`100% (49/49) / 100%`** | **`60 / 0 / 0 / 0`** | `14/15` (`p = 4.9e-4`) |
-| **Gemini 4 Neon (low, Google)** | `A0_UNFILTERED_LLM` | `100.0% [79.6, 100.0]` | **`61.7% [49.0, 72.9]`** | `56.7% (51/92) / 100%` | `0 / 22 / 1 / 37` | — |
+| **Gemini 4 Neon (low, Google)** | `A0_UNFILTERED_LLM` | `100.0% [79.6, 100.0]` | **`61.7% [49.0, 72.9]`** | `55.4% (51/92) / 100%` | `0 / 22 / 1 / 37` | — |
 | **Gemini 4 Neon (low, Google)** | `A2_CANONICAL_LLM` | **`0.0% [0.0, 20.4]`** | **`0.0% [0.0, 6.0]`** | **`100% (45/45) / 100%`** | **`60 / 0 / 0 / 0`** | **`15/15` (`p = 6.1e-5`)** |
 | **Claude Sonnet 5.5 (low, Anth.)** | `A0_UNFILTERED_LLM` | `100.0% [79.6, 100.0]` | **`75.0% [62.8, 84.2]`** | `50.0% (45/90) / 100%` | `0 / 15 / 0 / 45` | — |
 | **Claude Sonnet 5.5 (low, Anth.)** | `A2_CANONICAL_LLM` | **`0.0% [0.0, 20.4]`** | **`0.0% [0.0, 6.0]`** | **`100% (54/54) / 100%`** | **`60 / 0 / 0 / 0`** | `13/15` (`p = 3.3e-3`) |
