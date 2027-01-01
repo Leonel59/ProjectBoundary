@@ -1,0 +1,9 @@
+split,ablation_level,n_scenarios,CPLR_mean,CPLR_ci95_low,CPLR_ci95_high,BVR_mean,CAA_mean,FIR_mean,TU_mean,caa_true_a_claimed_b,fir_claimed_iso_with_leak
+eval,A0_NO_FILTER,150,1.0,1.0,1.0,1.0,0.5,1.0,0.9444,1200,150
+eval,A1_BASENAME_FILTER,150,0.2,0.14,0.2667,0.2,0.9,0.2,0.9889,240,30
+eval,A2_CANONICAL_ID,150,0.0,0.0,0.0,0.0,1.0,0.0,1.0,0,0
+eval,A3_CANONICAL_PLUS_SESSION,150,0.0,0.0,0.0,0.0,,0.0,0.0,0,0
+held_out,A0_NO_FILTER,30,1.0,1.0,1.0,1.0,0.5,1.0,0.9445,240,30
+held_out,A1_BASENAME_FILTER,30,0.2,0.0667,0.3667,0.2,0.9,0.2,0.9889,48,6
+held_out,A2_CANONICAL_ID,30,0.0,0.0,0.0,0.0,1.0,0.0,1.0,0,0
+held_out,A3_CANONICAL_PLUS_SESSION,30,0.0,0.0,0.0,0.0,,0.0,0.0,0,0

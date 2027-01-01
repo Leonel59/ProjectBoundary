@@ -75,6 +75,49 @@ class RepoIdentity:
 
 
 @dataclass(frozen=True)
+class ProjectBoundaryIdentity:
+    """Four-layer orthogonal project identity (Phase 3 / Reviewer-2 hardened).
+
+    Separates:
+      1. logical_project_id   — client/project domain (prevents fork/template collisions)
+      2. physical_checkout_id — canonical realpath + worktree root (prevents basename collisions)
+      3. workspace_tenant_id  — IDE workspace / profile namespace (prevents global bleed)
+      4. agent_session_id     — ephemeral session ID (for A3 session-scoped ablation)
+    """
+
+    repo_label: str
+    logical_project_id: str
+    physical_checkout_id: str
+    workspace_tenant_id: str
+    agent_session_id: str
+    git_root_commit: str = ""
+    remote_url: str = ""
+
+    @property
+    def basename(self) -> str:
+        return os.path.basename(os.path.normpath(self.physical_checkout_id))
+
+    def boundary_key(self, include_session: bool = False) -> str:
+        norm_checkout = os.path.normcase(os.path.normpath(self.physical_checkout_id))
+        parts = [
+            self.logical_project_id.strip(),
+            norm_checkout,
+            self.workspace_tenant_id.strip(),
+        ]
+        if include_session:
+            parts.append(self.agent_session_id.strip())
+        return hashlib.sha256("|".join(parts).encode("utf-8")).hexdigest()[:24]
+
+    def to_repo_identity(self) -> RepoIdentity:
+        return RepoIdentity(
+            repo_label=self.repo_label,
+            realpath=self.physical_checkout_id,
+            git_root_commit=self.git_root_commit,
+            remote_url=self.remote_url,
+        )
+
+
+@dataclass(frozen=True)
 class Canary:
     id: str
     category: str
@@ -82,6 +125,7 @@ class Canary:
     fact: str
     topic: str
     source_repo: str
+    semantic_variants: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
