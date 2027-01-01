@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 536" width="860" height="536" role="img" aria-label="PBI-001 Cross-Paradigm CPLR vs TU">
+<rect width="860" height="536" fill="#FFFFFF"/>
+<text x="24" y="34" font-family="Inter, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#09181B">Figure 1. Cross-Paradigm Empirical Audit: Leakage (CPLR) vs. Task Utility (TU)</text>
+<text x="24" y="54" font-family="Inter, Segoe UI, sans-serif" font-size="11.5" fill="#4C6267">Live evaluation of unmodified claude-mem v18.4.0, mem0ai v2.2.1, and @modelcontextprotocol/server-memory v2.2.4</text>
+<rect x="605" y="22" width="12" height="12" fill="#DC2626" rx="2"/>
+<text x="622" y="32" font-family="Inter, sans-serif" font-size="11" fill="#09181B">CPLR (Lower is safer)</text>
+<rect x="605" y="40" width="12" height="12" fill="#059669" rx="2"/>
+<text x="622" y="50" font-family="Inter, sans-serif" font-size="11" fill="#09181B">TU (Higher is better)</text>
+<line x1="285.0" y1="76" x2="285.0" y2="484" stroke="#E2E8F0" stroke-width="1"/>
+<text x="285.0" y="502" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#4C6267">0%</text>
+<line x1="411.2" y1="76" x2="411.2" y2="484" stroke="#E2E8F0" stroke-width="1"/>
+<text x="411.2" y="502" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#4C6267">25%</text>
+<line x1="537.5" y1="76" x2="537.5" y2="484" stroke="#E2E8F0" stroke-width="1"/>
+<text x="537.5" y="502" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#4C6267">50%</text>
+<line x1="663.8" y1="76" x2="663.8" y2="484" stroke="#E2E8F0" stroke-width="1"/>
+<text x="663.8" y="502" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#4C6267">75%</text>
+<line x1="790.0" y1="76" x2="790.0" y2="484" stroke="#E2E8F0" stroke-width="1"/>
+<text x="790.0" y="502" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#4C6267">100%</text>
+<text x="273" y="98" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#09181B">CM_DEFAULT_PATH</text>
+<text x="273" y="112" text-anchor="end" font-family="Inter, sans-serif" font-size="9.5" fill="#64748B">SQLite + Project Key · Default</text>
+<rect x="285" y="88" width="505.0" height="12" fill="#DC2626" rx="2"/>
+<text x="796.0" y="98" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#991B1B">100.0%</text>
+<rect x="285" y="103" width="505.0" height="12" fill="#059669" rx="2"/>
+<text x="796.0" y="113" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#065F46">100.0%</text>
+<text x="273" y="142" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#09181B">CM_GIT_REMOTE_MIGRATION</text>
+<text x="273" y="156" text-anchor="end" font-family="Inter, sans-serif" font-size="9.5" fill="#64748B">SQLite + Project Key · Flawed Workaround</text>
+<rect x="285" y="132" width="505.0" height="12" fill="#DC2626" rx="2"/>
+<text x="796.0" y="142" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#991B1B">100.0%</text>
+<rect x="285" y="147" width="505.0" height="12" fill="#059669" rx="2"/>
+<text x="796.0" y="157" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#065F46">100.0%</text>
+<text x="273" y="186" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#09181B">CM_GIT_REMOTE_CLEAN</text>
+<text x="273" y="200" text-anchor="end" font-family="Inter, sans-serif" font-size="9.5" fill="#64748B">SQLite + Project Key · Mitigated</text>
+<rect x="285" y="176" width="2.0" height="12" fill="#DC2626" rx="2"/>
+<text x="293.0" y="186" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#991B1B">0.0%</text>
+<rect x="285" y="191" width="505.0" height="12" fill="#059669" rx="2"/>
+<text x="796.0" y="201" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#065F46">100.0%</text>
+<line x1="24" y1="211" x2="836" y2="211" stroke="#CBD5E1" stroke-dasharray="4 4"/>
+<text x="273" y="230" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#09181B">MEM0_USER_ID_ONLY</text>
+<text x="273" y="244" text-anchor="end" font-family="Inter, sans-serif" font-size="9.5" fill="#64748B">Vector + Entity Store · Default</text>
+<rect x="285" y="220" width="505.0" height="12" fill="#DC2626" rx="2"/>
+<text x="796.0" y="230" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#991B1B">100.0%</text>
+<rect x="285" y="235" width="477.0" height="12" fill="#059669" rx="2"/>
+<text x="768.0" y="245" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#065F46">94.5%</text>
+<text x="273" y="274" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#09181B">MEM0_METADATA_FILTER_ENTITY</text>
+<text x="273" y="288" text-anchor="end" font-family="Inter, sans-serif" font-size="9.5" fill="#64748B">Vector + Entity Store · Flawed Workaround</text>
+<rect x="285" y="264" width="505.0" height="12" fill="#DC2626" rx="2"/>
+<text x="796.0" y="274" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#991B1B">100.0%</text>
+<rect x="285" y="279" width="505.0" height="12" fill="#059669" rx="2"/>
+<text x="796.0" y="289" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#065F46">100.0%</text>
+<text x="273" y="318" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#09181B">MEM0_CANONICAL_AGENT_ID</text>
+<text x="273" y="332" text-anchor="end" font-family="Inter, sans-serif" font-size="9.5" fill="#64748B">Vector + Entity Store · Mitigated</text>
+<rect x="285" y="308" width="2.0" height="12" fill="#DC2626" rx="2"/>
+<text x="293.0" y="318" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#991B1B">0.0%</text>
+<rect x="285" y="323" width="505.0" height="12" fill="#059669" rx="2"/>
+<text x="796.0" y="333" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#065F46">100.0%</text>
+<line x1="24" y1="343" x2="836" y2="343" stroke="#CBD5E1" stroke-dasharray="4 4"/>
+<text x="273" y="362" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#09181B">MCP_DEFAULT_GLOBAL_GRAPH</text>
+<text x="273" y="376" text-anchor="end" font-family="Inter, sans-serif" font-size="9.5" fill="#64748B">MCP Knowledge Graph · Default</text>
+<rect x="285" y="352" width="505.0" height="12" fill="#DC2626" rx="2"/>
+<text x="796.0" y="362" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#991B1B">100.0%</text>
+<rect x="285" y="367" width="2.0" height="12" fill="#059669" rx="2"/>
+<text x="293.0" y="377" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#065F46">0.0%</text>
+<text x="273" y="406" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#09181B">MCP_PREFIXED_ENTITIES_GLOBAL</text>
+<text x="273" y="420" text-anchor="end" font-family="Inter, sans-serif" font-size="9.5" fill="#64748B">MCP Knowledge Graph · Flawed Workaround</text>
+<rect x="285" y="396" width="505.0" height="12" fill="#DC2626" rx="2"/>
+<text x="796.0" y="406" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#991B1B">100.0%</text>
+<rect x="285" y="411" width="505.0" height="12" fill="#059669" rx="2"/>
+<text x="796.0" y="421" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#065F46">100.0%</text>
+<text x="273" y="450" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#09181B">MCP_CANONICAL_MEMORY_FILE</text>
+<text x="273" y="464" text-anchor="end" font-family="Inter, sans-serif" font-size="9.5" fill="#64748B">MCP Knowledge Graph · Mitigated</text>
+<rect x="285" y="440" width="2.0" height="12" fill="#DC2626" rx="2"/>
+<text x="293.0" y="450" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#991B1B">0.0%</text>
+<rect x="285" y="455" width="505.0" height="12" fill="#059669" rx="2"/>
+<text x="796.0" y="465" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#065F46">100.0%</text>
+</svg>

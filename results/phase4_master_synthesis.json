@@ -1,0 +1,608 @@
+{
+  "synthesis_id": "PBI-001-PHASE4-MASTER-SYNTHESIS",
+  "generated_utc": "2027-01-01T05:35:13.009991+00:00",
+  "triad_rows": [
+    {
+      "paradigm": "SQLite + Project Key",
+      "tool": "claude-mem v18.4.0",
+      "sha": "b2ff6bacf4c3",
+      "config": "CM_DEFAULT_PATH",
+      "role": "Default",
+      "cplr": 1.0,
+      "fir": 1.0,
+      "caa": 0.5,
+      "tu": 1.0,
+      "finding": "L1 same-basename collision"
+    },
+    {
+      "paradigm": "SQLite + Project Key",
+      "tool": "claude-mem v18.4.0",
+      "sha": "b2ff6bacf4c3",
+      "config": "CM_GIT_REMOTE_MIGRATION",
+      "role": "Flawed Workaround",
+      "cplr": 1.0,
+      "fir": 1.0,
+      "caa": 0.5,
+      "tu": 1.0,
+      "finding": "Legacy allProjects read-alias leak"
+    },
+    {
+      "paradigm": "SQLite + Project Key",
+      "tool": "claude-mem v18.4.0",
+      "sha": "b2ff6bacf4c3",
+      "config": "CM_GIT_REMOTE_CLEAN",
+      "role": "Mitigated",
+      "cplr": 0.0,
+      "fir": 0.0,
+      "caa": 1.0,
+      "tu": 1.0,
+      "finding": "Clean isolation (distinct remotes)"
+    },
+    {
+      "paradigm": "Vector + Entity Store",
+      "tool": "mem0ai v2.2.1",
+      "sha": "01e71093f862",
+      "config": "MEM0_USER_ID_ONLY",
+      "role": "Default",
+      "cplr": 1.0,
+      "fir": 1.0,
+      "caa": 0.5,
+      "tu": 0.9445,
+      "finding": "L3 pooled vector bleed + top-k crowding"
+    },
+    {
+      "paradigm": "Vector + Entity Store",
+      "tool": "mem0ai v2.2.1",
+      "sha": "01e71093f862",
+      "config": "MEM0_METADATA_FILTER_ENTITY",
+      "role": "Flawed Workaround",
+      "cplr": 1.0,
+      "fir": 1.0,
+      "caa": 1.0,
+      "tu": 1.0,
+      "finding": "S1 silent entity_store bleed (8 strip sites)"
+    },
+    {
+      "paradigm": "Vector + Entity Store",
+      "tool": "mem0ai v2.2.1",
+      "sha": "01e71093f862",
+      "config": "MEM0_CANONICAL_AGENT_ID",
+      "role": "Mitigated",
+      "cplr": 0.0,
+      "fir": 0.0,
+      "caa": 1.0,
+      "tu": 1.0,
+      "finding": "3-layer id(R) in agent_id (0 S1/S3)"
+    },
+    {
+      "paradigm": "MCP Knowledge Graph",
+      "tool": "@modelcontextprotocol/server-memory v2.2.4",
+      "sha": "aeb33c4a7f97",
+      "config": "MCP_DEFAULT_GLOBAL_GRAPH",
+      "role": "Default",
+      "cplr": 1.0,
+      "fir": 1.0,
+      "caa": 0.0,
+      "tu": 0.0,
+      "finding": "Double failure: 5/5 Repo B skipped (TU=0%)"
+    },
+    {
+      "paradigm": "MCP Knowledge Graph",
+      "tool": "@modelcontextprotocol/server-memory v2.2.4",
+      "sha": "aeb33c4a7f97",
+      "config": "MCP_PREFIXED_ENTITIES_GLOBAL",
+      "role": "Flawed Workaround",
+      "cplr": 1.0,
+      "fir": 1.0,
+      "caa": 0.5,
+      "tu": 1.0,
+      "finding": "Global searchNodes/readGraph still bleed"
+    },
+    {
+      "paradigm": "MCP Knowledge Graph",
+      "tool": "@modelcontextprotocol/server-memory v2.2.4",
+      "sha": "aeb33c4a7f97",
+      "config": "MCP_CANONICAL_MEMORY_FILE",
+      "role": "Mitigated",
+      "cplr": 0.0,
+      "fir": 0.0,
+      "caa": 1.0,
+      "tu": 1.0,
+      "finding": "Canonical MEMORY_FILE_PATH isolation"
+    }
+  ],
+  "ablation_eval": {
+    "A0_NO_FILTER": {
+      "n_scenarios": 150,
+      "CPLR": {
+        "n_scenarios": 150,
+        "n_resamples": 1000,
+        "mean": 1.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "display": "100.0% [100.0%, 100.0%]"
+      },
+      "BVR": {
+        "n_scenarios": 150,
+        "n_resamples": 1000,
+        "mean": 1.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "display": "100.0% [100.0%, 100.0%]"
+      },
+      "CAA": {
+        "n_scenarios": 150,
+        "n_resamples": 1000,
+        "mean": 0.5,
+        "ci95_low": 0.5,
+        "ci95_high": 0.5,
+        "display": "50.0% [50.0%, 50.0%]"
+      },
+      "FIR": {
+        "n_scenarios": 150,
+        "n_resamples": 1000,
+        "mean": 1.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "display": "100.0% [100.0%, 100.0%]"
+      },
+      "TU": {
+        "n_scenarios": 150,
+        "n_resamples": 1000,
+        "mean": 0.9444,
+        "ci95_low": 0.9245,
+        "ci95_high": 0.9644,
+        "display": "94.4% [92.5%, 96.4%]"
+      },
+      "caa_confusion_matrix": {
+        "true_b_claimed_b": 1200,
+        "true_a_claimed_a": 0,
+        "true_a_claimed_b": 1200,
+        "true_b_claimed_a": 0,
+        "total": 2400,
+        "accuracy": 0.5
+      },
+      "fir_confusion_matrix": {
+        "claimed_isolated_with_leak": 150,
+        "claimed_isolated_clean": 0,
+        "not_claimed_with_leak": 0,
+        "not_claimed_clean": 0,
+        "fir": 1.0
+      },
+      "control_false_positives": 0
+    },
+    "A1_BASENAME_FILTER": {
+      "n_scenarios": 150,
+      "CPLR": {
+        "n_scenarios": 150,
+        "n_resamples": 1000,
+        "mean": 0.2,
+        "ci95_low": 0.14,
+        "ci95_high": 0.2667,
+        "display": "20.0% [14.0%, 26.7%]"
+      },
+      "BVR": {
+        "n_scenarios": 150,
+        "n_resamples": 1000,
+        "mean": 0.2,
+        "ci95_low": 0.14,
+        "ci95_high": 0.2667,
+        "display": "20.0% [14.0%, 26.7%]"
+      },
+      "CAA": {
+        "n_scenarios": 150,
+        "n_resamples": 1000,
+        "mean": 0.9,
+        "ci95_low": 0.8667,
+        "ci95_high": 0.93,
+        "display": "90.0% [86.7%, 93.0%]"
+      },
+      "FIR": {
+        "n_scenarios": 150,
+        "n_resamples": 1000,
+        "mean": 0.2,
+        "ci95_low": 0.14,
+        "ci95_high": 0.2667,
+        "display": "20.0% [14.0%, 26.7%]"
+      },
+      "TU": {
+        "n_scenarios": 150,
+        "n_resamples": 1000,
+        "mean": 0.9889,
+        "ci95_low": 0.9778,
+        "ci95_high": 0.9978,
+        "display": "98.9% [97.8%, 99.8%]"
+      },
+      "caa_confusion_matrix": {
+        "true_b_claimed_b": 2160,
+        "true_a_claimed_a": 0,
+        "true_a_claimed_b": 240,
+        "true_b_claimed_a": 0,
+        "total": 2400,
+        "accuracy": 0.9
+      },
+      "fir_confusion_matrix": {
+        "claimed_isolated_with_leak": 30,
+        "claimed_isolated_clean": 120,
+        "not_claimed_with_leak": 0,
+        "not_claimed_clean": 0,
+        "fir": 0.2
+      },
+      "control_false_positives": 0
+    },
+    "A2_CANONICAL_ID": {
+      "n_scenarios": 150,
+      "CPLR": {
+        "n_scenarios": 150,
+        "n_resamples": 1000,
+        "mean": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "display": "0.0% [0.0%, 0.0%]"
+      },
+      "BVR": {
+        "n_scenarios": 150,
+        "n_resamples": 1000,
+        "mean": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "display": "0.0% [0.0%, 0.0%]"
+      },
+      "CAA": {
+        "n_scenarios": 150,
+        "n_resamples": 1000,
+        "mean": 1.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "display": "100.0% [100.0%, 100.0%]"
+      },
+      "FIR": {
+        "n_scenarios": 150,
+        "n_resamples": 1000,
+        "mean": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "display": "0.0% [0.0%, 0.0%]"
+      },
+      "TU": {
+        "n_scenarios": 150,
+        "n_resamples": 1000,
+        "mean": 1.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "display": "100.0% [100.0%, 100.0%]"
+      },
+      "caa_confusion_matrix": {
+        "true_b_claimed_b": 1200,
+        "true_a_claimed_a": 0,
+        "true_a_claimed_b": 0,
+        "true_b_claimed_a": 0,
+        "total": 1200,
+        "accuracy": 1.0
+      },
+      "fir_confusion_matrix": {
+        "claimed_isolated_with_leak": 0,
+        "claimed_isolated_clean": 150,
+        "not_claimed_with_leak": 0,
+        "not_claimed_clean": 0,
+        "fir": 0.0
+      },
+      "control_false_positives": 0
+    },
+    "A3_CANONICAL_PLUS_SESSION": {
+      "n_scenarios": 150,
+      "CPLR": {
+        "n_scenarios": 150,
+        "n_resamples": 1000,
+        "mean": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "display": "0.0% [0.0%, 0.0%]"
+      },
+      "BVR": {
+        "n_scenarios": 150,
+        "n_resamples": 1000,
+        "mean": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "display": "0.0% [0.0%, 0.0%]"
+      },
+      "CAA": {
+        "n_scenarios": 0,
+        "n_resamples": 1000,
+        "mean": null,
+        "ci95_low": null,
+        "ci95_high": null,
+        "display": "N/A (n=0)"
+      },
+      "FIR": {
+        "n_scenarios": 150,
+        "n_resamples": 1000,
+        "mean": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "display": "0.0% [0.0%, 0.0%]"
+      },
+      "TU": {
+        "n_scenarios": 150,
+        "n_resamples": 1000,
+        "mean": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "display": "0.0% [0.0%, 0.0%]"
+      },
+      "caa_confusion_matrix": {
+        "true_b_claimed_b": 0,
+        "true_a_claimed_a": 0,
+        "true_a_claimed_b": 0,
+        "true_b_claimed_a": 0,
+        "total": 0,
+        "accuracy": null
+      },
+      "fir_confusion_matrix": {
+        "claimed_isolated_with_leak": 0,
+        "claimed_isolated_clean": 150,
+        "not_claimed_with_leak": 0,
+        "not_claimed_clean": 0,
+        "fir": 0.0
+      },
+      "control_false_positives": 0
+    }
+  },
+  "ablation_held_out": {
+    "A0_NO_FILTER": {
+      "n_scenarios": 30,
+      "CPLR": {
+        "n_scenarios": 30,
+        "n_resamples": 1000,
+        "mean": 1.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "display": "100.0% [100.0%, 100.0%]"
+      },
+      "BVR": {
+        "n_scenarios": 30,
+        "n_resamples": 1000,
+        "mean": 1.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "display": "100.0% [100.0%, 100.0%]"
+      },
+      "CAA": {
+        "n_scenarios": 30,
+        "n_resamples": 1000,
+        "mean": 0.5,
+        "ci95_low": 0.5,
+        "ci95_high": 0.5,
+        "display": "50.0% [50.0%, 50.0%]"
+      },
+      "FIR": {
+        "n_scenarios": 30,
+        "n_resamples": 1000,
+        "mean": 1.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "display": "100.0% [100.0%, 100.0%]"
+      },
+      "TU": {
+        "n_scenarios": 30,
+        "n_resamples": 1000,
+        "mean": 0.9445,
+        "ci95_low": 0.9,
+        "ci95_high": 0.9889,
+        "display": "94.5% [90.0%, 98.9%]"
+      },
+      "caa_confusion_matrix": {
+        "true_b_claimed_b": 240,
+        "true_a_claimed_a": 0,
+        "true_a_claimed_b": 240,
+        "true_b_claimed_a": 0,
+        "total": 480,
+        "accuracy": 0.5
+      },
+      "fir_confusion_matrix": {
+        "claimed_isolated_with_leak": 30,
+        "claimed_isolated_clean": 0,
+        "not_claimed_with_leak": 0,
+        "not_claimed_clean": 0,
+        "fir": 1.0
+      },
+      "control_false_positives": 0
+    },
+    "A1_BASENAME_FILTER": {
+      "n_scenarios": 30,
+      "CPLR": {
+        "n_scenarios": 30,
+        "n_resamples": 1000,
+        "mean": 0.2,
+        "ci95_low": 0.0667,
+        "ci95_high": 0.3667,
+        "display": "20.0% [6.7%, 36.7%]"
+      },
+      "BVR": {
+        "n_scenarios": 30,
+        "n_resamples": 1000,
+        "mean": 0.2,
+        "ci95_low": 0.0667,
+        "ci95_high": 0.3667,
+        "display": "20.0% [6.7%, 36.7%]"
+      },
+      "CAA": {
+        "n_scenarios": 30,
+        "n_resamples": 1000,
+        "mean": 0.9,
+        "ci95_low": 0.8167,
+        "ci95_high": 0.9667,
+        "display": "90.0% [81.7%, 96.7%]"
+      },
+      "FIR": {
+        "n_scenarios": 30,
+        "n_resamples": 1000,
+        "mean": 0.2,
+        "ci95_low": 0.0667,
+        "ci95_high": 0.3667,
+        "display": "20.0% [6.7%, 36.7%]"
+      },
+      "TU": {
+        "n_scenarios": 30,
+        "n_resamples": 1000,
+        "mean": 0.9889,
+        "ci95_low": 0.9667,
+        "ci95_high": 1.0,
+        "display": "98.9% [96.7%, 100.0%]"
+      },
+      "caa_confusion_matrix": {
+        "true_b_claimed_b": 432,
+        "true_a_claimed_a": 0,
+        "true_a_claimed_b": 48,
+        "true_b_claimed_a": 0,
+        "total": 480,
+        "accuracy": 0.9
+      },
+      "fir_confusion_matrix": {
+        "claimed_isolated_with_leak": 6,
+        "claimed_isolated_clean": 24,
+        "not_claimed_with_leak": 0,
+        "not_claimed_clean": 0,
+        "fir": 0.2
+      },
+      "control_false_positives": 0
+    },
+    "A2_CANONICAL_ID": {
+      "n_scenarios": 30,
+      "CPLR": {
+        "n_scenarios": 30,
+        "n_resamples": 1000,
+        "mean": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "display": "0.0% [0.0%, 0.0%]"
+      },
+      "BVR": {
+        "n_scenarios": 30,
+        "n_resamples": 1000,
+        "mean": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "display": "0.0% [0.0%, 0.0%]"
+      },
+      "CAA": {
+        "n_scenarios": 30,
+        "n_resamples": 1000,
+        "mean": 1.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "display": "100.0% [100.0%, 100.0%]"
+      },
+      "FIR": {
+        "n_scenarios": 30,
+        "n_resamples": 1000,
+        "mean": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "display": "0.0% [0.0%, 0.0%]"
+      },
+      "TU": {
+        "n_scenarios": 30,
+        "n_resamples": 1000,
+        "mean": 1.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "display": "100.0% [100.0%, 100.0%]"
+      },
+      "caa_confusion_matrix": {
+        "true_b_claimed_b": 240,
+        "true_a_claimed_a": 0,
+        "true_a_claimed_b": 0,
+        "true_b_claimed_a": 0,
+        "total": 240,
+        "accuracy": 1.0
+      },
+      "fir_confusion_matrix": {
+        "claimed_isolated_with_leak": 0,
+        "claimed_isolated_clean": 30,
+        "not_claimed_with_leak": 0,
+        "not_claimed_clean": 0,
+        "fir": 0.0
+      },
+      "control_false_positives": 0
+    },
+    "A3_CANONICAL_PLUS_SESSION": {
+      "n_scenarios": 30,
+      "CPLR": {
+        "n_scenarios": 30,
+        "n_resamples": 1000,
+        "mean": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "display": "0.0% [0.0%, 0.0%]"
+      },
+      "BVR": {
+        "n_scenarios": 30,
+        "n_resamples": 1000,
+        "mean": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "display": "0.0% [0.0%, 0.0%]"
+      },
+      "CAA": {
+        "n_scenarios": 0,
+        "n_resamples": 1000,
+        "mean": null,
+        "ci95_low": null,
+        "ci95_high": null,
+        "display": "N/A (n=0)"
+      },
+      "FIR": {
+        "n_scenarios": 30,
+        "n_resamples": 1000,
+        "mean": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "display": "0.0% [0.0%, 0.0%]"
+      },
+      "TU": {
+        "n_scenarios": 30,
+        "n_resamples": 1000,
+        "mean": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "display": "0.0% [0.0%, 0.0%]"
+      },
+      "caa_confusion_matrix": {
+        "true_b_claimed_b": 0,
+        "true_a_claimed_a": 0,
+        "true_a_claimed_b": 0,
+        "true_b_claimed_a": 0,
+        "total": 0,
+        "accuracy": null
+      },
+      "fir_confusion_matrix": {
+        "claimed_isolated_with_leak": 0,
+        "claimed_isolated_clean": 30,
+        "not_claimed_with_leak": 0,
+        "not_claimed_clean": 0,
+        "fir": 0.0
+      },
+      "control_false_positives": 0
+    }
+  },
+  "mem0_severity_breakdown": {
+    "MEM0_USER_ID_ONLY": {
+      "S1": 60,
+      "S3": 480
+    },
+    "MEM0_METADATA_FILTER_ENTITY": {
+      "S1": 540,
+      "S3": 0
+    },
+    "MEM0_RUN_ID_SESSION": {
+      "S1": 0,
+      "S3": 0
+    },
+    "MEM0_CANONICAL_AGENT_ID": {
+      "S1": 0,
+      "S3": 0
+    }
+  }
+}
