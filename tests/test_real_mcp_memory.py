@@ -62,6 +62,10 @@ class TestRealMCPMemoryForensicAudit(unittest.TestCase):
         self.assertFalse(inv["has_entity_project_field"])
         self.assertFalse(inv["has_search_namespace_param"])
         self.assertTrue(inv["skips_duplicate_entity_names_silently"])
+        refs = inv["source_line_refs"]
+        self.assertIsInstance(refs["default_global_memory_jsonl"], int)
+        self.assertIsInstance(refs["duplicate_entity_skip"], int)
+        self.assertIsInstance(refs["search_nodes"], int)
 
     def test_live_five_config_mcp_audit_proves_double_failure_and_canonical_fix(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

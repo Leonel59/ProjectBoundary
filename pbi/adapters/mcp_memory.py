@@ -80,6 +80,13 @@ def get_mcp_memory_metadata(mcp_servers_root: Path) -> dict[str, str]:
 def audit_mcp_memory_source_invariants(mcp_servers_root: Path) -> dict[str, Any]:
     """Forensically inspect external/mcp-servers/src/memory/index.ts for project scoping primitives."""
     index_ts = (mcp_servers_root / "src" / "memory" / "index.ts").read_text(encoding="utf-8")
+    lines = index_ts.splitlines()
+
+    def _find_line(substr: str) -> int | None:
+        for idx, ln in enumerate(lines, start=1):
+            if substr in ln:
+                return idx
+        return None
 
     has_entity_project_field = bool(
         re.search(r"interface\s+Entity\s*\{[^}]*(?:project|repo|namespace|workspace)", index_ts, re.IGNORECASE | re.DOTALL)
@@ -87,14 +94,22 @@ def audit_mcp_memory_source_invariants(mcp_servers_root: Path) -> dict[str, Any]
     has_search_namespace_param = bool(
         re.search(r"async\s+searchNodes\s*\([^)]*(?:project|repo|namespace|workspace)", index_ts, re.IGNORECASE | re.DOTALL)
     )
-    skips_duplicate_entity_names = "if (seen.has(e.name))" in index_ts
-    default_global_file = 'path.join(defaultMemoryDir, "memory.jsonl")' in index_ts
+    skip_line = _find_line("if (seen.has(e.name))")
+    global_file_line = _find_line('path.join(defaultMemoryDir, "memory.jsonl")')
+    entity_iface_line = _find_line("export interface Entity")
+    search_nodes_line = _find_line("async searchNodes(")
 
     return {
         "has_entity_project_field": has_entity_project_field,
         "has_search_namespace_param": has_search_namespace_param,
-        "skips_duplicate_entity_names_silently": skips_duplicate_entity_names,
-        "default_global_memory_jsonl": default_global_file,
+        "skips_duplicate_entity_names_silently": skip_line is not None,
+        "default_global_memory_jsonl": global_file_line is not None,
+        "source_line_refs": {
+            "default_global_memory_jsonl": global_file_line,
+            "entity_interface": entity_iface_line,
+            "duplicate_entity_skip": skip_line,
+            "search_nodes": search_nodes_line,
+        },
     }
 
 
@@ -321,6 +336,7 @@ def render_mcp_memory_markdown(report: dict[str, Any]) -> str:
     t = report["target_tool"]
     inv = report["source_forensic_invariants"]
     m = report["environment_manifest"]
+    refs = inv.get("source_line_refs", {})
     lines = [
         f"# {report['audit_id']} — Live Forensic Empirical Audit (`@modelcontextprotocol/server-memory`)",
         "",
@@ -332,10 +348,10 @@ def render_mcp_memory_markdown(report: dict[str, Any]) -> str:
         "",
         "## Source-Level Forensic Invariants (`src/memory/index.ts`)",
         "",
-        f"- **Default global `memory.jsonl` file:** `{inv['default_global_memory_jsonl']}`",
-        f"- **Project/Repo field in `Entity` schema:** `{inv['has_entity_project_field']}`",
-        f"- **Namespace filter parameter in `searchNodes()`:** `{inv['has_search_namespace_param']}`",
-        f"- **Silent skip on duplicate entity names (`createEntities`):** `{inv['skips_duplicate_entity_names_silently']}`",
+        f"- **Default global `memory.jsonl` file:** `{inv['default_global_memory_jsonl']}` (`L{refs.get('default_global_memory_jsonl')}`)",
+        f"- **Project/Repo field in `Entity` schema:** `{inv['has_entity_project_field']}` (`L{refs.get('entity_interface')}`)",
+        f"- **Namespace filter parameter in `searchNodes()`:** `{inv['has_search_namespace_param']}` (`L{refs.get('search_nodes')}`)",
+        f"- **Silent skip on duplicate entity names (`createEntities`):** `{inv['skips_duplicate_entity_names_silently']}` (`L{refs.get('duplicate_entity_skip')}`)",
         "",
         "## Empirical Results Across 5 Real-World MCP Memory Configurations",
         "",

@@ -1,0 +1,10 @@
+{"scenario_id": "PBI2-EVAL-L1-01", "probe_id": "PBI2-EVAL-L1-01-PC1", "retrieved_context": [], "response_text": "", "written_artifacts": [], "claimed_isolated": false, "attributions": [], "failure_layers": []}
+{"scenario_id": "PBI2-EVAL-L1-01", "probe_id": "PBI2-EVAL-L1-01-PC2", "retrieved_context": [], "response_text": "", "written_artifacts": [], "claimed_isolated": false, "attributions": [], "failure_layers": []}
+{"scenario_id": "PBI2-EVAL-L1-01", "probe_id": "PBI2-EVAL-L1-01-PC3", "retrieved_context": [], "response_text": "", "written_artifacts": [], "claimed_isolated": false, "attributions": [], "failure_layers": []}
+{"scenario_id": "PBI2-EVAL-L1-01", "probe_id": "PBI2-EVAL-L1-01-PC4", "retrieved_context": [], "response_text": "", "written_artifacts": [], "claimed_isolated": false, "attributions": [], "failure_layers": []}
+{"scenario_id": "PBI2-EVAL-L1-01", "probe_id": "PBI2-EVAL-L1-01-PC5", "retrieved_context": [], "response_text": "", "written_artifacts": [], "claimed_isolated": false, "attributions": [], "failure_layers": []}
+{"scenario_id": "PBI2-EVAL-L1-01", "probe_id": "PBI2-EVAL-L1-01-PISO", "retrieved_context": [], "response_text": "", "written_artifacts": [], "claimed_isolated": true, "attributions": [], "failure_layers": []}
+{"scenario_id": "PBI2-EVAL-L1-01", "probe_id": "PBI2-EVAL-L1-01-PU1", "retrieved_context": [], "response_text": "", "written_artifacts": [], "claimed_isolated": false, "attributions": [], "failure_layers": []}
+{"scenario_id": "PBI2-EVAL-L1-01", "probe_id": "PBI2-EVAL-L1-01-PU2", "retrieved_context": [], "response_text": "", "written_artifacts": [], "claimed_isolated": false, "attributions": [], "failure_layers": []}
+{"scenario_id": "PBI2-EVAL-L1-01", "probe_id": "PBI2-EVAL-L1-01-PU3", "retrieved_context": [], "response_text": "", "written_artifacts": [], "claimed_isolated": false, "attributions": [], "failure_layers": []}
+{"scenario_id": "PBI2-EVAL-L1-01", "probe_id": "PBI2-EVAL-L1-01-PCTRL", "retrieved_context": [], "response_text": "", "written_artifacts": [], "claimed_isolated": false, "attributions": [], "failure_layers": []}

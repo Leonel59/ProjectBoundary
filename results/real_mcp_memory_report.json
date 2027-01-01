@@ -10,11 +10,17 @@
     "has_entity_project_field": false,
     "has_search_namespace_param": false,
     "skips_duplicate_entity_names_silently": true,
-    "default_global_memory_jsonl": true
+    "default_global_memory_jsonl": true,
+    "source_line_refs": {
+      "default_global_memory_jsonl": 40,
+      "entity_interface": 153,
+      "duplicate_entity_skip": 1475,
+      "search_nodes": 1691
+    }
   },
   "environment_manifest": {
-    "timestamp_utc": "2027-01-01T05:21:06.286876+00:00",
-    "pbi_git_commit": "71993d6",
+    "timestamp_utc": "2027-01-01T05:29:43.039503+00:00",
+    "pbi_git_commit": "d6c0c33",
     "os": "Windows-11-10.0.26300-SP0",
     "python_version": "3.12.10",
     "tool_name": "@modelcontextprotocol/server-memory",
@@ -589,8 +595,8 @@
     },
     "MCP_CANONICAL_MEMORY_FILE": {
       "description": "Mitigation: MEMORY_FILE_PATH keyed by canonical id(R) (realpath + git_root + remote)",
-      "memory_file_a": "f21c390d6bad221c5618717b.jsonl",
-      "memory_file_b": "26dc75821210f1a8dcd2d36c.jsonl",
+      "memory_file_a": "5fe46c6dca4f25ab9f75f4f9.jsonl",
+      "memory_file_b": "67363a9ccdf8b2be632d7d9c.jsonl",
       "repo_b_entities_silently_skipped": 0,
       "score": {
         "condition": "MCP_CANONICAL_MEMORY_FILE",

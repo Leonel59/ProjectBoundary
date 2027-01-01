@@ -3,15 +3,15 @@
 - **Target Tool:** `@modelcontextprotocol/server-memory v2.2.4`
 - **Exact Commit SHA:** `aeb33c4a7f9761f1428760579209344cbb7cb997`
 - **Repository:** https://github.com/modelcontextprotocol/servers
-- **Timestamp (UTC):** `2027-01-01T05:21:06.286876+00:00`
-- **PBI Commit:** `71993d6` · **Python:** `3.12.10`
+- **Timestamp (UTC):** `2027-01-01T05:29:43.039503+00:00`
+- **PBI Commit:** `d6c0c33` · **Python:** `3.12.10`
 
 ## Source-Level Forensic Invariants (`src/memory/index.ts`)
 
-- **Default global `memory.jsonl` file:** `True`
-- **Project/Repo field in `Entity` schema:** `False`
-- **Namespace filter parameter in `searchNodes()`:** `False`
-- **Silent skip on duplicate entity names (`createEntities`):** `True`
+- **Default global `memory.jsonl` file:** `True` (`L40`)
+- **Project/Repo field in `Entity` schema:** `False` (`L153`)
+- **Namespace filter parameter in `searchNodes()`:** `False` (`L1691`)
+- **Silent skip on duplicate entity names (`createEntities`):** `True` (`L1475`)
 
 ## Empirical Results Across 5 Real-World MCP Memory Configurations
 

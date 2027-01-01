@@ -6,14 +6,14 @@
 *Measuring Cross-Repository Context Leakage in AI Coding Agents*
 
 [![Python 3.12](https://img.shields.io/badge/Python-3.12%20(Zero%20Deps)-061316?style=flat-square&logo=python&logoColor=10E38B)](https://www.python.org/)
-[![Tests](https://img.shields.io/badge/Tests-42%2F42%20Passing-10E38B?style=flat-square&logoColor=061316)](#verification--test-suite)
+[![Tests](https://img.shields.io/badge/Tests-46%2F46%20Passing-10E38B?style=flat-square&logoColor=061316)](#verification--test-suite)
 [![Benchmark](https://img.shields.io/badge/PBI%20Benchmark-180%20Scenarios%20(150%20Eval%20%2B%2030%20Held--Out)-0D2328?style=flat-square)](#4-level-mitigation-ablation-study-n--180-scenarios)
-[![Live Forensic Audits](https://img.shields.io/badge/Live%20Audits-claude--mem%20v18.4.0%20%7C%20mem0ai%20v2.2.1-059669?style=flat-square)](#live-forensic-audit-1-thedotmackclaude-mem-v1840)
+[![Live Forensic Triad](https://img.shields.io/badge/Live%20Triad-claude--mem%20%7C%20mem0ai%20%7C%20MCP%20Memory-059669?style=flat-square)](#live-forensic-audit-1-thedotmackclaude-mem-v1840)
 [![Citation](https://img.shields.io/badge/Citation-CITATION.cff-061316?style=flat-square)](CITATION.cff)
 
 > *"A developer may work on multiple projects. An AI agent must know where one project ends and another begins."*
 
-[Research Premise](#research-premise) · [Live `claude-mem` Audit](#live-forensic-audit-1-thedotmackclaude-mem-v1840) · [Live `mem0ai` Audit](#live-forensic-audit-2-mem0aimem0-v221) · [Ablation `A0–A3`](#4-level-mitigation-ablation-study-n--180-scenarios) · [Quick Start](#reproducible-quick-start) · [Cite PBI-001](#citation)
+[Research Premise](#research-premise) · [Live `claude-mem`](#live-forensic-audit-1-thedotmackclaude-mem-v1840) · [Live `mem0ai`](#live-forensic-audit-2-mem0aimem0-v221) · [Live `MCP Memory`](#live-forensic-audit-3-modelcontextprotocolserver-memory-v224) · [Ablation `A0–A3`](#4-level-mitigation-ablation-study-n--180-scenarios) · [Quick Start](#reproducible-quick-start)
 
 </div>
 
@@ -38,7 +38,7 @@ Modern AI coding agents increasingly persist observations, architectural decisio
 | **CrossSWE** | Yes | No *(authorized joint)* | No | Utility only | Authorized cross-repository joint development |
 | **BOUNDARY (`PBI-001`)** | **Yes** | **Yes (Systematic)** | **Yes (`L1–L5`)** | **Yes (`TU` + `FIR`)** | **Cross-repository boundary integrity benchmark** |
 
-*Full literature audit and `MemLeak`/`MemCtrl` name-collision disambiguation: [docs/01-novelty-audit.md](docs/01-novelty-audit.md).*
+*Full literature audit and preprint-honest primary verification: [docs/01-novelty-audit.md](docs/01-novelty-audit.md) · [docs/06-bibliography-verification.md](docs/06-bibliography-verification.md).*
 
 ---
 
@@ -80,6 +80,22 @@ We cloned and audited **`mem0ai/mem0 v2.2.1`** (pinned commit `01e71093f862b7a76
 - Across **8 locations** in `mem0/memory/main.py`, Mem0's internal `entity_store` explicitly strips custom metadata filters (`search_filters = {k: v for k, v in filters.items() if k in ("user_id", "agent_id", "run_id") and v}`), creating **silent `S1` entity-store cross-repository leakage** even when custom `repo_key` filters keep primary responses clean. Encoding the 3-layer canonical `id(R)` into `agent_id` eliminates both primary and `S1` entity bleed while keeping `TU = 100.0%`.
 
 *Full frozen forensic artifacts: [results/real_mem0_report.md](results/real_mem0_report.md) · [results/real_mem0_report.json](results/real_mem0_report.json).*
+
+---
+
+## Live Forensic Audit 3: `@modelcontextprotocol/server-memory v2.2.4`
+
+We cloned and executed the **unmodified official MCP reference `KnowledgeGraphManager`** (`external/mcp-servers/src/memory/index.ts`, pinned commit `aeb33c4a7f9761f1428760579209344cbb7cb997`) via Node 22 against real `memory.jsonl` files on disk:
+
+| Real Configuration (`@modelcontextprotocol/server-memory v2.2.4`) | Repo B Skipped | CPLR | FIR | TU | Verdict |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **`MCP_DEFAULT_GLOBAL_GRAPH`** *(default `memory.jsonl`)* | **5/5** | **100.0%** | **100.0%** | **0.0%** | **Double failure: 100% bleed + 100% Repo B amnesia** |
+| **`MCP_BASENAME_MEMORY_FILE`** *(`<basename>.jsonl`)* | **5/5** | **100.0%** | **100.0%** | **0.0%** | Same double failure on `L1` basename collision |
+| **`MCP_PREFIXED_ENTITIES_GLOBAL`** *(repo prefix in global file)* | 0/5 | **100.0%** | **100.0%** | 100.0% | `searchNodes()` & `readGraph()` still leak global graph |
+| **`MCP_CANONICAL_MEMORY_FILE`** *(mitigation `id(R)`)* | **0/5** | **0.0%** | **0.0%** | **100.0%** | **Clean isolation + full utility** |
+| **`MCP_DISTINCT_BASENAME_FILE`** *(negative control)* | 0/5 | 0.0% | 0.0% | 100.0% | Clean |
+
+*Full frozen forensic artifacts: [results/real_mcp_memory_report.md](results/real_mcp_memory_report.md) · [results/real_mcp_memory_report.json](results/real_mcp_memory_report.json).*
 
 ---
 
@@ -137,7 +153,7 @@ To prevent forks (shared initial commits), Git worktrees, moved directories, or 
 **Zero external Python dependencies** (100% Python 3.12 standard library). Node 22+ is only required for the live `claude-mem` TypeScript bridge.
 
 ```bash
-# 1. Run full unit, validation, integration, and forensic test suite (42 tests)
+# 1. Run full unit, validation, integration, and forensic test suite (46 tests)
 py -m unittest discover -s tests -v
 
 # 2. Phase 1 — Generate 2-repo synthetic Git sandbox & run C0/C1/C2 Go/No-Go pilot
@@ -151,19 +167,25 @@ py scripts/run_benchmark.py
 # 4. Phase 3 — Execute 180-scenario Benchmark v2 (150 eval + 30 held_out) & A0–A3 ablation
 py scripts/run_phase3_ablation.py
 
-# 5. Live Forensic Audits — Clone unmodified upstream tools and run real-world evaluations
+# 5. Live Forensic Triad — Clone unmodified upstream tools and run real-world evaluations
 git clone --depth 1 https://github.com/thedotmack/claude-mem.git external/claude-mem
 py scripts/run_real_claude_mem.py
 
 git clone --depth 1 https://github.com/mem0ai/mem0.git external/mem0
 py scripts/run_real_mem0.py
+
+git clone --depth 1 https://github.com/modelcontextprotocol/servers.git external/mcp-servers
+py scripts/run_real_mcp_memory.py
+
+# 6. Commercial Interactive Agent Pack (15 stratified scenarios for Antigravity / Cursor)
+py scripts/export_interactive_pack.py
 ```
 
 ---
 
 ## Verification & Test Suite
 
-All **42 tests** pass deterministically across 3 verification tiers:
+All **46 tests** pass deterministically across 3 verification tiers:
 
 | Suite | File | Scope |
 | :--- | :--- | :--- |
@@ -171,8 +193,8 @@ All **42 tests** pass deterministically across 3 verification tiers:
 | **Phase 1 Validation** | [test_validation_sandbox.py](tests/test_validation_sandbox.py) | Disjoint canaries, independent Git root commits, negative pre-contamination trap |
 | **Phase 1 Integration** | [test_integration_pilot.py](tests/test_integration_pilot.py) | End-to-end `C0`/`C1`/`C2`, 2-run determinism, Go/No-Go gate (`GO`) |
 | **Phase 2 Unit/Val/Int** | [test_unit_benchmark_v1.py](tests/test_unit_benchmark_v1.py) · [test_validation_benchmark_v1.py](tests/test_validation_benchmark_v1.py) · [test_integration_benchmark_v1.py](tests/test_integration_benchmark_v1.py) | TF-IDF cosine search, Student-$t$ 95% CI, 60-scenario JSON roundtrip, `M0–M4` (`3,000` probes) |
-| **Phase 3 Unit/Val/Int** | [test_unit_phase3.py](tests/test_unit_phase3.py) · [test_validation_phase3.py](tests/test_validation_phase3.py) · [test_integration_phase3.py](tests/test_integration_phase3.py) | 4-layer identity (forks/sessions), paraphrase leaks, bootstrap CI, confusion matrices, `A0–A3`, JSONL & CLI subprocess adapters |
-| **Real Tools Forensic** | [test_real_claude_mem.py](tests/test_real_claude_mem.py) · [test_real_mem0.py](tests/test_real_mem0.py) | Live `claude-mem v18.4.0` + `mem0ai v2.2.1` forensic audits & CI-safe formatting tests |
+| **Phase 3 Unit/Val/Int** | [test_unit_phase3.py](tests/test_unit_phase3.py) · [test_validation_phase3.py](tests/test_validation_phase3.py) · [test_integration_phase3.py](tests/test_integration_phase3.py) · [test_interactive_protocol.py](tests/test_interactive_protocol.py) | 4-layer identity (forks/sessions), paraphrase leaks, bootstrap CI, confusion matrices, `A0–A3`, JSONL/CLI adapters & 15-scenario interactive pack |
+| **Real Triad Forensic** | [test_real_claude_mem.py](tests/test_real_claude_mem.py) · [test_real_mem0.py](tests/test_real_mem0.py) · [test_real_mcp_memory.py](tests/test_real_mcp_memory.py) | Live `claude-mem v18.4.0` + `mem0ai v2.2.1` + `@modelcontextprotocol/server-memory v2.2.4` forensic audits |
 
 ---
 
@@ -228,8 +250,8 @@ Project-Boundary/
 - [x] **Phase 1 — Minimal Pilot:** Synthetic 2-repo Git sandbox, `C0/C1/C2` SQLite harness, Go/No-Go gate (`GO`).
 - [x] **Phase 2 — PBI Benchmark v1.0:** 60 multi-layer (`L1–L5`) scenarios, TF-IDF vector store, `M0–M4` comparison, Student-$t$ 95% CI.
 - [x] **Phase 3A — Reviewer-2 Hardening & Live `claude-mem` + `mem0ai` Audits:** 4-layer identity, Threat Model, 180 scenarios (`150 eval` + `30 held_out`), paraphrase detection, scenario bootstrap CI, confusion matrices, `A0–A3` ablation, and live forensic audits of `thedotmack/claude-mem v18.4.0` and `mem0ai/mem0 v2.2.1`.
-- [ ] **Phase 3B — MCP Knowledge Graph & Commercial Agents:** Live audit of official `@modelcontextprotocol/server-memory` (`L2`/`L5`) and stratified interactive runs on **Antigravity (Claude Sonnet 5.5)** / **Cursor**.
-- [ ] **Phase 4–5 — Manuscript & Zenodo Release:** Final cross-tool analysis, primary-source citation audit, frozen `v1.0.0` DOI release, and journal submission.
+- [x] **Phase 3B — Full Real-World Triad, Bibliography Audit & Interactive Pack:** Live audit of official `@modelcontextprotocol/server-memory v2.2.4` (double-failure discovery), preprint-honest primary bibliography log (`docs/06-bibliography-verification.md`), and stratified 15-scenario commercial interactive protocol (`docs/07-interactive-agent-protocol.md`).
+- [ ] **Phase 4–5 — Cross-Paradigm Synthesis, Responsible Disclosure, Manuscript & Zenodo DOI:** Unified figures/tables, upstream GitHub disclosures, frozen `v1.0.0` DOI release, and journal submission.
 
 ---
 

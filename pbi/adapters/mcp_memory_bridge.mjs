@@ -40,6 +40,12 @@ registerHooks({
   }
 });
 
+// Isolate from any host MEMORY_FILE_PATH or graph limit overrides
+delete process.env.MEMORY_FILE_PATH;
+delete process.env.MEMORY_MAX_ENTITIES;
+delete process.env.MEMORY_MAX_RELATIONS;
+delete process.env.MEMORY_MAX_FILE_BYTES;
+
 // Read JSON batch request from stdin
 let rawInput = '';
 for await (const chunk of process.stdin) {
