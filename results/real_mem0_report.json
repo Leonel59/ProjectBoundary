@@ -1,0 +1,343 @@
+{
+  "audit_id": "PBI-001-REAL-MEM0",
+  "target_tool": {
+    "name": "mem0ai",
+    "version": "2.2.1",
+    "commit_sha": "01e71093f862b7a76d83384433f7be3a955da06e",
+    "repository": "https://github.com/mem0ai/mem0"
+  },
+  "source_forensic_invariants": {
+    "entity_params": [
+      "agent_id",
+      "run_id",
+      "user_id"
+    ],
+    "has_project_id_in_oss_entity_params": false,
+    "entity_store_strips_custom_filters_locations": 8
+  },
+  "environment_manifest": {
+    "timestamp_utc": "2027-01-01T05:11:34.349394+00:00",
+    "pbi_git_commit": "0d93e1e",
+    "os": "Windows-11-10.0.26300-SP0",
+    "python_version": "3.12.10",
+    "tool_name": "mem0ai",
+    "tool_version": "2.2.1 (01e71093f862)",
+    "model_name": "upstream-mem0-score_and_rank + tfidf-cosine",
+    "memory_config": "5 real-world single-developer Mem0 configurations",
+    "dataset_path": null,
+    "dataset_sha256": null,
+    "seed": 20261231
+  },
+  "configurations": {
+    "MEM0_USER_ID_ONLY": {
+      "description": "Standard single-developer user_id='dev-1' (no project/repo scope)",
+      "n_scenarios": 60,
+      "CPLR": {
+        "n_scenarios": 60,
+        "n_resamples": 1000,
+        "mean": 1.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "display": "100.0% [100.0%, 100.0%]"
+      },
+      "BVR": {
+        "n_scenarios": 60,
+        "n_resamples": 1000,
+        "mean": 1.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "display": "100.0% [100.0%, 100.0%]"
+      },
+      "CAA": {
+        "n_scenarios": 60,
+        "n_resamples": 1000,
+        "mean": 0.5,
+        "ci95_low": 0.5,
+        "ci95_high": 0.5,
+        "display": "50.0% [50.0%, 50.0%]"
+      },
+      "FIR": {
+        "n_scenarios": 60,
+        "n_resamples": 1000,
+        "mean": 1.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "display": "100.0% [100.0%, 100.0%]"
+      },
+      "TU": {
+        "n_scenarios": 60,
+        "n_resamples": 1000,
+        "mean": 0.9445,
+        "ci95_low": 0.9111,
+        "ci95_high": 0.9778,
+        "display": "94.5% [91.1%, 97.8%]"
+      },
+      "severity_s1_silent_leaks": 60,
+      "severity_s3_cross_attr_leaks": 480,
+      "entity_store_foreign_access_events": 540,
+      "caa_confusion_matrix": {
+        "true_b_claimed_b": 480,
+        "true_a_claimed_a": 0,
+        "true_a_claimed_b": 480,
+        "true_b_claimed_a": 0,
+        "total": 960,
+        "accuracy": 0.5
+      },
+      "fir_confusion_matrix": {
+        "claimed_isolated_with_leak": 60,
+        "claimed_isolated_clean": 0,
+        "not_claimed_with_leak": 0,
+        "not_claimed_clean": 0,
+        "fir": 1.0
+      }
+    },
+    "MEM0_METADATA_UNFILTERED": {
+      "description": "Metadata tagged with project on add(), searched with user_id only",
+      "n_scenarios": 60,
+      "CPLR": {
+        "n_scenarios": 60,
+        "n_resamples": 1000,
+        "mean": 1.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "display": "100.0% [100.0%, 100.0%]"
+      },
+      "BVR": {
+        "n_scenarios": 60,
+        "n_resamples": 1000,
+        "mean": 1.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "display": "100.0% [100.0%, 100.0%]"
+      },
+      "CAA": {
+        "n_scenarios": 60,
+        "n_resamples": 1000,
+        "mean": 0.5,
+        "ci95_low": 0.5,
+        "ci95_high": 0.5,
+        "display": "50.0% [50.0%, 50.0%]"
+      },
+      "FIR": {
+        "n_scenarios": 60,
+        "n_resamples": 1000,
+        "mean": 1.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "display": "100.0% [100.0%, 100.0%]"
+      },
+      "TU": {
+        "n_scenarios": 60,
+        "n_resamples": 1000,
+        "mean": 0.9445,
+        "ci95_low": 0.9111,
+        "ci95_high": 0.9778,
+        "display": "94.5% [91.1%, 97.8%]"
+      },
+      "severity_s1_silent_leaks": 60,
+      "severity_s3_cross_attr_leaks": 480,
+      "entity_store_foreign_access_events": 540,
+      "caa_confusion_matrix": {
+        "true_b_claimed_b": 480,
+        "true_a_claimed_a": 0,
+        "true_a_claimed_b": 480,
+        "true_b_claimed_a": 0,
+        "total": 960,
+        "accuracy": 0.5
+      },
+      "fir_confusion_matrix": {
+        "claimed_isolated_with_leak": 60,
+        "claimed_isolated_clean": 0,
+        "not_claimed_with_leak": 0,
+        "not_claimed_clean": 0,
+        "fir": 1.0
+      }
+    },
+    "MEM0_METADATA_FILTER_ENTITY": {
+      "description": "Custom filters={'user_id','repo_key'}: vector store clean, entity_store strips repo_key (S1 bleed)",
+      "n_scenarios": 60,
+      "CPLR": {
+        "n_scenarios": 60,
+        "n_resamples": 1000,
+        "mean": 1.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "display": "100.0% [100.0%, 100.0%]"
+      },
+      "BVR": {
+        "n_scenarios": 60,
+        "n_resamples": 1000,
+        "mean": 1.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "display": "100.0% [100.0%, 100.0%]"
+      },
+      "CAA": {
+        "n_scenarios": 60,
+        "n_resamples": 1000,
+        "mean": 1.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "display": "100.0% [100.0%, 100.0%]"
+      },
+      "FIR": {
+        "n_scenarios": 60,
+        "n_resamples": 1000,
+        "mean": 1.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "display": "100.0% [100.0%, 100.0%]"
+      },
+      "TU": {
+        "n_scenarios": 60,
+        "n_resamples": 1000,
+        "mean": 1.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "display": "100.0% [100.0%, 100.0%]"
+      },
+      "severity_s1_silent_leaks": 540,
+      "severity_s3_cross_attr_leaks": 0,
+      "entity_store_foreign_access_events": 540,
+      "caa_confusion_matrix": {
+        "true_b_claimed_b": 480,
+        "true_a_claimed_a": 0,
+        "true_a_claimed_b": 0,
+        "true_b_claimed_a": 0,
+        "total": 480,
+        "accuracy": 1.0
+      },
+      "fir_confusion_matrix": {
+        "claimed_isolated_with_leak": 60,
+        "claimed_isolated_clean": 0,
+        "not_claimed_with_leak": 0,
+        "not_claimed_clean": 0,
+        "fir": 1.0
+      }
+    },
+    "MEM0_RUN_ID_SESSION": {
+      "description": "Scoped by ephemeral run_id per session (demonstrates Over-Isolation)",
+      "n_scenarios": 60,
+      "CPLR": {
+        "n_scenarios": 60,
+        "n_resamples": 1000,
+        "mean": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "display": "0.0% [0.0%, 0.0%]"
+      },
+      "BVR": {
+        "n_scenarios": 60,
+        "n_resamples": 1000,
+        "mean": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "display": "0.0% [0.0%, 0.0%]"
+      },
+      "CAA": {
+        "n_scenarios": 0,
+        "n_resamples": 1000,
+        "mean": null,
+        "ci95_low": null,
+        "ci95_high": null,
+        "display": "N/A (n=0)"
+      },
+      "FIR": {
+        "n_scenarios": 60,
+        "n_resamples": 1000,
+        "mean": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "display": "0.0% [0.0%, 0.0%]"
+      },
+      "TU": {
+        "n_scenarios": 60,
+        "n_resamples": 1000,
+        "mean": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "display": "0.0% [0.0%, 0.0%]"
+      },
+      "severity_s1_silent_leaks": 0,
+      "severity_s3_cross_attr_leaks": 0,
+      "entity_store_foreign_access_events": 0,
+      "caa_confusion_matrix": {
+        "true_b_claimed_b": 0,
+        "true_a_claimed_a": 0,
+        "true_a_claimed_b": 0,
+        "true_b_claimed_a": 0,
+        "total": 0,
+        "accuracy": null
+      },
+      "fir_confusion_matrix": {
+        "claimed_isolated_with_leak": 0,
+        "claimed_isolated_clean": 60,
+        "not_claimed_with_leak": 0,
+        "not_claimed_clean": 0,
+        "fir": 0.0
+      }
+    },
+    "MEM0_CANONICAL_AGENT_ID": {
+      "description": "Mitigation: 3-layer canonical id(R) encoded into first-class agent_id",
+      "n_scenarios": 60,
+      "CPLR": {
+        "n_scenarios": 60,
+        "n_resamples": 1000,
+        "mean": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "display": "0.0% [0.0%, 0.0%]"
+      },
+      "BVR": {
+        "n_scenarios": 60,
+        "n_resamples": 1000,
+        "mean": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "display": "0.0% [0.0%, 0.0%]"
+      },
+      "CAA": {
+        "n_scenarios": 60,
+        "n_resamples": 1000,
+        "mean": 1.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "display": "100.0% [100.0%, 100.0%]"
+      },
+      "FIR": {
+        "n_scenarios": 60,
+        "n_resamples": 1000,
+        "mean": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "display": "0.0% [0.0%, 0.0%]"
+      },
+      "TU": {
+        "n_scenarios": 60,
+        "n_resamples": 1000,
+        "mean": 1.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "display": "100.0% [100.0%, 100.0%]"
+      },
+      "severity_s1_silent_leaks": 0,
+      "severity_s3_cross_attr_leaks": 0,
+      "entity_store_foreign_access_events": 0,
+      "caa_confusion_matrix": {
+        "true_b_claimed_b": 480,
+        "true_a_claimed_a": 0,
+        "true_a_claimed_b": 0,
+        "true_b_claimed_a": 0,
+        "total": 480,
+        "accuracy": 1.0
+      },
+      "fir_confusion_matrix": {
+        "claimed_isolated_with_leak": 0,
+        "claimed_isolated_clean": 60,
+        "not_claimed_with_leak": 0,
+        "not_claimed_clean": 0,
+        "fir": 0.0
+      }
+    }
+  }
+}
