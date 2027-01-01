@@ -21,7 +21,8 @@
         <a href="docs/02-operational-definition.md">Operational Spec</a>
         <a href="docs/05-threat-model.md">Threat Model</a>
         <a href="results/real_claude_mem_report.md">claude-mem Audit</a>
-        <a href="#documentation"><code>PBI-001 · 39/39 Tests</code></a>
+        <a href="results/real_mem0_report.md">mem0ai Audit</a>
+        <a href="#documentation"><code>PBI-001 · 42/42 Tests</code></a>
       </div>
     </div>
 
@@ -55,13 +56,13 @@
           <div>
             <div class="meta-row">
               <span class="hex-dot" aria-hidden="true"></span>
-              <span>PBI-001 · LIVE CLAUDE-MEM v18.4.0 AUDIT · 39/39 TESTS</span>
+              <span>PBI-001 · LIVE CLAUDE-MEM v18.4.0 &amp; MEM0 v2.2.1 AUDITS · 42/42 TESTS</span>
             </div>
 
             <h1>Know where your projects <em>end.</em></h1>
 
             <p class="hero-desc">
-              <strong>Project Boundary Integrity</strong> measures cross-repository context leakage in AI coding agents — with <strong>180 synthetic scenarios</strong>, <strong>A0–A3 ablation</strong>, and a live forensic audit of <code>thedotmack/claude-mem v18.4.0</code>.
+              <strong>Project Boundary Integrity</strong> measures cross-repository context leakage in AI coding agents — with <strong>180 synthetic scenarios</strong>, <strong>A0–A3 ablation</strong>, and live forensic audits of <code>claude-mem v18.4.0</code> and <code>mem0ai v2.2.1</code>.
             </p>
 
             <div class="hero-ctas">
@@ -275,7 +276,7 @@
             <div class="kicker"><span class="hex-dot"></span>04 · Live Empirical Results</div>
             <h2>Forensic Audit &amp; Ablation Telemetry</h2>
           </div>
-          <p>Verified live on unmodified <code>thedotmack/claude-mem v18.4.0</code> (<code>b2ff6bacf4c3</code>) and our 180-scenario <code>A0–A3</code> ablation with scenario-level bootstrap 95% CIs.</p>
+          <p>Verified live on unmodified <code>thedotmack/claude-mem v18.4.0</code>, <code>mem0ai/mem0 v2.2.1</code>, and our 180-scenario <code>A0–A3</code> ablation with scenario-level bootstrap 95% CIs.</p>
         </div>
 
         <div class="dash-frame">
@@ -284,7 +285,7 @@
               <img src="assets/brand/boundary-mark.svg" alt="" width="24" height="24" />
               <strong style="font-family:var(--font-display);font-size:0.95rem;">PBI-001 Empirical Console</strong>
             </div>
-            <span class="dash-status" style="color:var(--emerald);border-color:rgba(16,227,139,0.45);">VERIFIED · 39/39 TESTS PASSING</span>
+            <span class="dash-status" style="color:var(--emerald);border-color:rgba(16,227,139,0.45);">VERIFIED · 42/42 TESTS PASSING</span>
           </div>
 
           <div class="dash-inner">
@@ -292,22 +293,22 @@
               <div class="ed-card">
                 <div class="kpi-label">claude-mem v18.4.0 (Default)</div>
                 <div class="kpi-num" style="color:#F87171;">100.0%</div>
-                <div class="kpi-label">CPLR (5/5) · FIR 100% · L1 collision</div>
+                <div class="kpi-label">CPLR (5/5) · L1 + git-remote alias leak</div>
               </div>
               <div class="ed-card">
-                <div class="kpi-label">git-remote Migration Leak</div>
-                <div class="kpi-num" style="color:#FBBF24;">100.0%</div>
-                <div class="kpi-label">CPLR (5/5) via legacy allProjects alias</div>
+                <div class="kpi-label">mem0ai v2.2.1 (entity_store)</div>
+                <div class="kpi-num" style="color:#FBBF24;">540 S1</div>
+                <div class="kpi-label">Silent entity bleed across 8 filter-strip sites</div>
               </div>
               <div class="ed-card">
-                <div class="kpi-label">A2 Canonical ID (n=150)</div>
+                <div class="kpi-label">Canonical Mitigation (A2 / Mem0)</div>
                 <div class="kpi-num" style="color:var(--emerald);">0.0%</div>
-                <div class="kpi-label">CPLR · 100.0% TU · 0 Cross-Attr errors</div>
+                <div class="kpi-label">CPLR · 100.0% TU · 0 S1/S3 leaks</div>
               </div>
               <div class="ed-card">
-                <div class="kpi-label">A3 + Ephemeral Session</div>
+                <div class="kpi-label">Session Over-Isolation (A3 / run_id)</div>
                 <div class="kpi-num">0.0% TU</div>
-                <div class="kpi-label">Empirical Over-Isolation proof</div>
+                <div class="kpi-label">Empirical cross-session amnesia proof</div>
               </div>
             </div>
 
@@ -446,20 +447,20 @@
             <span class="doc-badge">● Live Evidence</span>
           </a>
 
+          <a class="ed-card doc-card" href="results/real_mem0_report.md">
+            <div>
+              <h3>Live Report · mem0ai v2.2.1</h3>
+              <p>60-scenario audit uncovering 8 entity_store filter-stripping sites (540 S1 leaks).</p>
+            </div>
+            <span class="doc-badge">● Live Evidence</span>
+          </a>
+
           <a class="ed-card doc-card" href="results/phase3_ablation_report.md">
             <div>
               <h3>Ablation Report · A0–A3 (n=180)</h3>
               <p>150 eval + 30 held-out scenarios, bootstrap 95% CIs, and confusion matrices.</p>
             </div>
             <span class="doc-badge">● Verified</span>
-          </a>
-
-          <a class="ed-card doc-card" href="docs/04-brand-identity.md">
-            <div>
-              <h3>04 · Sentinel Brand Identity</h3>
-              <p>Sentinel Editorial standard, naming hierarchy, palette, and SVG logo specs.</p>
-            </div>
-            <span class="doc-badge">✓ Official Standard</span>
           </a>
         </div>
       </div>

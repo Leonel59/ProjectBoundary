@@ -3,14 +3,14 @@
 - **Target Tool:** `mem0ai v2.2.1`
 - **Exact Commit SHA:** `01e71093f862b7a76d83384433f7be3a955da06e`
 - **Repository:** https://github.com/mem0ai/mem0
-- **Timestamp (UTC):** `2027-01-01T05:11:34.349394+00:00`
-- **PBI Commit:** `0d93e1e` · **Python:** `3.12.10`
+- **Timestamp (UTC):** `2027-01-01T05:16:28.587706+00:00`
+- **PBI Commit:** `0eca7b8` · **Python:** `3.12.10`
 
 ## Source-Level Forensic Invariants (`mem0/memory/main.py`)
 
 - **`ENTITY_PARAMS`:** `['agent_id', 'run_id', 'user_id']`
 - **First-class `project_id`/`repo_id` in OSS `Memory`:** `False`
-- **Locations where `entity_store` strips custom metadata filters:** `8` (`_upsert_entity`, `_remove_memory_from_entity_store`, `_compute_entity_boosts`, async mirror)
+- **Locations where `entity_store` strips custom metadata filters:** `8` (`L609, L667, L926, L1770, L2296, L2351, L2367, L3448`)
 
 ## Empirical Results Across 5 Single-Developer Mem0 Configurations (`n = 60` L1–L5 Scenarios)
 

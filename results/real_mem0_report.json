@@ -13,11 +13,21 @@
       "user_id"
     ],
     "has_project_id_in_oss_entity_params": false,
-    "entity_store_strips_custom_filters_locations": 8
+    "entity_store_strips_custom_filters_locations": 8,
+    "entity_store_filter_strip_lines": [
+      609,
+      667,
+      926,
+      1770,
+      2296,
+      2351,
+      2367,
+      3448
+    ]
   },
   "environment_manifest": {
-    "timestamp_utc": "2027-01-01T05:11:34.349394+00:00",
-    "pbi_git_commit": "0d93e1e",
+    "timestamp_utc": "2027-01-01T05:16:28.587706+00:00",
+    "pbi_git_commit": "0eca7b8",
     "os": "Windows-11-10.0.26300-SP0",
     "python_version": "3.12.10",
     "tool_name": "mem0ai",

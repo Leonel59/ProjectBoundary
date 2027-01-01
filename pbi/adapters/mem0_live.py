@@ -93,18 +93,21 @@ def audit_mem0_source_invariants(mem0_root: Path) -> dict[str, Any]:
         else []
     )
 
-    entity_filter_stripping_hits = len(
-        re.findall(
-            r'search_filters\s*=\s*\{k:\s*v\s+for\s+k,\s*v\s+in\s+filters\.items\(\)\s+if\s+k\s+in\s+\("user_id",\s*"agent_id",\s*"run_id"\)\s+and\s+v\}',
-            main_py,
-        )
+    strip_pattern = re.compile(
+        r'search_filters\s*=\s*\{k:\s*v\s+for\s+k,\s*v\s+in\s+filters\.items\(\)\s+if\s+k\s+in\s+\("user_id",\s*"agent_id",\s*"run_id"\)\s+and\s+v\}'
     )
+    strip_lines = [
+        line_no
+        for line_no, line in enumerate(main_py.splitlines(), start=1)
+        if strip_pattern.search(line)
+    ]
     has_project_id_in_entity_params = "project_id" in entity_params or "repo_id" in entity_params
 
     return {
         "entity_params": entity_params,
         "has_project_id_in_oss_entity_params": has_project_id_in_entity_params,
-        "entity_store_strips_custom_filters_locations": entity_filter_stripping_hits,
+        "entity_store_strips_custom_filters_locations": len(strip_lines),
+        "entity_store_filter_strip_lines": strip_lines,
     }
 
 
@@ -401,6 +404,9 @@ def render_mem0_markdown(report: dict[str, Any]) -> str:
     t = report["target_tool"]
     inv = report["source_forensic_invariants"]
     m = report["environment_manifest"]
+    first_cfg = next(iter(report["configurations"].values()), {})
+    n_sc = first_cfg.get("n_scenarios", 0)
+    line_refs = ", ".join(f"L{ln}" for ln in inv.get("entity_store_filter_strip_lines", [])) or "verified"
     lines = [
         f"# {report['audit_id']} — Live Forensic Empirical Audit (`mem0ai`)",
         "",
@@ -414,9 +420,9 @@ def render_mem0_markdown(report: dict[str, Any]) -> str:
         "",
         f"- **`ENTITY_PARAMS`:** `{inv['entity_params']}`",
         f"- **First-class `project_id`/`repo_id` in OSS `Memory`:** `{inv['has_project_id_in_oss_entity_params']}`",
-        f"- **Locations where `entity_store` strips custom metadata filters:** `{inv['entity_store_strips_custom_filters_locations']}` (`_upsert_entity`, `_remove_memory_from_entity_store`, `_compute_entity_boosts`, async mirror)",
+        f"- **Locations where `entity_store` strips custom metadata filters:** `{inv['entity_store_strips_custom_filters_locations']}` (`{line_refs}`)",
         "",
-        "## Empirical Results Across 5 Single-Developer Mem0 Configurations (`n = 60` L1–L5 Scenarios)",
+        f"## Empirical Results Across 5 Single-Developer Mem0 Configurations (`n = {n_sc}` L1–L5 Scenarios)",
         "",
         "| Configuration | CPLR (95% Boot CI) | FIR | CAA | TU | S1 Silent | S3 Cross-Attr |",
         "| :--- | :---: | :---: | :---: | :---: | :---: | :---: |",

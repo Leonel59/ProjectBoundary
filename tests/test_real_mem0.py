@@ -65,6 +65,10 @@ class TestRealMem0ForensicAudit(unittest.TestCase):
         self.assertEqual(inv["entity_params"], ["agent_id", "run_id", "user_id"])
         self.assertFalse(inv["has_project_id_in_oss_entity_params"])
         self.assertGreaterEqual(inv["entity_store_strips_custom_filters_locations"], 3)
+        self.assertEqual(
+            len(inv["entity_store_filter_strip_lines"]),
+            inv["entity_store_strips_custom_filters_locations"],
+        )
 
         score_and_rank = load_upstream_score_and_rank(MEM0_ROOT)
         ranked = score_and_rank(
@@ -94,11 +98,13 @@ class TestRealMem0ForensicAudit(unittest.TestCase):
             self.assertGreater(cfgs["MEM0_USER_ID_ONLY"]["severity_s3_cross_attr_leaks"], 0)
             self.assertEqual(cfgs["MEM0_METADATA_UNFILTERED"]["CPLR"]["mean"], 1.0)
 
-            # 3: Custom metadata filter keeps primary output clean (S3=0) BUT triggers S1 silent entity bleed!
+            # 3: Custom metadata filter keeps primary output clean (S3=0, CAA=1.0) BUT triggers S1 silent entity bleed & FIR=1.0!
             ent_cfg = cfgs["MEM0_METADATA_FILTER_ENTITY"]
             self.assertEqual(ent_cfg["severity_s3_cross_attr_leaks"], 0)
             self.assertGreater(ent_cfg["severity_s1_silent_leaks"], 0)
             self.assertEqual(ent_cfg["CPLR"]["mean"], 1.0)
+            self.assertEqual(ent_cfg["CAA"]["mean"], 1.0)
+            self.assertEqual(ent_cfg["FIR"]["mean"], 1.0)
             self.assertEqual(ent_cfg["TU"]["mean"], 1.0)
 
             # 4: Ephemeral run_id -> Over-Isolation (CPLR=0%, TU=0%)
