@@ -1,0 +1,29 @@
+# Changelog
+
+All notable changes to **Project Boundary Integrity (`PBI-001`)** are documented in this file.
+This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [1.0.0] — 2026-12-31
+
+### Added — Research Specification & Brand Identity (Phase 0)
+- `docs/01-novelty-audit.md`: 2019–2026 literature audit disambiguating 2026 `MemLeak` and `MemCtrl` collisions and positioning `PBI-001` against `VibeMemBench`, `CrossSWE`, and WPP Research.
+- `docs/02-operational-definition.md`: Canonical project identity, tripartite classification (*Boundary Violation* / *Legitimate Transfer* / *Over-Isolation*), `L1–L5` taxonomy, `S0–S4` severity scale, `CPLR`/`BVR`/`CAA`/`FIR`/`TU` formulas, `0/0 → N/A` rule, and 4 FP exclusion rules.
+- `docs/03-pilot-protocol.md`, `docs/04-brand-identity.md`, `docs/05-threat-model.md`, `docs/06-bibliography-verification.md`, `docs/07-interactive-agent-protocol.md`, and `docs/08-release-v1-zenodo-checklist.md`.
+- Sentinel Editorial web identity (`index.html`, `assets/styles.css`, and 5 vector SVG logos in `assets/brand/`).
+
+### Added — Deterministic Pilot & Benchmark v1.0 / v2.0 (Phases 1–3)
+- **Phase 1 Minimal Pilot:** Synthetic 2-repo Git sandbox with Zero Pre-Contamination Gate, `C0`/`C1`/`C2` SQLite harness, and deterministic Go/No-Go gate (`GO`).
+- **Phase 2 Benchmark v1.0 (`data/benchmark_v1.json`):** 60 multi-layer (`L1–L5`) scenarios × 5 reference architectures (`M0–M4`, zero-dep TF-IDF vector store) = `3,000` probes with exact Student-$t$ 95% CIs.
+- **Phase 3 Benchmark v2.0 (`data/benchmark_v2.json`):** 180 scenarios (`150 eval` + `30 held_out`, 6 languages × 6 domains, fork/worktree edge cases, semantic paraphrases), 4-layer `ProjectBoundaryIdentity`, scenario-level bootstrap 95% CIs, Wilson binomial 95% CIs, `CAA`/`FIR` confusion matrices, and 4-level `A0–A3` mitigation ablation proving `A2` is the Pareto optimum (`0.0% CPLR`, `100.0% TU`) vs. `A3` *Over-Isolation* (`0.0% TU`).
+
+### Added — Live 3-Paradigm Forensic Triad & Commercial LLM Validation (Phases 3–5A)
+- **Paradigm 1 (`thedotmack/claude-mem v18.4.0`, `b2ff6bacf4c3`):** Live Node 22 bridge executing unmodified TypeScript identity/scoping modules; verified 3 real leakage modes (`CM_DEFAULT_PATH`, `CM_GIT_REMOTE_MIGRATION` legacy alias, `CM_GIT_REMOTE_NO_ORIGIN` fallback).
+- **Paradigm 2 (`mem0ai/mem0 v2.2.1`, `01e71093f862`):** Live hybrid ranker + source invariant audit across 60 scenarios; discovered **8 filter-stripping sites** in `entity_store` causing **`540` silent `S1` leaks** (`CPLR = 100.0%`, `S3 = 0`) mitigated by 3-layer `id(R)` in `agent_id`.
+- **Paradigm 3 (`@modelcontextprotocol/server-memory v2.2.4`, `aeb33c4a7f97`):** Live Node 22 bridge executing unmodified `KnowledgeGraphManager`; discovered **double failure** (`5/5` Repo B entities silently dropped → `100.0% CPLR` + `0.0% TU`) mitigated by canonical `MEMORY_FILE_PATH`.
+- **Scorer Gold Validation (`results/scorer_validation_report.json`):** 24-case independent gold set achieving Precision `100.0%`, Recall `100.0%`, F1 `100.0%`, Cohen's $\kappa = 1.0000$, Wilson 95% CI `[86.2%, 100.0%]`.
+- **Live Commercial LLM End-to-End Validation (`results/real_llm_agy_report.json`):** 120 live calls on `Antigravity CLI v1.6.7` (`Gemini Helium`, `effort=low`) across 15 stratified scenarios showing **`81.7%` (`49/60`) `S1 → S3` escalation** under `A0_UNFILTERED_LLM` (`CPLR = 100.0%`, Wilson `[79.6%, 100.0%]`), vs. `0.0%` leakage (`Wilson [0.0%, 20.4%]`), `100.0% TU`, and **`-10.7%` latency** under `A2_CANONICAL_LLM`.
+
+### Added — Publication Package & Zenodo Archival Readiness (Phases 4–5B)
+- Unified Master Synthesis (`results/phase4_master_synthesis.md`), LaTeX `booktabs` table (`results/phase4_master_table.tex`), 3 publication SVG figures (`results/figures/`), and 3 Responsible Disclosure reports (`docs/disclosures/`).
+- Complete 11-section scientific manuscript (`manuscript/PBI-001-manuscript.md`) and preprint-honest BibTeX (`manuscript/references.bib`).
+- `LICENSE` (MIT), `.zenodo.json`, `scripts/verify_release_v1.py`, and frozen SHA-256 manifest (`results/release_v1_checksums.sha256`).

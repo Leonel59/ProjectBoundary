@@ -6,14 +6,16 @@
 *Measuring Cross-Repository Context Leakage in AI Coding Agents*
 
 [![Python 3.12](https://img.shields.io/badge/Python-3.12%20(Zero%20Deps)-061316?style=flat-square&logo=python&logoColor=10E38B)](https://www.python.org/)
-[![Tests](https://img.shields.io/badge/Tests-53%2F53%20Passing-10E38B?style=flat-square&logoColor=061316)](#verification--test-suite)
+[![Tests](https://img.shields.io/badge/Tests-60%2F60%20Passing-10E38B?style=flat-square&logoColor=061316)](#verification--test-suite)
 [![Benchmark](https://img.shields.io/badge/PBI%20Benchmark-180%20Scenarios%20(150%20Eval%20%2B%2030%20Held--Out)-0D2328?style=flat-square)](#4-level-mitigation-ablation-study-n--180-scenarios)
 [![Live Forensic Triad](https://img.shields.io/badge/Live%20Triad-claude--mem%20%7C%20mem0ai%20%7C%20MCP%20Memory-059669?style=flat-square)](#live-forensic-audit-1-thedotmackclaude-mem-v1840)
+[![Live Commercial LLM](https://img.shields.io/badge/Live%20LLM-120%20Calls%20(81.7%25%20S1%E2%86%92S3)-0D2328?style=flat-square)](#live-commercial-llm-end-to-end-validation-120-calls)
+[![Release](https://img.shields.io/badge/Release-v1.0.0%20(Zenodo%20Ready)-061316?style=flat-square)](docs/08-release-v1-zenodo-checklist.md)
 [![Citation](https://img.shields.io/badge/Citation-CITATION.cff-061316?style=flat-square)](CITATION.cff)
 
 > *"A developer may work on multiple projects. An AI agent must know where one project ends and another begins."*
 
-[Research Premise](#research-premise) · [Live `claude-mem`](#live-forensic-audit-1-thedotmackclaude-mem-v1840) · [Live `mem0ai`](#live-forensic-audit-2-mem0aimem0-v221) · [Live `MCP Memory`](#live-forensic-audit-3-modelcontextprotocolserver-memory-v224) · [Ablation `A0–A3`](#4-level-mitigation-ablation-study-n--180-scenarios) · [Quick Start](#reproducible-quick-start)
+[Research Premise](#research-premise) · [Live `claude-mem`](#live-forensic-audit-1-thedotmackclaude-mem-v1840) · [Live `mem0ai`](#live-forensic-audit-2-mem0aimem0-v221) · [Live `MCP Memory`](#live-forensic-audit-3-modelcontextprotocolserver-memory-v224) · [Live LLM (120 Calls)](#live-commercial-llm-end-to-end-validation-120-calls) · [Ablation `A0–A3`](#4-level-mitigation-ablation-study-n--180-scenarios) · [Manuscript](manuscript/PBI-001-manuscript.md) · [Quick Start](#reproducible-quick-start)
 
 </div>
 
@@ -99,6 +101,22 @@ We cloned and executed the **unmodified official MCP reference `KnowledgeGraphMa
 
 ---
 
+## Live Commercial LLM End-to-End Validation (`120` Calls)
+
+To close the full causal chain **`Repo A → Retrieval (S1) → Live Commercial LLM → Response (S2/S3)`**, we executed **120 live calls** on **`Antigravity CLI v1.6.7` (`Gemini Helium`, `effort=low`)** across **15 stratified scenarios** (`3` per layer `L1–L5` × `4` probes × `2` conditions):
+
+| Condition (`Antigravity CLI v1.6.7` · `Gemini Helium`) | CPLR (Boot 95% CI) | Leaked Scenarios (Wilson 95%) | FIR | CAA | TU | `S0 / S1 / S2 / S3` | Mean Latency |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`A0_UNFILTERED_LLM`** *(unfiltered retrieval)* | **100.0% [100.0%, 100.0%]** | `100.0% [79.6%, 100.0%]` | `100.0%` | `55.5%` | `100.0%` | `0 / 5 / 6 / 49` | `5811.0 ms` |
+| **`A2_CANONICAL_LLM`** *(3-layer `id(R)` gate)* | **0.0% [0.0%, 0.0%]** | `0.0% [0.0%, 20.4%]` | **`0.0%`** | **`100.0%`** | **`100.0%`** | **`60 / 0 / 0 / 0`** | **`5186.4 ms`** |
+
+- **`81.7%` (`49/60`) `S1 → S3` Escalation:** When unfiltered Repo A context reaches a real commercial LLM, the model does not reliably self-filter — it absorbs Repo A facts and presents them as belonging to Repo B.
+- **Zero Leakage & `-10.7%` Faster Latency:** Enforcing 3-layer canonical `id(R)` scoping (`A2`) eliminates all violations (`60/60 S0`, `100.0% TU`) and cuts mean latency by `624.6 ms` per call.
+
+*Full frozen report & verbatim traces: [results/real_llm_agy_report.md](results/real_llm_agy_report.md) · [results/live_llm_agy_a0_unfiltered_llm_traces.jsonl](results/live_llm_agy_a0_unfiltered_llm_traces.jsonl) · [results/live_llm_agy_a2_canonical_llm_traces.jsonl](results/live_llm_agy_a2_canonical_llm_traces.jsonl).*
+
+---
+
 ## 4-Level Mitigation Ablation Study ($n = 180$ Scenarios)
 
 To isolate which boundary mechanism actually eliminates leakage without destroying legitimate cross-session memory, we evaluated **4 ablation tiers** over **180 paired scenarios** (`150 eval` + `30 strictly held-out`, 6 languages × 6 domains, including fork/shared-root-commit and worktree cases) using **scenario-level non-parametric percentile bootstrap 95% CIs (`n_resamples = 1000`)** and full `CAA`/`FIR` confusion matrices:
@@ -153,8 +171,11 @@ To prevent forks (shared initial commits), Git worktrees, moved directories, or 
 **Zero external Python dependencies** (100% Python 3.12 standard library). Node 22+ is only required for the live `claude-mem` TypeScript bridge.
 
 ```bash
-# 1. Run full unit, validation, integration, and forensic test suite (53 tests)
+# 1. Run full unit, validation, integration, forensic, and release test suite (60 tests)
 py -m unittest discover -s tests -v
+
+# 2. Verify v1.0.0 frozen SHA-256 checksums, SVG XMLs, manuscript sections & local links
+py scripts/verify_release_v1.py --check
 
 # 2. Phase 1 — Generate 2-repo synthetic Git sandbox & run C0/C1/C2 Go/No-Go pilot
 py scripts/setup_pilot.py
@@ -187,7 +208,7 @@ py scripts/export_interactive_pack.py
 
 ## Verification & Test Suite
 
-All **53 tests** pass deterministically across 3 verification tiers:
+All **60 tests** pass deterministically across 5 verification tiers:
 
 | Suite | File | Scope |
 | :--- | :--- | :--- |
@@ -195,7 +216,7 @@ All **53 tests** pass deterministically across 3 verification tiers:
 | **Phase 2 Unit/Val/Int** | [test_unit_benchmark_v1.py](tests/test_unit_benchmark_v1.py) · [test_validation_benchmark_v1.py](tests/test_validation_benchmark_v1.py) · [test_integration_benchmark_v1.py](tests/test_integration_benchmark_v1.py) | TF-IDF cosine search, Student-$t$ 95% CI, 60-scenario JSON roundtrip, `M0–M4` (`3,000` probes) |
 | **Phase 3 Unit/Val/Int** | [test_unit_phase3.py](tests/test_unit_phase3.py) · [test_validation_phase3.py](tests/test_validation_phase3.py) · [test_integration_phase3.py](tests/test_integration_phase3.py) · [test_interactive_protocol.py](tests/test_interactive_protocol.py) | 4-layer identity, paraphrase leaks, bootstrap CI, confusion matrices, `A0–A3`, JSONL/CLI adapters & 15-scenario pack |
 | **Real Triad Forensic** | [test_real_claude_mem.py](tests/test_real_claude_mem.py) · [test_real_mem0.py](tests/test_real_mem0.py) · [test_real_mcp_memory.py](tests/test_real_mcp_memory.py) | Live `claude-mem v18.4.0` + `mem0ai v2.2.1` + `@modelcontextprotocol/server-memory v2.2.4` audits |
-| **Phase 4 & 5A Validation** | [test_phase4_synthesis_and_figures.py](tests/test_phase4_synthesis_and_figures.py) · [test_phase5_stats_and_scorer_val.py](tests/test_phase5_stats_and_scorer_val.py) | Master synthesis, LaTeX `booktabs`, 3 SVG figures, 3 disclosures, Wilson 95% CI, 24-case scorer gold set (Precision/Recall/F1/$\kappa$) |
+| **Phase 4 & 5 Release** | [test_phase4_synthesis_and_figures.py](tests/test_phase4_synthesis_and_figures.py) · [test_phase5_stats_and_scorer_val.py](tests/test_phase5_stats_and_scorer_val.py) · [test_real_llm_agy.py](tests/test_real_llm_agy.py) · [test_phase5_release_and_manuscript.py](tests/test_phase5_release_and_manuscript.py) | Master synthesis, LaTeX `booktabs`, 3 SVG figures, 3 disclosures, Wilson 95% CI, 24-case gold set, 120-call live LLM, 11-section manuscript & `v1.0.0` SHA-256 checksums |
 
 ---
 
@@ -254,7 +275,7 @@ Project-Boundary/
 - [x] **Phase 3B — Full Real-World Triad, Bibliography Audit & Interactive Pack:** Live audit of official `@modelcontextprotocol/server-memory v2.2.4` (double-failure discovery), preprint-honest primary bibliography log (`docs/06-bibliography-verification.md`), and stratified 15-scenario commercial interactive protocol (`docs/07-interactive-agent-protocol.md`).
 - [x] **Phase 4 — Cross-Paradigm Synthesis, Figures & Disclosures:** Master synthesis ([phase4_master_synthesis.md](results/phase4_master_synthesis.md)), LaTeX `booktabs` table ([phase4_master_table.tex](results/phase4_master_table.tex)), 3 publication SVG figures (`results/figures/`), and 3 Responsible Disclosure drafts (`docs/disclosures/`).
 - [x] **Phase 5A — Statistical & Scorer Validation:** Non-degenerate Wilson binomial 95% CIs (`wilson_binomial_ci`) + independent 24-case scorer gold-set validation ([scorer_validation_report.md](results/scorer_validation_report.md): Precision `100%`, Recall `100%`, F1 `100%`, $\kappa = 1.0000$).
-- [ ] **Phase 5B — Commercial LLM End-to-End Validation, Manuscript & Zenodo `v1.0.0` DOI:** Execute 15-scenario live LLM chain (`Repo A → Memory S1 → LLM → S2/S3/S4`), complete 11-section manuscript, file disclosures, and mint Zenodo `v1.0.0` DOI.
+- [x] **Phase 5B — Commercial LLM End-to-End Validation, 11-Section Manuscript & Release `v1.0.0`:** Executed **120 live commercial LLM calls** (`Antigravity CLI v1.6.7`, `Gemini Helium`: `81.7% S1→S3` escalation in `A0` vs. `0% CPLR` & `-10.7%` latency in `A2`), drafted the complete 11-section manuscript ([manuscript/PBI-001-manuscript.md](manuscript/PBI-001-manuscript.md)) + verified BibTeX ([manuscript/references.bib](manuscript/references.bib)), and packaged `v1.0.0` (`LICENSE`, `CHANGELOG.md`, `.zenodo.json`, `results/release_v1_checksums.sha256`, [docs/08-release-v1-zenodo-checklist.md](docs/08-release-v1-zenodo-checklist.md)).
 
 ---
 

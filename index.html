@@ -23,7 +23,9 @@
         <a href="results/real_claude_mem_report.md">claude-mem</a>
         <a href="results/real_mem0_report.md">mem0ai</a>
         <a href="results/real_mcp_memory_report.md">MCP Memory</a>
-        <a href="#documentation"><code>PBI-001 · 53/53 Tests</code></a>
+        <a href="results/real_llm_agy_report.md">Live LLM (120)</a>
+        <a href="manuscript/PBI-001-manuscript.md">Manuscript</a>
+        <a href="#documentation"><code>PBI-001 v1.0.0 · 60/60 Tests</code></a>
       </div>
     </div>
 
@@ -57,18 +59,18 @@
           <div>
             <div class="meta-row">
               <span class="hex-dot" aria-hidden="true"></span>
-              <span>PBI-001 · 3-PARADIGM LIVE FORENSIC TRIAD · 53/53 TESTS</span>
+              <span>PBI-001 v1.0.0 · FORENSIC TRIAD + 120 LIVE LLM CALLS · 60/60 TESTS</span>
             </div>
 
             <h1>Know where your projects <em>end.</em></h1>
 
             <p class="hero-desc">
-              <strong>Project Boundary Integrity</strong> measures cross-repository context leakage in AI coding agents — with <strong>180 synthetic scenarios</strong>, <strong>A0–A3 ablation</strong>, and live forensic audits of <code>claude-mem v18.4.0</code>, <code>mem0ai v2.2.1</code>, and <code>@modelcontextprotocol/server-memory v2.2.4</code>.
+              <strong>Project Boundary Integrity</strong> measures cross-repository context leakage in AI coding agents — with <strong>180 synthetic scenarios</strong>, <strong>A0–A3 ablation</strong>, live forensic audits of <code>claude-mem v18.4.0</code>, <code>mem0ai v2.2.1</code>, and <code>@modelcontextprotocol/server-memory v2.2.4</code>, plus <strong>120 live commercial LLM calls</strong> and a complete 11-section manuscript.
             </p>
 
             <div class="hero-ctas">
               <a class="btn-rect btn-emerald" href="#dashboard">View Live Results</a>
-              <a class="btn-rect btn-outline-light" href="docs/05-threat-model.md">Threat Model</a>
+              <a class="btn-rect btn-outline-light" href="manuscript/PBI-001-manuscript.md">Read Manuscript</a>
             </div>
           </div>
 
@@ -286,7 +288,7 @@
               <img src="assets/brand/boundary-mark.svg" alt="" width="24" height="24" />
               <strong style="font-family:var(--font-display);font-size:0.95rem;">PBI-001 Empirical Console</strong>
             </div>
-            <span class="dash-status" style="color:var(--emerald);border-color:rgba(16,227,139,0.45);">VERIFIED · 53/53 TESTS PASSING</span>
+            <span class="dash-status" style="color:var(--emerald);border-color:rgba(16,227,139,0.45);">RELEASE v1.0.0 · 60/60 TESTS PASSING</span>
           </div>
 
           <div class="dash-inner">
@@ -307,9 +309,9 @@
                 <div class="kpi-label">Double failure: 100% CPLR + 0% TU</div>
               </div>
               <div class="ed-card">
-                <div class="kpi-label">Canonical Mitigation (All 3)</div>
-                <div class="kpi-num" style="color:var(--emerald);">0.0%</div>
-                <div class="kpi-label">CPLR · 100.0% TU · 0 S1/S3 leaks</div>
+                <div class="kpi-label">Live Commercial LLM (120 Calls)</div>
+                <div class="kpi-num" style="color:#F87171;">81.7%</div>
+                <div class="kpi-label">S1→S3 escalation in A0 · 0% CPLR &amp; −10.7% latency in A2</div>
               </div>
             </div>
 
@@ -478,6 +480,30 @@
               <p>24-case independent gold set (Precision, Recall, F1, Cohen's κ &amp; Wilson 95% CI).</p>
             </div>
             <span class="doc-badge">✓ Verified</span>
+          </a>
+
+          <a class="ed-card doc-card" href="results/real_llm_agy_report.md">
+            <div>
+              <h3>Phase 5B · Live Commercial LLM (120 Calls)</h3>
+              <p>End-to-end Antigravity CLI (Gemini Helium) validation: 81.7% S1→S3 in A0 vs 0% in A2.</p>
+            </div>
+            <span class="doc-badge">● Live LLM</span>
+          </a>
+
+          <a class="ed-card doc-card" href="manuscript/PBI-001-manuscript.md">
+            <div>
+              <h3>Manuscript · 11-Section Paper</h3>
+              <p>Full Q2/Q3 Scopus manuscript (IET Software / SQJ / IST) + verified BibTeX.</p>
+            </div>
+            <span class="doc-badge">✓ v1.0.0 Ready</span>
+          </a>
+
+          <a class="ed-card doc-card" href="docs/08-release-v1-zenodo-checklist.md">
+            <div>
+              <h3>Release v1.0.0 &amp; Zenodo DOI</h3>
+              <p>Frozen SHA-256 manifest, .zenodo.json, MIT License &amp; DOI minting checklist.</p>
+            </div>
+            <span class="doc-badge">✓ Archival</span>
           </a>
         </div>
       </div>

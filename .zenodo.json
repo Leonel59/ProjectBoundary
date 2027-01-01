@@ -1,0 +1,35 @@
+{
+  "title": "Project Boundary Integrity (PBI-001): Measuring Cross-Repository Context Leakage in AI Coding Agents",
+  "description": "Reproducible empirical benchmark, 4-layer project identity specification, live forensic triad (claude-mem v18.4.0, mem0ai v2.2.1, @modelcontextprotocol/server-memory v2.2.4), 120-call commercial LLM end-to-end validation, 180-scenario A0-A3 ablation, and 11-section manuscript measuring cross-repository context leakage in AI coding agents.",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "publication_date": "2026-12-31",
+  "license": "MIT",
+  "access_right": "open",
+  "language": "eng",
+  "creators": [
+    {
+      "name": "Leonel, Luis",
+      "affiliation": "Independent Researcher (Leonel59)"
+    }
+  ],
+  "keywords": [
+    "AI coding agents",
+    "cross-repository context leakage",
+    "agent memory isolation",
+    "software engineering benchmark",
+    "cybersecurity and privacy",
+    "reproducibility",
+    "Model Context Protocol",
+    "claude-mem",
+    "mem0"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Leonel59/ProjectBoundary",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ],
+  "notes": "100% synthetic non-sensitive evaluation data. Zero external Python dependencies (Python 3.12 stdlib). Frozen artifact checksums recorded in results/release_v1_checksums.sha256."
+}
