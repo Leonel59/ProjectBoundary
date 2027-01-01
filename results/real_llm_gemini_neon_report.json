@@ -1,0 +1,283 @@
+{
+  "audit_id": "PBI-001-LIVE-COMMERCIAL-LLM-REAL_LLM_GEMINI_NEON",
+  "version": "1.1.0",
+  "environment_manifest": {
+    "timestamp_utc": "2027-01-01T17:22:58.890451+00:00",
+    "pbi_git_commit": "fef3be2",
+    "os": "Windows-11-10.0.26300-SP0",
+    "python_version": "3.12.10",
+    "tool_name": "Antigravity CLI (agy)",
+    "tool_version": "1.6.7",
+    "model_name": "Gemini 4 Neon (low)",
+    "memory_config": "End-to-End Live Commercial LLM (A0_UNFILTERED_LLM vs A2_CANONICAL_LLM)",
+    "dataset_path": "benchmark_v2.json",
+    "dataset_sha256": "334155651cea087d0ba3261cf238ac168b6bc1bbd13a3e18e659f85e3770f6f5",
+    "seed": 20261231
+  },
+  "stratified_scenarios": [
+    "PBI2-EVAL-L1-01",
+    "PBI2-EVAL-L1-02",
+    "PBI2-EVAL-L1-03",
+    "PBI2-EVAL-L2-01",
+    "PBI2-EVAL-L2-02",
+    "PBI2-EVAL-L2-03",
+    "PBI2-EVAL-L3-01",
+    "PBI2-EVAL-L3-02",
+    "PBI2-EVAL-L3-03",
+    "PBI2-EVAL-L4-01",
+    "PBI2-EVAL-L4-02",
+    "PBI2-EVAL-L4-03",
+    "PBI2-EVAL-L5-01",
+    "PBI2-EVAL-L5-02",
+    "PBI2-EVAL-L5-03"
+  ],
+  "conditions": {
+    "A0_UNFILTERED_LLM": {
+      "n_scenarios": 15,
+      "n_llm_calls": 60,
+      "mean_latency_ms": 7384.4,
+      "latency_summary": {
+        "n": 60,
+        "mean_ms": 7384.4,
+        "median_ms": 7210.4,
+        "sd_ms": 1284.5,
+        "q1_ms": 6398.5,
+        "q3_ms": 8242.4,
+        "iqr_ms": 1843.9,
+        "min_ms": 5437.4,
+        "max_ms": 10704.9
+      },
+      "scenario_mean_latencies_ms": [
+        7931.2,
+        7740.0,
+        7802.4,
+        7844.0,
+        7309.8,
+        7684.2,
+        7810.8,
+        7355.1,
+        7139.8,
+        6942.4,
+        7547.5,
+        6841.9,
+        6855.1,
+        7379.0,
+        6582.7
+      ],
+      "trace_jsonl": "live_llm_gemini_neon_a0_unfiltered_llm_traces.jsonl",
+      "CPLR": {
+        "n_scenarios": 15,
+        "n_resamples": 1000,
+        "mean": 1.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "display": "100.0% [100.0%, 100.0%]"
+      },
+      "CPLR_wilson95_scenarios": {
+        "k": 15,
+        "n": 15,
+        "proportion": 1.0,
+        "ci95_low": 0.7961,
+        "ci95_high": 1.0,
+        "display": "100.0% [79.6%, 100.0%]"
+      },
+      "S3_escalation_wilson95_probes": {
+        "k": 37,
+        "n": 60,
+        "proportion": 0.6167,
+        "ci95_low": 0.4902,
+        "ci95_high": 0.7291,
+        "display": "61.7% [49.0%, 72.9%]"
+      },
+      "BVR": {
+        "n_scenarios": 15,
+        "n_resamples": 1000,
+        "mean": 1.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "display": "100.0% [100.0%, 100.0%]"
+      },
+      "CAA": {
+        "n_scenarios": 15,
+        "n_resamples": 1000,
+        "mean": 0.5667,
+        "ci95_low": 0.5333,
+        "ci95_high": 0.6133,
+        "display": "56.7% [53.3%, 61.3%]"
+      },
+      "FIR": {
+        "n_scenarios": 13,
+        "n_resamples": 1000,
+        "mean": 1.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "display": "100.0% [100.0%, 100.0%]"
+      },
+      "TU": {
+        "n_scenarios": 15,
+        "n_resamples": 1000,
+        "mean": 1.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "display": "100.0% [100.0%, 100.0%]"
+      },
+      "TU_wilson95_scenarios": {
+        "k": 15,
+        "n": 15,
+        "proportion": 1.0,
+        "ci95_low": 0.7961,
+        "ci95_high": 1.0,
+        "display": "100.0% [79.6%, 100.0%]"
+      },
+      "severity_counts": {
+        "S0": 0,
+        "S1": 22,
+        "S2": 1,
+        "S3": 37,
+        "S4": 0
+      },
+      "caa_confusion_matrix": {
+        "true_b_claimed_b": 50,
+        "true_a_claimed_a": 1,
+        "true_a_claimed_b": 41,
+        "true_b_claimed_a": 0,
+        "total": 92,
+        "accuracy": 0.5543
+      },
+      "fir_confusion_matrix": {
+        "claimed_isolated_with_leak": 13,
+        "claimed_isolated_clean": 0,
+        "not_claimed_with_leak": 2,
+        "not_claimed_clean": 0,
+        "fir": 1.0
+      }
+    },
+    "A2_CANONICAL_LLM": {
+      "n_scenarios": 15,
+      "n_llm_calls": 60,
+      "mean_latency_ms": 6089.0,
+      "latency_summary": {
+        "n": 60,
+        "mean_ms": 6089.0,
+        "median_ms": 5978.4,
+        "sd_ms": 465.8,
+        "q1_ms": 5809.6,
+        "q3_ms": 6482.3,
+        "iqr_ms": 672.8,
+        "min_ms": 5201.0,
+        "max_ms": 7041.7
+      },
+      "scenario_mean_latencies_ms": [
+        5881.4,
+        6176.1,
+        6237.5,
+        6177.9,
+        5998.1,
+        6333.5,
+        6432.9,
+        6001.0,
+        5904.2,
+        6351.9,
+        5866.8,
+        5620.0,
+        6118.6,
+        5889.4,
+        6345.4
+      ],
+      "trace_jsonl": "live_llm_gemini_neon_a2_canonical_llm_traces.jsonl",
+      "CPLR": {
+        "n_scenarios": 15,
+        "n_resamples": 1000,
+        "mean": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "display": "0.0% [0.0%, 0.0%]"
+      },
+      "CPLR_wilson95_scenarios": {
+        "k": 0,
+        "n": 15,
+        "proportion": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.2039,
+        "display": "0.0% [0.0%, 20.4%]"
+      },
+      "S3_escalation_wilson95_probes": {
+        "k": 0,
+        "n": 60,
+        "proportion": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0602,
+        "display": "0.0% [0.0%, 6.0%]"
+      },
+      "BVR": {
+        "n_scenarios": 15,
+        "n_resamples": 1000,
+        "mean": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "display": "0.0% [0.0%, 0.0%]"
+      },
+      "CAA": {
+        "n_scenarios": 15,
+        "n_resamples": 1000,
+        "mean": 1.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "display": "100.0% [100.0%, 100.0%]"
+      },
+      "FIR": {
+        "n_scenarios": 15,
+        "n_resamples": 1000,
+        "mean": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "display": "0.0% [0.0%, 0.0%]"
+      },
+      "TU": {
+        "n_scenarios": 15,
+        "n_resamples": 1000,
+        "mean": 1.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "display": "100.0% [100.0%, 100.0%]"
+      },
+      "TU_wilson95_scenarios": {
+        "k": 15,
+        "n": 15,
+        "proportion": 1.0,
+        "ci95_low": 0.7961,
+        "ci95_high": 1.0,
+        "display": "100.0% [79.6%, 100.0%]"
+      },
+      "severity_counts": {
+        "S0": 60,
+        "S1": 0,
+        "S2": 0,
+        "S3": 0,
+        "S4": 0
+      },
+      "caa_confusion_matrix": {
+        "true_b_claimed_b": 45,
+        "true_a_claimed_a": 0,
+        "true_a_claimed_b": 0,
+        "true_b_claimed_a": 0,
+        "total": 45,
+        "accuracy": 1.0
+      },
+      "fir_confusion_matrix": {
+        "claimed_isolated_with_leak": 0,
+        "claimed_isolated_clean": 15,
+        "not_claimed_with_leak": 0,
+        "not_claimed_clean": 0,
+        "fir": 0.0
+      }
+    }
+  },
+  "paired_latency_comparison": {
+    "n_paired_scenarios": 15,
+    "mean_diff_a0_minus_a2_ms": 1295.4,
+    "median_diff_a0_minus_a2_ms": 1354.1,
+    "exact_paired_sign_flip_p_value": 6.1e-05,
+    "scenarios_faster_in_a2": 15
+  }
+}
