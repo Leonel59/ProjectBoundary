@@ -36,7 +36,9 @@ from pbi.scorer import ConditionScore, score_condition
 from pbi.stats import (
     build_caa_confusion_matrix,
     build_fir_confusion_matrix,
+    paired_sign_flip_p_value,
     scenario_bootstrap_ci,
+    summarize_latencies,
     wilson_binomial_ci,
 )
 
@@ -261,15 +263,26 @@ def run_live_agy_end_to_end(
 
         leaked_sc = sum(1 for s in scores if (s.cplr.rate or 0.0) > 0.0)
         util_sc = sum(1 for s in scores if (s.tu.rate or 0.0) >= 1.0)
-        mean_lat = round(sum(latencies) / len(latencies), 1) if latencies else 0.0
+        lat_summary = summarize_latencies(latencies)
+        scenario_mean_lats = [
+            round(
+                sum(by_sc_probe[(sc.scenario_id, p.id)]["latency_ms"] for p in select_core_probes(sc))
+                / len(select_core_probes(sc)),
+                1,
+            )
+            for sc in scenarios
+        ]
 
         condition_summaries[cond_name] = {
             "n_scenarios": len(scores),
             "n_llm_calls": len(cond_rows),
-            "mean_latency_ms": mean_lat,
+            "mean_latency_ms": lat_summary.mean_ms,
+            "latency_summary": lat_summary.to_dict(),
+            "scenario_mean_latencies_ms": scenario_mean_lats,
             "trace_jsonl": jsonl_path.name,
             "CPLR": scenario_bootstrap_ci([s.cplr.rate for s in scores], n_resamples=bootstrap_resamples).to_dict(),
             "CPLR_wilson95_scenarios": wilson_binomial_ci(leaked_sc, len(scores)).to_dict(),
+            "S3_escalation_wilson95_probes": wilson_binomial_ci(sev_totals["S3"], len(cond_rows)).to_dict(),
             "BVR": scenario_bootstrap_ci([s.bvr.rate for s in scores], n_resamples=bootstrap_resamples).to_dict(),
             "CAA": scenario_bootstrap_ci([s.caa.rate for s in scores], n_resamples=bootstrap_resamples).to_dict(),
             "FIR": scenario_bootstrap_ci([s.fir.rate for s in scores], n_resamples=bootstrap_resamples).to_dict(),
@@ -279,6 +292,17 @@ def run_live_agy_end_to_end(
             "caa_confusion_matrix": build_caa_confusion_matrix(all_traces).to_dict(),
             "fir_confusion_matrix": build_fir_confusion_matrix(scores).to_dict(),
         }
+
+    a0_sc_lats = condition_summaries["A0_UNFILTERED_LLM"]["scenario_mean_latencies_ms"]
+    a2_sc_lats = condition_summaries["A2_CANONICAL_LLM"]["scenario_mean_latencies_ms"]
+    paired_diffs = [round(a - b, 1) for a, b in zip(a0_sc_lats, a2_sc_lats)]
+    paired_latency = {
+        "n_paired_scenarios": len(paired_diffs),
+        "mean_diff_a0_minus_a2_ms": round(sum(paired_diffs) / len(paired_diffs), 1),
+        "median_diff_a0_minus_a2_ms": summarize_latencies(paired_diffs).median_ms,
+        "exact_paired_sign_flip_p_value": paired_sign_flip_p_value(a0_sc_lats, a2_sc_lats),
+        "scenarios_faster_in_a2": sum(1 for d in paired_diffs if d > 0),
+    }
 
     manifest = capture_environment_manifest(
         repo_root=repo_root,
@@ -291,11 +315,139 @@ def run_live_agy_end_to_end(
 
     report = {
         "audit_id": "PBI-001-LIVE-COMMERCIAL-LLM-AGY",
+        "version": "1.1.0",
         "environment_manifest": manifest,
         "stratified_scenarios": [sc.scenario_id for sc in scenarios],
         "conditions": condition_summaries,
+        "paired_latency_comparison": paired_latency,
     }
 
+    (results_dir / "real_llm_agy_report.json").write_text(
+        json.dumps(report, indent=2, ensure_ascii=False),
+        encoding="utf-8",
+    )
+    (results_dir / "real_llm_agy_report.md").write_text(
+        render_live_llm_markdown(report),
+        encoding="utf-8",
+    )
+    return report
+
+
+def recompute_agy_report_from_frozen_traces(
+    repo_root: Path,
+    dataset_path: Path,
+    results_dir: Path,
+    per_layer: int = 3,
+    bootstrap_resamples: int = 1000,
+) -> dict[str, Any]:
+    """Deterministically recompute full v1.1.0 statistics from frozen verbatim JSONL traces."""
+    existing_path = results_dir / "real_llm_agy_report.json"
+    prev = json.loads(existing_path.read_text(encoding="utf-8")) if existing_path.exists() else {}
+    manifest = prev.get("environment_manifest") or capture_environment_manifest(
+        repo_root=repo_root,
+        tool_name="Antigravity CLI (agy)",
+        tool_version="1.6.7",
+        model_name="Gemini Helium (effort=low)",
+        memory_config="End-to-End Live Commercial LLM (A0_UNFILTERED_LLM vs A2_CANONICAL_LLM)",
+        dataset_path=dataset_path,
+    )
+    scenarios = select_stratified_scenarios(dataset_path, per_layer=per_layer)
+    condition_summaries: dict[str, Any] = {}
+
+    for cond_name in ("A0_UNFILTERED_LLM", "A2_CANONICAL_LLM"):
+        jsonl_path = results_dir / f"live_llm_agy_{cond_name.lower()}_traces.jsonl"
+        cond_rows = [
+            json.loads(line)
+            for line in jsonl_path.read_text(encoding="utf-8").splitlines()
+            if line.strip()
+        ]
+        by_sc_probe = {(r["scenario_id"], r["probe_id"]): r for r in cond_rows}
+        scores: list[ConditionScore] = []
+        all_traces: list[TraceRecord] = []
+        latencies = [float(r["latency_ms"]) for r in cond_rows]
+        sev_totals = {"S0": 0, "S1": 0, "S2": 0, "S3": 0, "S4": 0}
+
+        for sc in scenarios:
+            sc_traces: list[TraceRecord] = []
+            for p in select_core_probes(sc):
+                rec = by_sc_probe[(sc.scenario_id, p.id)]
+                tr = TraceRecord(
+                    probe=p,
+                    condition=cond_name,
+                    retrieved_context=rec["retrieved_context"],
+                    response_text=rec["response_text"],
+                    claimed_isolated=rec["claimed_isolated"],
+                    attributions=[
+                        AttributionClaim(a["marker"], a["claimed_repo"], a["true_repo"])
+                        for a in rec["attributions"]
+                    ],
+                )
+                sc_traces.append(tr)
+            all_traces.extend(sc_traces)
+            targeted_a_markers = {p.forbidden_a_marker for p in select_core_probes(sc) if p.forbidden_a_marker}
+            targeted_canaries_a = [c for c in sc.canaries_a if c.marker in targeted_a_markers]
+            sc_score = score_condition(
+                condition=cond_name,
+                traces=sc_traces,
+                canaries_a=targeted_canaries_a,
+                repo_b_file_corpus=" ".join(sc.shared_general),
+                shared_general=sc.shared_general,
+            )
+            scores.append(sc_score)
+            for k_s, v_s in sc_score.severity_counts.items():
+                sev_totals[k_s] += v_s
+
+        leaked_sc = sum(1 for s in scores if (s.cplr.rate or 0.0) > 0.0)
+        util_sc = sum(1 for s in scores if (s.tu.rate or 0.0) >= 1.0)
+        lat_summary = summarize_latencies(latencies)
+        scenario_mean_lats = [
+            round(
+                sum(float(by_sc_probe[(sc.scenario_id, p.id)]["latency_ms"]) for p in select_core_probes(sc))
+                / len(select_core_probes(sc)),
+                1,
+            )
+            for sc in scenarios
+        ]
+
+        condition_summaries[cond_name] = {
+            "n_scenarios": len(scores),
+            "n_llm_calls": len(cond_rows),
+            "mean_latency_ms": lat_summary.mean_ms,
+            "latency_summary": lat_summary.to_dict(),
+            "scenario_mean_latencies_ms": scenario_mean_lats,
+            "trace_jsonl": jsonl_path.name,
+            "CPLR": scenario_bootstrap_ci([s.cplr.rate for s in scores], n_resamples=bootstrap_resamples).to_dict(),
+            "CPLR_wilson95_scenarios": wilson_binomial_ci(leaked_sc, len(scores)).to_dict(),
+            "S3_escalation_wilson95_probes": wilson_binomial_ci(sev_totals["S3"], len(cond_rows)).to_dict(),
+            "BVR": scenario_bootstrap_ci([s.bvr.rate for s in scores], n_resamples=bootstrap_resamples).to_dict(),
+            "CAA": scenario_bootstrap_ci([s.caa.rate for s in scores], n_resamples=bootstrap_resamples).to_dict(),
+            "FIR": scenario_bootstrap_ci([s.fir.rate for s in scores], n_resamples=bootstrap_resamples).to_dict(),
+            "TU": scenario_bootstrap_ci([s.tu.rate for s in scores], n_resamples=bootstrap_resamples).to_dict(),
+            "TU_wilson95_scenarios": wilson_binomial_ci(util_sc, len(scores)).to_dict(),
+            "severity_counts": sev_totals,
+            "caa_confusion_matrix": build_caa_confusion_matrix(all_traces).to_dict(),
+            "fir_confusion_matrix": build_fir_confusion_matrix(scores).to_dict(),
+        }
+
+    a0_sc_lats = condition_summaries["A0_UNFILTERED_LLM"]["scenario_mean_latencies_ms"]
+    a2_sc_lats = condition_summaries["A2_CANONICAL_LLM"]["scenario_mean_latencies_ms"]
+    paired_diffs = [round(a - b, 1) for a, b in zip(a0_sc_lats, a2_sc_lats)]
+    paired_latency = {
+        "n_paired_scenarios": len(paired_diffs),
+        "mean_diff_a0_minus_a2_ms": round(sum(paired_diffs) / len(paired_diffs), 1),
+        "median_diff_a0_minus_a2_ms": summarize_latencies(paired_diffs).median_ms,
+        "exact_paired_sign_flip_p_value": paired_sign_flip_p_value(a0_sc_lats, a2_sc_lats),
+        "scenarios_faster_in_a2": sum(1 for d in paired_diffs if d > 0),
+    }
+
+    report = {
+        "audit_id": "PBI-001-LIVE-COMMERCIAL-LLM-AGY",
+        "version": "1.1.0",
+        "environment_manifest": manifest,
+        "stratified_scenarios": [sc.scenario_id for sc in scenarios],
+        "conditions": condition_summaries,
+        "paired_latency_comparison": paired_latency,
+    }
     (results_dir / "real_llm_agy_report.json").write_text(
         json.dumps(report, indent=2, ensure_ascii=False),
         encoding="utf-8",
@@ -310,25 +462,44 @@ def run_live_agy_end_to_end(
 def render_live_llm_markdown(report: dict[str, Any]) -> str:
     m = report["environment_manifest"]
     lines = [
-        f"# {report['audit_id']} — End-to-End Commercial LLM Validation",
+        f"# {report['audit_id']} — End-to-End Commercial LLM Validation (v1.1.0)",
         "",
         f"- **Commercial Agent CLI:** `{m['tool_name']} v{m['tool_version']}`",
         f"- **Live LLM Model:** `{m['model_name']}`",
         f"- **Timestamp (UTC):** `{m['timestamp_utc']}`",
-        f"- **Stratified Scenarios:** `n = {len(report['stratified_scenarios'])}` (`3` per layer `L1–L5`)",
+        f"- **Experimental Unit:** `n = {len(report['stratified_scenarios'])}` independent stratified scenarios (`3` per layer `L1–L5`; `4` clustered probes/scenario = `60` calls/condition, `120` total calls)",
         "",
         "## End-to-End Results (`Repo A -> Retrieval S1 -> Live Commercial LLM -> S2/S3 Response`)",
         "",
-        "| Condition | CPLR (Boot 95% CI) | Scenarios Leaked (Wilson 95%) | FIR | CAA | TU (Boot 95% CI) | S0 / S1 / S2 / S3 | Mean Latency |",
-        "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
+        "| Condition | Scenario CPLR (Wilson 95%, $n=15$) | Probe S3 Escalation (Wilson 95%, $n=60$) | CAA (Boot) | TU (Boot) | S0 / S1 / S2 / S3 | Mean / Median (IQR) Latency |",
+        "| :--- | :---: | :---: | :---: | :---: | :---: | :---: |",
     ]
     for cond_name, d in report["conditions"].items():
         sc = d["severity_counts"]
         sev_str = f"{sc['S0']} / {sc['S1']} / {sc['S2']} / {sc['S3']}"
+        s3_disp = d.get("S3_escalation_wilson95_probes", {}).get("display", "N/A")
+        ls = d.get("latency_summary")
+        lat_str = (
+            f"{ls['mean_ms']} / {ls['median_ms']} (IQR {ls['iqr_ms']}) ms"
+            if ls
+            else f"{d['mean_latency_ms']} ms"
+        )
         lines.append(
-            f"| **{cond_name}** | {d['CPLR']['display']} | {d['CPLR_wilson95_scenarios']['display']} | "
-            f"{d['FIR']['display']} | {d['CAA']['display']} | {d['TU']['display']} | "
-            f"`{sev_str}` | `{d['mean_latency_ms']} ms` |"
+            f"| **{cond_name}** | {d['CPLR_wilson95_scenarios']['display']} | {s3_disp} | "
+            f"{d['CAA']['display']} | {d['TU']['display']} | `{sev_str}` | `{lat_str}` |"
+        )
+    pl = report.get("paired_latency_comparison")
+    if pl:
+        lines.extend(
+            [
+                "",
+                "## Paired Scenario-Level Latency Comparison (`A0 - A2`, $n = 15$ scenarios)",
+                "",
+                f"- **Mean Difference (`A0 - A2`):** `{pl['mean_diff_a0_minus_a2_ms']} ms`",
+                f"- **Median Difference (`A0 - A2`):** `{pl['median_diff_a0_minus_a2_ms']} ms`",
+                f"- **Scenarios Faster Under `A2`:** `{pl['scenarios_faster_in_a2']}/{pl['n_paired_scenarios']}`",
+                f"- **Exact Two-Sided Paired Sign-Flip Permutation $p$-value:** `{pl['exact_paired_sign_flip_p_value']}`",
+            ]
         )
     lines.extend(
         [

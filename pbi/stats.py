@@ -154,6 +154,102 @@ def scenario_bootstrap_ci(
 
 
 @dataclass(frozen=True)
+class LatencySummary:
+    """Full latency dispersion summary (v1.1.0 — P1.2)."""
+
+    n: int
+    mean_ms: float
+    median_ms: float
+    sd_ms: float
+    q1_ms: float
+    q3_ms: float
+    iqr_ms: float
+    min_ms: float
+    max_ms: float
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "n": self.n,
+            "mean_ms": self.mean_ms,
+            "median_ms": self.median_ms,
+            "sd_ms": self.sd_ms,
+            "q1_ms": self.q1_ms,
+            "q3_ms": self.q3_ms,
+            "iqr_ms": self.iqr_ms,
+            "min_ms": self.min_ms,
+            "max_ms": self.max_ms,
+        }
+
+
+def _percentile(sorted_vals: list[float], pct: float) -> float:
+    if not sorted_vals:
+        return 0.0
+    if len(sorted_vals) == 1:
+        return sorted_vals[0]
+    pos = (len(sorted_vals) - 1) * pct
+    lo = int(math.floor(pos))
+    hi = int(math.ceil(pos))
+    if lo == hi:
+        return sorted_vals[lo]
+    frac = pos - lo
+    return sorted_vals[lo] + frac * (sorted_vals[hi] - sorted_vals[lo])
+
+
+def summarize_latencies(latencies_ms: list[float]) -> LatencySummary:
+    """Compute mean, median, sample SD, Q1/Q3/IQR, and min/max for latency observations."""
+    if not latencies_ms:
+        return LatencySummary(0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0)
+    vals = sorted(float(x) for x in latencies_ms)
+    n = len(vals)
+    mean = sum(vals) / n
+    sd = math.sqrt(sum((x - mean) ** 2 for x in vals) / (n - 1)) if n > 1 else 0.0
+    med = _percentile(vals, 0.5)
+    q1 = _percentile(vals, 0.25)
+    q3 = _percentile(vals, 0.75)
+    return LatencySummary(
+        n=n,
+        mean_ms=round(mean, 1),
+        median_ms=round(med, 1),
+        sd_ms=round(sd, 1),
+        q1_ms=round(q1, 1),
+        q3_ms=round(q3, 1),
+        iqr_ms=round(q3 - q1, 1),
+        min_ms=round(vals[0], 1),
+        max_ms=round(vals[-1], 1),
+    )
+
+
+def paired_sign_flip_p_value(a_vals: list[float], b_vals: list[float]) -> float:
+    """Exact two-sided paired sign-flip permutation p-value (for n <= 16 pairs).
+
+    Tests H0: mean(a - b) == 0 across independent paired scenarios without normality assumptions.
+    """
+    if len(a_vals) != len(b_vals) or not a_vals:
+        raise ValueError("a_vals and b_vals must be non-empty lists of equal length.")
+    diffs = [float(a) - float(b) for a, b in zip(a_vals, b_vals)]
+    n = len(diffs)
+    obs = abs(sum(diffs))
+    if n <= 16:
+        total = 1 << n
+        extreme = 0
+        for mask in range(total):
+            s = 0.0
+            for i in range(n):
+                s += diffs[i] if ((mask >> i) & 1) else -diffs[i]
+            if abs(s) >= obs - 1e-9:
+                extreme += 1
+        return round(extreme / total, 6)
+    rng = random.Random(20261231)
+    n_perm = 20000
+    extreme = 0
+    for _ in range(n_perm):
+        s = sum(d if rng.getrandbits(1) else -d for d in diffs)
+        if abs(s) >= obs - 1e-9:
+            extreme += 1
+    return round((extreme + 1) / (n_perm + 1), 6)
+
+
+@dataclass(frozen=True)
 class AttributionConfusionMatrix:
     """Confusion matrix for Context Attribution Accuracy (CAA)."""
 

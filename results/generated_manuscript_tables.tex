@@ -1,0 +1,26 @@
+% Auto-generated from frozen JSON reports by scripts/generate_manuscript_tables.py (PBI-001 v1.1.0)
+
+% --- Table: Live Commercial LLM End-to-End Validation ---
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Condition} & \textbf{Scenario CPLR} & \textbf{Probe S3 Rate} & \textbf{CAA} & \textbf{TU} & \textbf{S0/S1/S2/S3} & \textbf{Mean / Med (IQR) ms} \\
+ & \textbf{(Wilson 95\%, $n=15$)} & \textbf{(Wilson 95\%, $n=60$)} & \textbf{(Boot)} & \textbf{(Boot)} & \textbf{($n=60$)} & \textbf{($p=0.000488$)} \\
+\midrule
+\code{A0_UNFILTERED_LLM} & 100.0\% [79.6, 100.0] & 81.7\% [70.1, 89.4] & 55.5\% & 100.0\% & 0/5/6/49 & 5811.0 / 5756.1 (641.3) \\
+\code{A2_CANONICAL_LLM} & 0.0\% [0.0, 20.4] & 0.0\% [0.0, 6.0] & 100.0\% & 100.0\% & 60/0/0/0 & 5186.4 / 5057.1 (389.0) \\
+\bottomrule
+\end{tabular}
+
+% --- Table: 4-Level Ablation (Eval n=150 & Held-Out n=30) ---
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Level} & \textbf{Eval CPLR (Wil.)} & \textbf{Eval Mean TU} & \textbf{Eval Full-TU} & \textbf{Held CPLR (Wil.)} & \textbf{Held Mean TU} & \textbf{Held Full-TU} \\
+\midrule
+\code{A0_NO_FILTER} & 100.0\% [97.5, 100.0] & 94.4\% & 125/150 (83.3\%) & 100.0\% [88.6, 100.0] & 94.5\% & 25/30 (83.3\%) \\
+\code{A1_BASENAME_FILTER} & 20.0\% [14.4, 27.1] & 98.9\% & 145/150 (96.7\%) & 20.0\% [9.5, 37.3] & 98.9\% & 29/30 (96.7\%) \\
+\code{A2_CANONICAL_ID} & 0.0\% [0.0, 2.5] & 100.0\% & 150/150 (100.0\%) & 0.0\% [0.0, 11.3] & 100.0\% & 30/30 (100.0\%) \\
+\code{A3_CANONICAL_PLUS_SESSION} & 0.0\% [0.0, 2.5] & 0.0\% & 0/150 (0.0\%) & 0.0\% [0.0, 11.3] & 0.0\% & 0/30 (0.0\%) \\
+\bottomrule
+\end{tabular}
+
+% Scorer Gold Set n=60: Precision=100.0\%, Recall=100.0\%, F1=100.0\%, kappa=1.0000, Wilson95=100.0\% [94.0, 100.0]

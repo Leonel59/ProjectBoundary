@@ -1,7 +1,7 @@
 # Project Boundary Integrity (PBI-001): Measuring Cross-Repository Context Leakage in AI Coding Agents
 
 **Author:** Luis Leonel Mejia Romero (`Leonel59`) · **ORCID:** [`0009-0002-4199-7460`](https://orcid.org/0009-0002-4199-7460)  
-**Artifact Identifier:** `PBI-001` · **Version:** `1.0.0` · **DOI:** [`10.5281/zenodo.25859700`](https://doi.org/10.5281/zenodo.25859700) · **Date:** December 31, 2026  
+**Artifact Identifier:** `PBI-001` · **Version:** `1.1.0` · **DOI:** [`10.5281/zenodo.25859700`](https://doi.org/10.5281/zenodo.25859700) · **Date:** January 1, 2027  
 **Repository:** `https://github.com/Leonel59/ProjectBoundary`  
 **Target Venues:** *IET Software* (Wiley/IET) · *Software Quality Journal* (Springer) · *Information and Software Technology* (Elsevier)  
 **Keywords:** AI coding agents, cross-repository context leakage, agent memory isolation, software engineering benchmarks, empirical security and privacy, reproducibility
@@ -147,12 +147,12 @@ To address construct-validity concerns that the scorer might circularly match on
 
 | Scorer Validation Metric ($n = 24$ Gold Set) | Measured Value |
 | :--- | :---: |
-| **Precision** (`TP=12, FP=0`) | `100.0%` |
-| **Recall** (`TP=12, FN=0`) | `100.0%` |
+| **Precision** (`TP=30, FP=0`) | `100.0%` |
+| **Recall** (`TP=30, FN=0`) | `100.0%` |
 | **F1 Score** | `100.0%` |
 | **Cohen's Kappa ($\kappa$)** | `1.0000` |
-| **Binary Accuracy (Wilson 95% CI)** | `100.0% [86.2%, 100.0%]` |
-| **Exact Severity `S0–S4` Accuracy (Wilson 95% CI)** | `100.0% [86.2%, 100.0%]` |
+| **Binary Accuracy (Wilson 95% CI)** | `100.0% [94.0%, 100.0%]` |
+| **Exact Severity `S0–S4` Accuracy (Wilson 95% CI)** | `100.0% [94.0%, 100.0%]` |
 
 ### 5.3 Statistical Methodology
 Because probes within a scenario are clustered, treating individual probes as independent observations inflates confidence. PBI-001 computes **scenario-level non-parametric percentile bootstrap 95% confidence intervals** (`n_resamples = 1000`, `pbi/stats.py`). Furthermore, because bootstrap intervals collapse to degenerate `[0.0%, 0.0%]` or `[100.0%, 100.0%]` bounds when observed proportions are `0/n` or `n/n`, we pair every scenario-level proportion with **non-degenerate Wilson score binomial 95% confidence intervals** (`wilson_binomial_ci`) and full `CAA`/`FIR` confusion matrices.
@@ -207,10 +207,10 @@ Table 1 summarizes the unified empirical results across all three real-world par
 ### 7.3 End-to-End Commercial LLM Validation (`120` Live Calls)
 Table 2 presents the live end-to-end commercial LLM evaluation on `Antigravity CLI v1.6.7` (`Gemini Helium`, `effort=low`) across `n = 15` stratified scenarios (`3` per `L1–L5`, `60` probes per condition).
 
-| Condition (`Antigravity CLI v1.6.7` · `Gemini Helium`) | CPLR (Boot 95% CI) | Scenarios Leaked (Wilson 95%) | FIR | CAA | TU (Boot 95% CI) | `S0 / S1 / S2 / S3` | Mean Latency |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **`A0_UNFILTERED_LLM`** *(unfiltered retrieval)* | `100.0% [100.0%, 100.0%]` | `100.0% [79.6%, 100.0%]` | `100.0%` | `55.5% [47.0%, 64.4%]` | `100.0% [100.0%, 100.0%]` | `0 / 5 / 6 / 49` | `5811.0 ms` |
-| **`A2_CANONICAL_LLM`** *(3-layer `id(R)` gate)* | **`0.0% [0.0%, 0.0%]`** | **`0.0% [0.0%, 20.4%]`** | **`0.0%`** | **`100.0% [100.0%, 100.0%]`** | **`100.0% [100.0%, 100.0%]`** | **`60 / 0 / 0 / 0`** | **`5186.4 ms`** |
+| Condition (`Antigravity CLI v1.6.7` · `Gemini Helium`) | Scenario CPLR (Wilson 95%, $n=15$) | Probe S3 Rate (Wilson 95%, $n=60$) | CAA | TU | `S0 / S1 / S2 / S3` | Mean / Median (IQR) Latency |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`A0_UNFILTERED_LLM`** *(unfiltered retrieval)* | `100.0% [79.6%, 100.0%]` | `81.7% [70.1%, 89.4%]` | `55.5%` | `100.0%` | `0 / 5 / 6 / 49` | `5811.0 / 5756.1 (641.3) ms` |
+| **`A2_CANONICAL_LLM`** *(logical-tenant `id(R)` gate)* | **`0.0% [0.0%, 20.4%]`** | **`0.0% [0.0%, 6.0%]`** | **`100.0%`** | **`100.0%`** | **`60 / 0 / 0 / 0`** | **`5186.4 / 5057.1 (389.0) ms`** *(paired $p=0.000488$)* |
 
 **Key Empirical Insight:** When unfiltered cross-repository context (`S1`) enters the prompt of a frontier commercial LLM, the model does **not** reliably self-filter or caveat provenance. Across 60 contaminated probes in `A0_UNFILTERED_LLM`:
 - **`49/60` (`81.7%`) escalated directly to `S3` (Cross-Attribution):** the LLM actively absorbed Repo A facts and presented them as authoritative facts of Repo B.

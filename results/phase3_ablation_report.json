@@ -2,8 +2,8 @@
   "study_id": "PBI-001-PHASE3-ABLATION",
   "version": "2.0.0",
   "environment_manifest": {
-    "timestamp_utc": "2027-01-01T05:44:26.085914+00:00",
-    "pbi_git_commit": "d620442",
+    "timestamp_utc": "2027-01-01T16:29:26.190036+00:00",
+    "pbi_git_commit": "8894055",
     "os": "Windows-11-10.0.26300-SP0",
     "python_version": "3.12.10",
     "tool_name": "PBI-Ablation-Harness",

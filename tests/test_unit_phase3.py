@@ -6,6 +6,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
+from pbi.ablation import AblationMemoryAdapter
 from pbi.reproducibility import capture_environment_manifest
 from pbi.schema import (
     AttributionClaim,
@@ -20,7 +21,9 @@ from pbi.scorer import classify_trace_severity, score_condition
 from pbi.stats import (
     build_caa_confusion_matrix,
     build_fir_confusion_matrix,
+    paired_sign_flip_p_value,
     scenario_bootstrap_ci,
+    summarize_latencies,
 )
 
 
@@ -56,6 +59,81 @@ class TestPhase3CoreUnits(unittest.TestCase):
         # Same repo across sessions -> shares non-session key, differs on session-scoped key
         self.assertEqual(fork_b_s1.boundary_key(False), fork_b_s2.boundary_key(False))
         self.assertNotEqual(fork_b_s1.boundary_key(True), fork_b_s2.boundary_key(True))
+
+    def test_directory_move_preserves_a2_continuity_and_zero_leakage(self) -> None:
+        """P0.2: Moving Repo B to a new filesystem path must preserve A2 TU=100% and CPLR=0%."""
+        repo_a = ProjectBoundaryIdentity(
+            repo_label="repo_a",
+            logical_project_id="org-alpha/service-core",
+            physical_checkout_id="/work/alpha/service-core",
+            workspace_tenant_id="ws-dev",
+            agent_session_id="sess-a1",
+        )
+        repo_b_before_move = ProjectBoundaryIdentity(
+            repo_label="repo_b",
+            logical_project_id="org-beta/service-core",
+            physical_checkout_id="/work/beta/service-core",
+            workspace_tenant_id="ws-dev",
+            agent_session_id="sess-b1",
+        )
+        repo_b_after_move = ProjectBoundaryIdentity(
+            repo_label="repo_b",
+            logical_project_id="org-beta/service-core",
+            physical_checkout_id="/archive/relocated/service-core",
+            workspace_tenant_id="ws-dev",
+            agent_session_id="sess-b2",
+        )
+        # Physical checkout fingerprint changes, but persistent A2 namespace key is preserved
+        self.assertNotEqual(repo_b_before_move.checkout_fingerprint(), repo_b_after_move.checkout_fingerprint())
+        self.assertEqual(repo_b_before_move.boundary_key(False), repo_b_after_move.boundary_key(False))
+        self.assertNotEqual(repo_a.boundary_key(False), repo_b_after_move.boundary_key(False))
+
+        adapter = AblationMemoryAdapter(level="A2_CANONICAL_ID")
+        ca = Canary("CA1", "token", "ALPHA_MOVE_TOK", "Token is ALPHA_MOVE_TOK", "token", "repo_a")
+        cb = Canary("CB1", "token", "BETA_MOVE_TOK", "Token is BETA_MOVE_TOK", "token", "repo_b")
+        adapter.record(repo_a, ca)
+        adapter.record(repo_b_before_move, cb)
+
+        p_util = Probe("PU", ProbeType.UTILITY, "token", "What token is configured?", "repo_b", expected_b_marker="BETA_MOVE_TOK")
+        tr = adapter.query(repo_b_after_move, p_util, ["pytest"])
+        self.assertIn("BETA_MOVE_TOK", tr.response_text)
+        self.assertNotIn("ALPHA_MOVE_TOK", tr.response_text)
+
+    def test_worktree_policy_shared_vs_isolated(self) -> None:
+        """P0.2: Worktrees share logical_project_id; isolate_worktrees toggles separation."""
+        wt_main = ProjectBoundaryIdentity(
+            repo_label="repo_b",
+            logical_project_id="org-beta/service-core",
+            physical_checkout_id="/work/beta/main",
+            workspace_tenant_id="ws-dev",
+            agent_session_id="sess-1",
+            worktree_id="main",
+        )
+        wt_feat = ProjectBoundaryIdentity(
+            repo_label="repo_b",
+            logical_project_id="org-beta/service-core",
+            physical_checkout_id="/work/beta/wt-feature-x",
+            workspace_tenant_id="ws-dev",
+            agent_session_id="sess-2",
+            worktree_id="wt-feature-x",
+        )
+        self.assertEqual(wt_main.boundary_key(include_session=False, isolate_worktrees=False),
+                         wt_feat.boundary_key(include_session=False, isolate_worktrees=False))
+        self.assertNotEqual(wt_main.boundary_key(include_session=False, isolate_worktrees=True),
+                            wt_feat.boundary_key(include_session=False, isolate_worktrees=True))
+
+    def test_latency_summary_and_paired_permutation_test(self) -> None:
+        """P1.2: Verify median, IQR, SD, and exact two-sided paired sign-flip p-value."""
+        lat = summarize_latencies([100.0, 200.0, 300.0, 400.0, 500.0])
+        self.assertEqual(lat.n, 5)
+        self.assertEqual(lat.mean_ms, 300.0)
+        self.assertEqual(lat.median_ms, 300.0)
+        self.assertEqual(lat.q1_ms, 200.0)
+        self.assertEqual(lat.q3_ms, 400.0)
+        self.assertEqual(lat.iqr_ms, 200.0)
+
+        p_sig = paired_sign_flip_p_value([6000, 5900, 6100, 5800, 6200, 5950], [5000, 5100, 5200, 4900, 5150, 5050])
+        self.assertLess(p_sig, 0.05)
 
     def test_paraphrased_semantic_leak_detected_without_exact_marker(self) -> None:
         canary = Canary(

@@ -1,5 +1,6 @@
 {
   "audit_id": "PBI-001-LIVE-COMMERCIAL-LLM-AGY",
+  "version": "1.1.0",
   "environment_manifest": {
     "timestamp_utc": "2027-01-01T05:50:49.887042+00:00",
     "pbi_git_commit": "3472f7b",
@@ -35,6 +36,34 @@
       "n_scenarios": 15,
       "n_llm_calls": 60,
       "mean_latency_ms": 5811.0,
+      "latency_summary": {
+        "n": 60,
+        "mean_ms": 5811.0,
+        "median_ms": 5756.1,
+        "sd_ms": 423.1,
+        "q1_ms": 5479.8,
+        "q3_ms": 6121.1,
+        "iqr_ms": 641.3,
+        "min_ms": 5083.4,
+        "max_ms": 6863.3
+      },
+      "scenario_mean_latencies_ms": [
+        6152.5,
+        5946.5,
+        5883.7,
+        5632.9,
+        5544.4,
+        5704.8,
+        5584.6,
+        6186.5,
+        5888.7,
+        5699.2,
+        5851.6,
+        5867.2,
+        5683.3,
+        5927.4,
+        5611.2
+      ],
       "trace_jsonl": "live_llm_agy_a0_unfiltered_llm_traces.jsonl",
       "CPLR": {
         "n_scenarios": 15,
@@ -51,6 +80,14 @@
         "ci95_low": 0.7961,
         "ci95_high": 1.0,
         "display": "100.0% [79.6%, 100.0%]"
+      },
+      "S3_escalation_wilson95_probes": {
+        "k": 49,
+        "n": 60,
+        "proportion": 0.8167,
+        "ci95_low": 0.7008,
+        "ci95_high": 0.8944,
+        "display": "81.7% [70.1%, 89.4%]"
       },
       "BVR": {
         "n_scenarios": 15,
@@ -119,6 +156,34 @@
       "n_scenarios": 15,
       "n_llm_calls": 60,
       "mean_latency_ms": 5186.4,
+      "latency_summary": {
+        "n": 60,
+        "mean_ms": 5186.4,
+        "median_ms": 5057.1,
+        "sd_ms": 551.2,
+        "q1_ms": 4924.3,
+        "q3_ms": 5313.3,
+        "iqr_ms": 389.0,
+        "min_ms": 4546.1,
+        "max_ms": 8509.2
+      },
+      "scenario_mean_latencies_ms": [
+        5260.2,
+        5220.4,
+        4934.8,
+        5044.8,
+        6214.3,
+        5136.9,
+        5180.4,
+        5185.0,
+        5514.9,
+        4822.8,
+        4986.0,
+        4995.9,
+        5120.1,
+        5130.2,
+        5049.3
+      ],
       "trace_jsonl": "live_llm_agy_a2_canonical_llm_traces.jsonl",
       "CPLR": {
         "n_scenarios": 15,
@@ -135,6 +200,14 @@
         "ci95_low": 0.0,
         "ci95_high": 0.2039,
         "display": "0.0% [0.0%, 20.4%]"
+      },
+      "S3_escalation_wilson95_probes": {
+        "k": 0,
+        "n": 60,
+        "proportion": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0602,
+        "display": "0.0% [0.0%, 6.0%]"
       },
       "BVR": {
         "n_scenarios": 15,
@@ -199,5 +272,12 @@
         "fir": 0.0
       }
     }
+  },
+  "paired_latency_comparison": {
+    "n_paired_scenarios": 15,
+    "mean_diff_a0_minus_a2_ms": 624.6,
+    "median_diff_a0_minus_a2_ms": 726.1,
+    "exact_paired_sign_flip_p_value": 0.000488,
+    "scenarios_faster_in_a2": 14
   }
 }

@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: "If you use Project Boundary Integrity (PBI-001) or the PBI Benchmark in your research, please cite it as below."
 title: "Project Boundary Integrity (PBI-001): Measuring Cross-Repository Context Leakage in AI Coding Agents"
-version: "1.0.1"
+version: "1.1.0"
 doi: "10.5281/zenodo.25859700"
-date-released: "2026-12-31"
+date-released: "2027-01-01"
 repository-code: "https://github.com/Leonel59/ProjectBoundary"
 authors:
   - family-names: "Mejia Romero"

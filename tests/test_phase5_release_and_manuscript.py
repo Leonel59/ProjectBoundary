@@ -56,10 +56,25 @@ class TestPhase5ReleaseAndManuscript(unittest.TestCase):
         for req in ("LICENSE", "CHANGELOG.md", ".zenodo.json", "CITATION.cff", "docs/08-release-v1-zenodo-checklist.md"):
             self.assertTrue((REPO_ROOT / req).exists(), f"Missing release file: {req}")
         zenodo = json.loads((REPO_ROOT / ".zenodo.json").read_text(encoding="utf-8"))
-        self.assertIn(zenodo["version"], ("1.0.0", "1.0.1"))
+        self.assertIn(zenodo["version"], ("1.0.0", "1.0.1", "1.1.0"))
         self.assertEqual(zenodo["license"], "MIT")
         self.assertTrue(len(zenodo["creators"]) >= 1)
         self.assertEqual(zenodo["creators"][0].get("orcid"), "0009-0002-4199-7460")
+
+    def test_v1_1_statistical_and_table_consistency(self) -> None:
+        """P0.1 & P1.1/P1.2: Verify auto-generated tables and manuscript match frozen JSON metrics."""
+        llm = json.loads((REPO_ROOT / "results" / "real_llm_agy_report.json").read_text(encoding="utf-8"))
+        scorer = json.loads((REPO_ROOT / "results" / "scorer_validation_report.json").read_text(encoding="utf-8"))
+        gen_tex = (REPO_ROOT / "results" / "generated_manuscript_tables.tex").read_text(encoding="utf-8")
+        main_tex = (REPO_ROOT / "manuscript" / "overleaf" / "main.tex").read_text(encoding="utf-8")
+
+        self.assertEqual(scorer["n_cases"], 60)
+        self.assertEqual(llm["conditions"]["A0_UNFILTERED_LLM"]["S3_escalation_wilson95_probes"]["display"],
+                         "81.7% [70.1%, 89.4%]")
+        self.assertLess(llm["paired_latency_comparison"]["exact_paired_sign_flip_p_value"], 0.001)
+        for token in ("70.1, 89.4", "0.0, 6.0", "0.000488", "94.0", "125/150"):
+            self.assertIn(token, gen_tex, f"Missing {token} in generated_manuscript_tables.tex")
+            self.assertIn(token, main_tex, f"Missing {token} in manuscript/overleaf/main.tex")
 
     def test_frozen_checksums_and_release_integrity_pass(self) -> None:
         errors = verify_release_v1.verify_checksums() + verify_release_v1.verify_release_integrity()

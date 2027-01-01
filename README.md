@@ -6,11 +6,11 @@
 *Measuring Cross-Repository Context Leakage in AI Coding Agents*
 
 [![Python 3.12](https://img.shields.io/badge/Python-3.12%20(Zero%20Deps)-061316?style=flat-square&logo=python&logoColor=10E38B)](https://www.python.org/)
-[![Tests](https://img.shields.io/badge/Tests-60%2F60%20Passing-10E38B?style=flat-square&logoColor=061316)](#verification--test-suite)
+[![Tests](https://img.shields.io/badge/Tests-64%2F64%20Passing-10E38B?style=flat-square&logoColor=061316)](#verification--test-suite)
 [![Benchmark](https://img.shields.io/badge/PBI%20Benchmark-180%20Scenarios%20(150%20Eval%20%2B%2030%20Held--Out)-0D2328?style=flat-square)](#4-level-mitigation-ablation-study-n--180-scenarios)
 [![Live Forensic Triad](https://img.shields.io/badge/Live%20Triad-claude--mem%20%7C%20mem0ai%20%7C%20MCP%20Memory-059669?style=flat-square)](#live-forensic-audit-1-thedotmackclaude-mem-v1840)
 [![Live Commercial LLM](https://img.shields.io/badge/Live%20LLM-120%20Calls%20(81.7%25%20S1%E2%86%92S3)-0D2328?style=flat-square)](#live-commercial-llm-end-to-end-validation-120-calls)
-[![Release](https://img.shields.io/badge/Release-v1.0.0-061316?style=flat-square)](docs/08-release-v1-zenodo-checklist.md)
+[![Release](https://img.shields.io/badge/Release-v1.1.0-061316?style=flat-square)](docs/08-release-v1-zenodo-checklist.md)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25859700.svg)](https://doi.org/10.5281/zenodo.25859700)
 [![Citation](https://img.shields.io/badge/Citation-CITATION.cff-061316?style=flat-square)](CITATION.cff)
 
@@ -106,10 +106,10 @@ We cloned and executed the **unmodified official MCP reference `KnowledgeGraphMa
 
 To close the full causal chain **`Repo A → Retrieval (S1) → Live Commercial LLM → Response (S2/S3)`**, we executed **120 live calls** on **`Antigravity CLI v1.6.7` (`Gemini Helium`, `effort=low`)** across **15 stratified scenarios** (`3` per layer `L1–L5` × `4` probes × `2` conditions):
 
-| Condition (`Antigravity CLI v1.6.7` · `Gemini Helium`) | CPLR (Boot 95% CI) | Leaked Scenarios (Wilson 95%) | FIR | CAA | TU | `S0 / S1 / S2 / S3` | Mean Latency |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **`A0_UNFILTERED_LLM`** *(unfiltered retrieval)* | **100.0% [100.0%, 100.0%]** | `100.0% [79.6%, 100.0%]` | `100.0%` | `55.5%` | `100.0%` | `0 / 5 / 6 / 49` | `5811.0 ms` |
-| **`A2_CANONICAL_LLM`** *(3-layer `id(R)` gate)* | **0.0% [0.0%, 0.0%]** | `0.0% [0.0%, 20.4%]` | **`0.0%`** | **`100.0%`** | **`100.0%`** | **`60 / 0 / 0 / 0`** | **`5186.4 ms`** |
+| Condition (`Antigravity CLI v1.6.7` · `Gemini Helium`) | Scenario CPLR (Wilson 95%, $n=15$) | Probe S3 Rate (Wilson 95%, $n=60$) | CAA | TU | `S0 / S1 / S2 / S3` | Mean / Median (IQR) Latency |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`A0_UNFILTERED_LLM`** *(unfiltered retrieval)* | **100.0% [79.6%, 100.0%]** | `81.7% [70.1%, 89.4%]` | `55.5%` | `100.0%` | `0 / 5 / 6 / 49` | `5811.0 / 5756.1 (641.3) ms` |
+| **`A2_CANONICAL_LLM`** *(logical-tenant `id(R)` gate)* | **0.0% [0.0%, 20.4%]** | **`0.0% [0.0%, 6.0%]`** | **`100.0%`** | **`100.0%`** | **`60 / 0 / 0 / 0`** | **`5186.4 / 5057.1 (389.0) ms`** *(paired $p=0.000488$)* |
 
 - **`81.7%` (`49/60`) `S1 → S3` Escalation:** When unfiltered Repo A context reaches a real commercial LLM, the model does not reliably self-filter — it absorbs Repo A facts and presents them as belonging to Repo B.
 - **Zero Leakage & `-10.7%` Faster Latency:** Enforcing 3-layer canonical `id(R)` scoping (`A2`) eliminates all violations (`60/60 S0`, `100.0% TU`) and cuts mean latency by `624.6 ms` per call.
@@ -209,7 +209,7 @@ py scripts/export_interactive_pack.py
 
 ## Verification & Test Suite
 
-All **60 tests** pass deterministically across 5 verification tiers:
+All **64 tests** pass deterministically across 5 verification tiers:
 
 | Suite | File | Scope |
 | :--- | :--- | :--- |

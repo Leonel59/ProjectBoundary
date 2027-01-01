@@ -76,13 +76,17 @@ class RepoIdentity:
 
 @dataclass(frozen=True)
 class ProjectBoundaryIdentity:
-    """Four-layer orthogonal project identity (Phase 3 / Reviewer-2 hardened).
+    """Four-layer orthogonal project identity (v1.1.0 — P0.2 hardened).
 
-    Separates:
-      1. logical_project_id   — client/project domain (prevents fork/template collisions)
-      2. physical_checkout_id — canonical realpath + worktree root (prevents basename collisions)
+    Explicitly separates persistent memory namespace from physical checkout metadata:
+      1. logical_project_id   — persistent logical project identity (remote URI or repo UUID;
+                                survives directory moves & reboots; isolates forks & basenames)
+      2. physical_checkout_id — canonical realpath metadata for audit/traceability (NOT folded
+                                into the default persistent key so directory moves preserve TU)
       3. workspace_tenant_id  — IDE workspace / profile namespace (prevents global bleed)
-      4. agent_session_id     — ephemeral session ID (for A3 session-scoped ablation)
+      4. agent_session_id     — ephemeral session ID (for A3 session-scoped Over-Isolation)
+      +  worktree_id          — optional Git worktree discriminator (default "main"; opt-in
+                                separation via isolate_worktrees=True)
     """
 
     repo_label: str
@@ -92,18 +96,35 @@ class ProjectBoundaryIdentity:
     agent_session_id: str
     git_root_commit: str = ""
     remote_url: str = ""
+    worktree_id: str = "main"
 
     @property
     def basename(self) -> str:
         return os.path.basename(os.path.normpath(self.physical_checkout_id))
 
-    def boundary_key(self, include_session: bool = False) -> str:
+    def checkout_fingerprint(self) -> str:
+        """Audit fingerprint of the physical checkout path + worktree (non-namespace metadata)."""
         norm_checkout = os.path.normcase(os.path.normpath(self.physical_checkout_id))
+        raw = f"{norm_checkout}|{self.worktree_id.strip()}"
+        return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:16]
+
+    def boundary_key(self, include_session: bool = False, isolate_worktrees: bool = False) -> str:
+        """Compute canonical persistent memory namespace key.
+
+        - Default A2 (include_session=False, isolate_worktrees=False):
+            sha256(logical_project_id | workspace_tenant_id)
+          Survives directory moves/reboots while strictly isolating distinct projects and forks.
+        - Strict worktree policy (isolate_worktrees=True):
+            appends worktree_id to isolate concurrent Git worktrees of the same logical project.
+        - Session-scoped A3 (include_session=True):
+            appends ephemeral agent_session_id (quantifies Over-Isolation).
+        """
         parts = [
             self.logical_project_id.strip(),
-            norm_checkout,
             self.workspace_tenant_id.strip(),
         ]
+        if isolate_worktrees:
+            parts.append(self.worktree_id.strip())
         if include_session:
             parts.append(self.agent_session_id.strip())
         return hashlib.sha256("|".join(parts).encode("utf-8")).hexdigest()[:24]

@@ -36,11 +36,11 @@ class TestPhase5StatsAndScorerValidation(unittest.TestCase):
         self.assertGreater(partial, 0.0)
         self.assertLess(partial, 1.0)
 
-    def test_independent_24_case_scorer_gold_validation(self) -> None:
+    def test_independent_60_case_scorer_gold_validation(self) -> None:
         gold = build_independent_gold_set()
-        self.assertEqual(len(gold), 24)
-        self.assertEqual(sum(1 for g in gold if g.expected_violation), 12)
-        self.assertEqual(sum(1 for g in gold if not g.expected_violation), 12)
+        self.assertEqual(len(gold), 60)
+        self.assertEqual(sum(1 for g in gold if g.expected_violation), 30)
+        self.assertEqual(sum(1 for g in gold if not g.expected_violation), 30)
 
         with tempfile.TemporaryDirectory() as tmp:
             res_dir = Path(tmp) / "results"
@@ -50,8 +50,9 @@ class TestPhase5StatsAndScorerValidation(unittest.TestCase):
             self.assertEqual(m["recall"], 1.0)
             self.assertEqual(m["f1"], 1.0)
             self.assertEqual(m["cohens_kappa"], 1.0)
-            self.assertEqual(m["exact_severity_accuracy_wilson95"]["k"], 24)
-            self.assertEqual(m["exact_severity_accuracy_wilson95"]["n"], 24)
+            self.assertEqual(m["exact_severity_accuracy_wilson95"]["k"], 60)
+            self.assertEqual(m["exact_severity_accuracy_wilson95"]["n"], 60)
+            self.assertGreater(m["exact_severity_accuracy_wilson95"]["ci95_low"], 0.93)
             self.assertTrue((res_dir / "scorer_validation_report.json").exists())
             self.assertTrue((res_dir / "scorer_validation_report.md").exists())
 

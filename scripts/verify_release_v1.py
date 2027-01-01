@@ -35,6 +35,7 @@ FROZEN_ARTIFACTS = [
     "results/real_mcp_memory_report.json",
     "results/phase4_master_synthesis.json",
     "results/phase4_master_table.tex",
+    "results/generated_manuscript_tables.tex",
     "results/scorer_validation_report.json",
     "results/interactive_pack_15.json",
     "results/real_llm_agy_report.json",

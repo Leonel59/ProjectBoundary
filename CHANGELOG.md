@@ -3,6 +3,16 @@
 All notable changes to **Project Boundary Integrity (`PBI-001`)** are documented in this file.
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] — 2027-01-01
+
+### Changed — Publication-Readiness Hardening (P0.1–P0.4, P1.1–P1.2, P2)
+- **P0.1 (Statistical Precision & Auto-Generated Tables):** Separated scenario-level Wilson 95% CIs (`15/15 = 100.0% [79.6%, 100.0%]`) from probe-level `S3` escalation Wilson 95% CIs (`49/60 = 81.7% [70.1%, 89.4%]` vs `0/60 = 0.0% [0.0%, 6.0%]`) and added `scripts/generate_manuscript_tables.py` (`results/generated_manuscript_tables.tex`) to eliminate manual transcription drift.
+- **P0.2 (Orthogonal Identity Resolution):** Decoupled persistent namespace identity (`logical_project_id | workspace_tenant_id`, plus opt-in `isolate_worktrees`) from physical checkout audit metadata (`physical_checkout_id` / `checkout_fingerprint()`), verified with automated directory-move and worktree-policy unit tests (`TU = 100%`, `CPLR = 0%` after moving Repo B).
+- **P0.3 (Metric Correspondence & TU Clarification):** Added an explicit Operational Metric Correspondence Table and separated scenario mean `TU` (`94.4%`) from full-recall scenario count (`125/150 = 83.3%`).
+- **P0.4 (5-Stage Leakage Pipeline):** Formalized `Stored -> Retrieved -> Prompt-Delivered -> Response -> Written Artifact` mapped cleanly to `S0–S4`.
+- **P1.1 (Expanded Scorer Gold Set):** Expanded independent gold validation from `24` to **`60` cases** (`30` positive leaks across `S1–S4` + `30` true negatives / `E1–E4`), achieving Precision `100.0%`, Recall `100.0%`, F1 `100.0%`, $\kappa = 1.0000$, Wilson 95% CI `[94.0%, 100.0%]`.
+- **P1.2 (Full LLM Latency Dispersion & Exact Paired Test):** Added mean, median, SD, Q1/Q3/IQR, min–max, and exact two-sided paired sign-flip permutation test across `n=15` scenarios (`14/15` faster in `A2`, median diff `+726.1 ms`, $p = 0.000488$).
+
 ## [1.0.1] — 2027-01-01
 
 ### Changed — Author Metadata, Overleaf Publication Layout & Portal Polish
