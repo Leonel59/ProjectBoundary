@@ -34,6 +34,7 @@ Our differential contributions are:
 - All experimental data are **100% synthetic and non-sensitive**; no private source code, credentials, or personal data were used.
 - The author declares no competing financial or personal interests.
 - Generative AI assistance used during manuscript editing and software verification is transparently declared in the manuscript's *Declaration of generative AI* section per journal policy.
+- **Responsible Disclosures Transmitted (January 1, 2027):** All three audited upstream maintainers were formally notified prior to submission: `thedotmack/claude-mem` (`#8978`), `mem0ai/mem0` (`GHSA-x9c5-4rgm-rc2v`, private advisory), and `modelcontextprotocol/servers` (`@modelcontextprotocol/server-memory`, `GHSA-7j9g-xpgg-m4xv`, private advisory).
 
 Thank you for considering this submission. I look forward to your feedback and to the peer-review process.
 
