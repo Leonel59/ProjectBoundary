@@ -2,6 +2,9 @@
 sandbox/
 results/raw/
 
+# Local-only visual prototypes (kept locally, not tracked in Git)
+prototypes/
+
 # Python
 __pycache__/
 *.py[cod]
