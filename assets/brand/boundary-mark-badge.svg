@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" role="img" aria-label="BOUNDARY Sentinel badge icon">
+  <defs>
+    <linearGradient id="sb-em" x1="28" y1="22" x2="102" y2="106" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34F5A4"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="26" fill="#061316" stroke="#10E38B" stroke-opacity="0.55" stroke-width="2.5"/>
+  <g transform="translate(14, 14) scale(0.78125)">
+    <path d="M 64 8 L 112 34 V 94 L 64 120 L 16 94 V 34 Z" fill="#0D2328" stroke="#10E38B" stroke-width="2.6"/>
+    <path d="M 38 34 H 56 V 94 H 38 Z" fill="#FFFFFF"/>
+    <rect x="61" y="26" width="3.5" height="76" rx="1.75" fill="#10E38B"/>
+    <path d="M 70 34 H 88 C 95 34 98 39 98 46 C 98 52 94 57 88 59 H 70 Z" fill="url(#sb-em)"/>
+    <path d="M 70 67 H 90 C 97 67 101 72 101 80 C 101 88 96 94 88 94 H 70 Z" fill="url(#sb-em)"/>
+  </g>
+</svg>

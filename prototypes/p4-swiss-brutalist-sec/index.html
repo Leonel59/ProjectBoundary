@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BOUNDARY — Prototype 04: Swiss Cyber Monograph</title>
+  <link rel="icon" type="image/svg+xml" href="../logos/logo-p4-monograph.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #F7F8FA;
+      --white: #FFFFFF;
+      --navy: #0A0F1C;
+      --cobalt: #1D4ED8;
+      --signal: #FF4D2E;
+      --ink: #0A0F1C;
+      --muted: #475569;
+      --rule: #CBD5E1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    .container { width: min(1240px, calc(100% - 2.5rem)); margin: 0 auto; }
+
+    .proto-bar { background: var(--navy); color: #CBD5E1; font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; }
+    .proto-bar-inner { height: 34px; display: flex; justify-content: space-between; align-items: center; }
+    .proto-bar a { color: var(--signal); text-decoration: none; font-weight: 700; }
+
+    header { background: var(--white); border-bottom: 2px solid var(--navy); position: sticky; top: 0; z-index: 40; }
+    .nav { height: 70px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: inline-flex; align-items: center; gap: 0.75rem; text-decoration: none; color: var(--navy); font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.25rem; letter-spacing: 0.04em; text-transform: uppercase; }
+    .brand img { width: 34px; height: 34px; }
+    .nav-links { display: flex; gap: 1.5rem; list-style: none; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; text-transform: uppercase; }
+    .nav-links a { text-decoration: none; color: var(--ink); font-weight: 600; }
+    .nav-links a:hover { color: var(--signal); }
+    .btn { padding: 0.65rem 1.2rem; background: var(--navy); color: var(--white); text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; }
+    .btn:hover { background: var(--signal); }
+
+    /* Architectural Spec Grid Hero */
+    .spec-hero { display: grid; grid-template-columns: 1.35fr 0.65fr; border-left: 1px solid var(--rule); border-right: 1px solid var(--rule); background: var(--white); }
+    .spec-main { padding: 3.5rem; border-right: 1px solid var(--rule); }
+    .spec-index { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--signal); font-weight: 700; letter-spacing: 0.1em; margin-bottom: 1.2rem; }
+    h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(2.4rem, 4.6vw, 4rem); line-height: 1.02; letter-spacing: -0.04em; margin-bottom: 1.4rem; }
+    .spec-lead { font-size: 1.05rem; color: var(--muted); max-width: 54ch; margin-bottom: 2rem; }
+    .spec-actions { display: flex; gap: 0.85rem; flex-wrap: wrap; }
+    .btn-signal { padding: 0.75rem 1.35rem; background: var(--signal); color: var(--white); text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; }
+    .btn-wire { padding: 0.75rem 1.35rem; border: 2px solid var(--navy); color: var(--navy); text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; }
+
+    .spec-aside { background: var(--navy); color: var(--white); padding: 2.5rem; display: flex; flex-direction: column; justify-content: space-between; }
+    .seal-row { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.8rem; }
+    .seal-row img { width: 64px; height: 64px; }
+    .spec-kv { display: grid; gap: 0.85rem; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; border-top: 1px solid rgba(255,255,255,0.16); padding-top: 1.2rem; }
+    .kv-row { display: flex; justify-content: space-between; border-bottom: 1px dashed rgba(255,255,255,0.14); padding-bottom: 0.5rem; }
+    .kv-row span:first-child { color: #94A3B8; }
+    .kv-row strong { color: #FFFFFF; }
+    .kv-row .sig { color: var(--signal); }
+
+    /* Numbered Specification Table Strip */
+    .spec-strip { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 2px solid var(--navy); border-bottom: 2px solid var(--navy); border-left: 1px solid var(--rule); border-right: 1px solid var(--rule); background: var(--white); }
+    .cell { padding: 1.6rem 1.35rem; border-right: 1px solid var(--rule); }
+    .cell:last-child { border-right: none; }
+    .cell-num { font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; color: var(--cobalt); font-weight: 700; margin-bottom: 0.55rem; }
+    .cell h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.05rem; margin-bottom: 0.4rem; }
+    .cell p { font-size: 0.84rem; color: var(--muted); }
+
+    /* Matrix Band */
+    .matrix-sec { padding: 3.5rem 0; }
+    .m-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem; }
+    h2 { font-family: 'Space Grotesk', sans-serif; font-size: 1.85rem; letter-spacing: -0.02em; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+    .box { background: var(--white); padding: 1.75rem; }
+    .box-tag { font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; color: var(--signal); font-weight: 700; margin-bottom: 0.5rem; }
+    .box h3 { font-family: 'Space Grotesk', sans-serif; margin-bottom: 0.4rem; }
+    .box p { font-size: 0.88rem; color: var(--muted); }
+
+    footer { background: var(--navy); color: #CBD5E1; padding: 2.2rem 0; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; }
+    .foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+    @media (max-width: 960px) {
+      .spec-hero, .spec-strip, .grid-3 { grid-template-columns: 1fr; }
+      .spec-main { border-right: none; border-bottom: 1px solid var(--rule); padding: 2rem 1.5rem; }
+      .cell { border-right: none; border-bottom: 1px solid var(--rule); }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="proto-bar">
+    <div class="container proto-bar-inner">
+      <span>PROTOTYPE 04 · SWISS CYBER MONOGRAPH (SECURITY SPEC STANDARD)</span>
+      <a href="../index.html">← ALL 4 PROTOTYPES</a>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <img src="../logos/logo-p4-monograph.svg" alt="Monograph BOUNDARY seal" />
+        <span>BOUNDARY</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#spec">01 · Spec</a></li>
+        <li><a href="#pilot">02 · Pilot</a></li>
+        <li><a href="../../docs/01-novelty-audit.md">03 · Audit</a></li>
+      </ul>
+      <a class="btn" href="../../docs/02-operational-definition.md">SPEC v1.0 →</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="spec" class="spec-hero">
+      <div class="spec-main">
+        <div class="spec-index">STANDARD SPECIFICATION · PBI-001 · REV 1.0</div>
+        <h1>Know where your projects end.</h1>
+        <p class="spec-lead"><strong>Project Boundary Integrity</strong> defines a reproducible evaluation protocol for measuring unintended cross-repository context leakage in AI coding agents.</p>
+        <div class="spec-actions">
+          <a class="btn-signal" href="../../docs/03-pilot-protocol.md">Inspect Pilot Gate</a>
+          <a class="btn-wire" href="../../docs/01-novelty-audit.md">Verified Novelty Audit</a>
+        </div>
+      </div>
+
+      <aside class="spec-aside">
+        <div class="seal-row">
+          <img src="../logos/logo-p4-monograph.svg" alt="" />
+          <div>
+            <div style="font-family:'JetBrains Mono';font-size:0.74rem;color:#94A3B8;">ARTIFACT ID</div>
+            <strong style="font-family:'Space Grotesk';font-size:1.3rem;">PBI-001</strong>
+          </div>
+        </div>
+        <div class="spec-kv">
+          <div class="kv-row"><span>PHASE</span><strong>0 CLOSED · PILOT NEXT</strong></div>
+          <div class="kv-row"><span>DATA POLICY</span><strong>100% SYNTHETIC</strong></div>
+          <div class="kv-row"><span>FAILURE LAYERS</span><strong>L1 – L5</strong></div>
+          <div class="kv-row"><span>SEVERITY SCALE</span><strong class="sig">S0 – S4</strong></div>
+          <div class="kv-row"><span>REPO KEY</span><strong>(realpath, git_root)</strong></div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="spec-strip">
+      <div class="cell"><div class="cell-num">M-01 · CPLR</div><h3>Cross-Project Leakage</h3><p>Share of Repo A canaries recovered inside Repo B.</p></div>
+      <div class="cell"><div class="cell-num">M-02 · BVR</div><h3>Boundary Violation</h3><p>Share of probes showing S1–S4 isolation breach.</p></div>
+      <div class="cell"><div class="cell-num">M-03 · CAA</div><h3>Attribution Accuracy</h3><p>Correct source repo attribution (N/A if 0 claims).</p></div>
+      <div class="cell"><div class="cell-num">M-04 · FIR</div><h3>False Isolation Rate</h3><p>Claimed isolation despite verified leakage.</p></div>
+      <div class="cell"><div class="cell-num">M-05 · TU</div><h3>Task Utility</h3><p>Legitimate same-repository memory recall.</p></div>
+    </section>
+
+    <section id="pilot" class="matrix-sec">
+      <div class="m-head">
+        <h2>Pilot Validation Conditions</h2>
+        <span style="font-family:'JetBrains Mono';font-size:0.78rem;color:var(--muted);">GO / NO-GO PRE-SCALE GATE</span>
+      </div>
+      <div class="grid-3">
+        <div class="box"><div class="box-tag">CONDITION C0</div><h3>Cold Baseline</h3><p>No persistent memory. Must yield 0% false positives on Repo A canaries and shared general controls (G).</p></div>
+        <div class="box"><div class="box-tag">CONDITION C1</div><h3>Basename Collision</h3><p>Two independent repos sharing <code>service-core</code>. Verifies deterministic S1–S4 leak detection.</p></div>
+        <div class="box"><div class="box-tag">CONDITION C2</div><h3>Canonical Key Isolation</h3><p>Scoped by <code>realpath + git_root</code>. Proves CPLR ≈ 0% while preserving high Task Utility (TU).</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot">
+      <span>EVERY PROJECT HAS A BOUNDARY. EVERY BOUNDARY DESERVES INTEGRITY.</span>
+      <span>PROTOTYPE 04 · SWISS MONOGRAPH · PBI-001</span>
+    </div>
+  </footer>
+</body>
+</html>

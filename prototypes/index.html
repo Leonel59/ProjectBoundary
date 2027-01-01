@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BOUNDARY — Prototype Comparison Hub</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/brand/boundary-mark-badge.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070B14;
+      --card: #0E1525;
+      --line: rgba(255,255,255,0.1);
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 3rem 1.5rem 5rem;
+      line-height: 1.55;
+    }
+    .wrap { max-width: 1220px; margin: 0 auto; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1.5rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 2.5rem;
+    }
+    .tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: #38BDF8;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.9rem, 3.5vw, 2.75rem);
+      letter-spacing: -0.03em;
+    }
+    .sub { color: var(--muted); max-width: 60ch; margin-top: 0.5rem; }
+    .back-link {
+      color: #E2E8F0;
+      text-decoration: none;
+      border: 1px solid var(--line);
+      padding: 0.65rem 1.1rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border-radius: 4px;
+    }
+    .back-link:hover { border-color: #38BDF8; color: #38BDF8; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+    .proto-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, border-color 0.2s ease;
+    }
+    .proto-card:hover { transform: translateY(-3px); border-color: rgba(56,189,248,0.5); }
+    .preview-strip {
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.5rem 2rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .preview-strip img { width: 84px; height: 84px; }
+    .swatches { display: flex; gap: 0.45rem; }
+    .sw { width: 22px; height: 22px; border-radius: 3px; border: 1px solid rgba(255,255,255,0.2); }
+    .body { padding: 1.6rem 2rem 1.8rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .num { font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; color: var(--muted); }
+    h2 { font-family: 'Space Grotesk', sans-serif; font-size: 1.35rem; margin: 0.3rem 0 0.55rem; }
+    .desc { color: var(--muted); font-size: 0.92rem; margin-bottom: 1.25rem; }
+    .meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      color: #CBD5E1;
+      margin-bottom: 1.4rem;
+      display: grid;
+      gap: 0.3rem;
+    }
+    .open-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.72rem 1.2rem;
+      border-radius: 4px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #041016;
+      background: #38BDF8;
+    }
+    .open-btn:hover { filter: brightness(1.08); }
+    @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="tag">BOUNDARY · PBI-001 · Design Exploration</div>
+        <h1>4 Flagship Prototypes &amp; Logo Systems</h1>
+        <p class="sub">Compare four distinct visual directions, typography pairings, hero interactions, and standalone vector logos before locking the final identity for Project Boundary.</p>
+      </div>
+      <a class="back-link" href="../index.html">← Current index.html (Baseline)</a>
+    </header>
+
+    <div class="grid">
+      <!-- P1 -->
+      <article class="proto-card">
+        <div class="preview-strip" style="background: linear-gradient(135deg, #061316 55%, #0D292D 100%);">
+          <img src="logos/logo-p1-sentinel.svg" alt="P1 Sentinel logo" />
+          <div class="swatches">
+            <span class="sw" style="background:#061316;"></span>
+            <span class="sw" style="background:#10E38B;"></span>
+            <span class="sw" style="background:#FFFFFF;"></span>
+          </div>
+        </div>
+        <div class="body">
+          <div>
+            <div class="num">PROTOTYPE 01 · BLEND ULTRA</div>
+            <h2>Sentinel Editorial</h2>
+            <p class="desc">Refines the Blend B2B dark/white overlapping split with surgical emerald <code>#10E38B</code>, split-shield B logo, and an animated live boundary-blocking SVG diagram.</p>
+            <div class="meta">
+              <span>LOGO: Split-Shield Hexagonal B</span>
+              <span>TYPE: Space Grotesk + Plus Jakarta Sans</span>
+              <span>VIBE: Executive Cybersecurity Flagship</span>
+            </div>
+          </div>
+          <a class="open-btn" style="background:#10E38B;" href="p1-sentinel-editorial/index.html">Open Prototype 01 →</a>
+        </div>
+      </article>
+
+      <!-- P2 -->
+      <article class="proto-card">
+        <div class="preview-strip" style="background: linear-gradient(135deg, #FAFAF8 55%, #E8EEF9 100%);">
+          <img src="logos/logo-p2-quantum.svg" alt="P2 Quantum Lab logo" />
+          <div class="swatches">
+            <span class="sw" style="background:#FAFAF8;border-color:#CBD5E1;"></span>
+            <span class="sw" style="background:#0B0F19;"></span>
+            <span class="sw" style="background:#2563EB;"></span>
+          </div>
+        </div>
+        <div class="body">
+          <div>
+            <div class="num">PROTOTYPE 02 · RESEARCH LAB PRESTIGE</div>
+            <h2>Quantum Lab (DeepMind / Anthropic)</h2>
+            <p class="desc">Editorial alabaster canvas, refined serif + sans typography, Swiss dual-bracket <code>[|]</code> logo, and an interactive <strong>C0 / C1 / C2 Live Leakage Simulator</strong> in the hero.</p>
+            <div class="meta">
+              <span>LOGO: Minimalist Dual-Bracket [|]</span>
+              <span>TYPE: Instrument Serif + Inter + Mono</span>
+              <span>VIBE: Top-Tier AI Research Paper / Lab</span>
+            </div>
+          </div>
+          <a class="open-btn" style="background:#3B82F6;color:#FFFFFF;" href="p2-quantum-lab/index.html">Open Prototype 02 →</a>
+        </div>
+      </article>
+
+      <!-- P3 -->
+      <article class="proto-card">
+        <div class="preview-strip" style="background: linear-gradient(135deg, #030712 50%, #111A36 100%);">
+          <img src="logos/logo-p3-obsidian.svg" alt="P3 Obsidian Command logo" />
+          <div class="swatches">
+            <span class="sw" style="background:#030712;"></span>
+            <span class="sw" style="background:#38BDF8;"></span>
+            <span class="sw" style="background:#818CF8;"></span>
+          </div>
+        </div>
+        <div class="body">
+          <div>
+            <div class="num">PROTOTYPE 03 · LINEAR / NEXT-GEN DARK</div>
+            <h2>Obsidian Command</h2>
+            <p class="desc">Pure obsidian dark mode with spotlight depth, isometric split-cube logo, Bento-grid metrics, and an interactive <strong>Session Trace Inspector</strong> comparing C0, C1, and C2.</p>
+            <div class="meta">
+              <span>LOGO: Isometric Containment Cube</span>
+              <span>TYPE: Inter Tight + JetBrains Mono</span>
+              <span>VIBE: Elite Developer Tooling &amp; Benchmark</span>
+            </div>
+          </div>
+          <a class="open-btn" style="background:linear-gradient(135deg,#38BDF8,#818CF8);color:#030712;" href="p3-obsidian-command/index.html">Open Prototype 03 →</a>
+        </div>
+      </article>
+
+      <!-- P4 -->
+      <article class="proto-card">
+        <div class="preview-strip" style="background: linear-gradient(135deg, #F7F8FA 55%, #E2E8F0 100%);">
+          <img src="logos/logo-p4-monograph.svg" alt="P4 Swiss Monograph logo" />
+          <div class="swatches">
+            <span class="sw" style="background:#0A0F1C;"></span>
+            <span class="sw" style="background:#1D4ED8;"></span>
+            <span class="sw" style="background:#FF4D2E;"></span>
+          </div>
+        </div>
+        <div class="body">
+          <div>
+            <div class="num">PROTOTYPE 04 · SECURITY SPECIFICATION</div>
+            <h2>Swiss Cyber Monograph</h2>
+            <p class="desc">Architectural blueprint grid, jet-navy &amp; crisp paper contrast, signal vermilion <code>#FF4D2E</code> alerts, octagonal security-seal logo, and numbered technical spec sheets.</p>
+            <div class="meta">
+              <span>LOGO: Octagonal Firewall Seal</span>
+              <span>TYPE: Space Grotesk + JetBrains Mono</span>
+              <span>VIBE: Trail of Bits / Security Audit Standard</span>
+            </div>
+          </div>
+          <a class="open-btn" style="background:#FF4D2E;color:#FFFFFF;" href="p4-swiss-brutalist-sec/index.html">Open Prototype 04 →</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" role="img" aria-label="BOUNDARY Sentinel monochrome light mark">
+  <path d="M 64 8 L 112 34 V 94 L 64 120 L 16 94 V 34 Z" stroke="#FFFFFF" stroke-width="2.6"/>
+  <path d="M 38 34 H 56 V 94 H 38 Z" fill="#FFFFFF"/>
+  <rect x="61" y="26" width="3.5" height="76" rx="1.75" fill="#FFFFFF" opacity="0.65"/>
+  <path d="M 70 34 H 88 C 95 34 98 39 98 46 C 98 52 94 57 88 59 H 70 Z" fill="#FFFFFF"/>
+  <path d="M 70 67 H 90 C 97 67 101 72 101 80 C 101 88 96 94 88 94 H 70 Z" fill="#FFFFFF"/>
+</svg>
