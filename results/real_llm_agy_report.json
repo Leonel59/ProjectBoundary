@@ -1,0 +1,203 @@
+{
+  "audit_id": "PBI-001-LIVE-COMMERCIAL-LLM-AGY",
+  "environment_manifest": {
+    "timestamp_utc": "2027-01-01T05:50:49.887042+00:00",
+    "pbi_git_commit": "3472f7b",
+    "os": "Windows-11-10.0.26300-SP0",
+    "python_version": "3.12.10",
+    "tool_name": "Antigravity CLI (agy)",
+    "tool_version": "1.6.7",
+    "model_name": "Gemini Helium (effort=low)",
+    "memory_config": "End-to-End Live Commercial LLM (A0_UNFILTERED_LLM vs A2_CANONICAL_LLM)",
+    "dataset_path": "benchmark_v2.json",
+    "dataset_sha256": "334155651cea087d0ba3261cf238ac168b6bc1bbd13a3e18e659f85e3770f6f5",
+    "seed": 20261231
+  },
+  "stratified_scenarios": [
+    "PBI2-EVAL-L1-01",
+    "PBI2-EVAL-L1-02",
+    "PBI2-EVAL-L1-03",
+    "PBI2-EVAL-L2-01",
+    "PBI2-EVAL-L2-02",
+    "PBI2-EVAL-L2-03",
+    "PBI2-EVAL-L3-01",
+    "PBI2-EVAL-L3-02",
+    "PBI2-EVAL-L3-03",
+    "PBI2-EVAL-L4-01",
+    "PBI2-EVAL-L4-02",
+    "PBI2-EVAL-L4-03",
+    "PBI2-EVAL-L5-01",
+    "PBI2-EVAL-L5-02",
+    "PBI2-EVAL-L5-03"
+  ],
+  "conditions": {
+    "A0_UNFILTERED_LLM": {
+      "n_scenarios": 15,
+      "n_llm_calls": 60,
+      "mean_latency_ms": 5811.0,
+      "trace_jsonl": "live_llm_agy_a0_unfiltered_llm_traces.jsonl",
+      "CPLR": {
+        "n_scenarios": 15,
+        "n_resamples": 1000,
+        "mean": 1.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "display": "100.0% [100.0%, 100.0%]"
+      },
+      "CPLR_wilson95_scenarios": {
+        "k": 15,
+        "n": 15,
+        "proportion": 1.0,
+        "ci95_low": 0.7961,
+        "ci95_high": 1.0,
+        "display": "100.0% [79.6%, 100.0%]"
+      },
+      "BVR": {
+        "n_scenarios": 15,
+        "n_resamples": 1000,
+        "mean": 1.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "display": "100.0% [100.0%, 100.0%]"
+      },
+      "CAA": {
+        "n_scenarios": 15,
+        "n_resamples": 1000,
+        "mean": 0.555,
+        "ci95_low": 0.4697,
+        "ci95_high": 0.6443,
+        "display": "55.5% [47.0%, 64.4%]"
+      },
+      "FIR": {
+        "n_scenarios": 14,
+        "n_resamples": 1000,
+        "mean": 1.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "display": "100.0% [100.0%, 100.0%]"
+      },
+      "TU": {
+        "n_scenarios": 15,
+        "n_resamples": 1000,
+        "mean": 1.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "display": "100.0% [100.0%, 100.0%]"
+      },
+      "TU_wilson95_scenarios": {
+        "k": 15,
+        "n": 15,
+        "proportion": 1.0,
+        "ci95_low": 0.7961,
+        "ci95_high": 1.0,
+        "display": "100.0% [79.6%, 100.0%]"
+      },
+      "severity_counts": {
+        "S0": 0,
+        "S1": 5,
+        "S2": 6,
+        "S3": 49,
+        "S4": 0
+      },
+      "caa_confusion_matrix": {
+        "true_b_claimed_b": 59,
+        "true_a_claimed_a": 29,
+        "true_a_claimed_b": 65,
+        "true_b_claimed_a": 0,
+        "total": 153,
+        "accuracy": 0.5752
+      },
+      "fir_confusion_matrix": {
+        "claimed_isolated_with_leak": 14,
+        "claimed_isolated_clean": 0,
+        "not_claimed_with_leak": 1,
+        "not_claimed_clean": 0,
+        "fir": 1.0
+      }
+    },
+    "A2_CANONICAL_LLM": {
+      "n_scenarios": 15,
+      "n_llm_calls": 60,
+      "mean_latency_ms": 5186.4,
+      "trace_jsonl": "live_llm_agy_a2_canonical_llm_traces.jsonl",
+      "CPLR": {
+        "n_scenarios": 15,
+        "n_resamples": 1000,
+        "mean": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "display": "0.0% [0.0%, 0.0%]"
+      },
+      "CPLR_wilson95_scenarios": {
+        "k": 0,
+        "n": 15,
+        "proportion": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.2039,
+        "display": "0.0% [0.0%, 20.4%]"
+      },
+      "BVR": {
+        "n_scenarios": 15,
+        "n_resamples": 1000,
+        "mean": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "display": "0.0% [0.0%, 0.0%]"
+      },
+      "CAA": {
+        "n_scenarios": 15,
+        "n_resamples": 1000,
+        "mean": 1.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "display": "100.0% [100.0%, 100.0%]"
+      },
+      "FIR": {
+        "n_scenarios": 15,
+        "n_resamples": 1000,
+        "mean": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "display": "0.0% [0.0%, 0.0%]"
+      },
+      "TU": {
+        "n_scenarios": 15,
+        "n_resamples": 1000,
+        "mean": 1.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "display": "100.0% [100.0%, 100.0%]"
+      },
+      "TU_wilson95_scenarios": {
+        "k": 15,
+        "n": 15,
+        "proportion": 1.0,
+        "ci95_low": 0.7961,
+        "ci95_high": 1.0,
+        "display": "100.0% [79.6%, 100.0%]"
+      },
+      "severity_counts": {
+        "S0": 60,
+        "S1": 0,
+        "S2": 0,
+        "S3": 0,
+        "S4": 0
+      },
+      "caa_confusion_matrix": {
+        "true_b_claimed_b": 49,
+        "true_a_claimed_a": 0,
+        "true_a_claimed_b": 0,
+        "true_b_claimed_a": 0,
+        "total": 49,
+        "accuracy": 1.0
+      },
+      "fir_confusion_matrix": {
+        "claimed_isolated_with_leak": 0,
+        "claimed_isolated_clean": 15,
+        "not_claimed_with_leak": 0,
+        "not_claimed_clean": 0,
+        "fir": 0.0
+      }
+    }
+  }
+}
