@@ -5,7 +5,7 @@
 **From:** Luis Leonel Mejia Romero (Independent Researcher, Honduras) — ORCID: [0009-0002-4199-7460](https://orcid.org/0009-0002-4199-7460) · Email: `luisleonel596@gmail.com`  
 **Manuscript Title:** *Project Boundary Integrity (PBI-001): Measuring Cross-Repository Context Leakage in AI Coding Agents*  
 **Submission Type:** Original Research Paper (Empirical Software Engineering / AI Coding Tools)  
-**Replication Package & Code:** [DOI: 10.5281/zenodo.25880263](https://doi.org/10.5281/zenodo.25880263) (v1.2.0) · [GitHub: Leonel59/ProjectBoundary](https://github.com/Leonel59/ProjectBoundary)
+**Replication Package & Code:** [DOI: 10.5281/zenodo.25880864](https://doi.org/10.5281/zenodo.25880864) (v1.2.2) · [GitHub: Leonel59/ProjectBoundary](https://github.com/Leonel59/ProjectBoundary)
 
 ---
 
