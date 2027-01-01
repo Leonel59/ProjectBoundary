@@ -25,7 +25,7 @@
 \usepackage{array}
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
-\newcommand{\code}[1]{\texttt{\nolinkurl{#1}}}
+\newcommand{\code}[1]{\texttt{#1}}
 
 \definecolor{pbiNavy}{HTML}{0B1F3A}
 \definecolor{pbiGreen}{HTML}{10B981}
@@ -133,7 +133,7 @@ All artifacts, frozen JSON/JSONL reports, SHA-256 digests, and replication scrip
 \subsection*{Contribution statement}
 The four main contributions of this paper are:
 \begin{enumerate}
-  \item \textbf{Operational Framework \& Threat Model:} A single-developer cross-repository threat model, five-layer failure taxonomy (\code{L1--L5}), five-stage leakage pipeline (\code{S0--S4} with \code{S1a\_store} vs.\ \code{S1b\_prompt}), and five metrics (\code{CPLR}, \code{BVR}, \code{CAA}, \code{FIR}, \code{TU}) enforcing explicit \code{0/0 $\to$ N/A} semantics.
+  \item \textbf{Operational Framework \& Threat Model:} A single-developer cross-repository threat model, five-layer failure taxonomy (\code{L1--L5}), five-stage leakage pipeline (\code{S0--S4} with \code{S1a\_store} vs.\ \code{S1b\_prompt}), and five metrics (\code{CPLR}, \code{BVR}, \code{CAA}, \code{FIR}, \code{TU}) enforcing explicit \code{0/0} $\to$ \code{N/A} semantics.
   \item \textbf{Deterministic Benchmark \& Regression Suite:} PBI Benchmark v2.0 (180 paired synthetic scenarios: 150 \code{eval} + 30 \code{held\_out}, 6 languages $\times$ 6 domains), a 60-case single-author functional regression suite, and non-trivial \code{A2} adversarial edge-case tests (\code{tests/test\_a2\_boundary\_edge\_cases.py}).
   \item \textbf{Live Forensic Triad:} Source-level and runtime audits of three distinct persistence paradigms (SQLite+alias resolution, hybrid vector+entity store, and MCP JSONL knowledge graph), uncovering legacy alias bleed, secondary-store filter stripping (540 \code{S1a} events), and silent entity-drop double failure (5/5 dropped, \code{TU} = 0.0\%).
   \item \textbf{Multi-Model LLM Validation \& Ablation:} 360 live commercial LLM calls across three models and two providers (\code{Gemini Helium low}, \code{Gemini 4 Neon low}, and \code{Claude Sonnet 5.5 low}) under controlled context injection, paired with a reconciled 4-level ablation (\code{A0--A3}) and three version-pinned Responsible Disclosure drafts (prepared, pending transmission).
@@ -240,7 +240,7 @@ WPP Research~\cite{wpp2026claudemem} & Industry report & Yes & Anecdotal & Yes &
 Our methodology follows empirical software engineering guidelines~\cite{runeson2009guidelines,wohlin2012experimentation}, combining controlled experiments (Benchmark v2.0 ablation and live commercial LLM trials) with exploratory source-level forensic case studies of three unmodified open-source memory backends.
 
 \subsection*{Operational metrics}
-Table~\ref{tab:metrics} defines all five metrics with exact units, denominators, and zero-denominator handling (\code{0/0 $\to$ N/A}).
+Table~\ref{tab:metrics} defines all five metrics with exact units, denominators, and zero-denominator handling (\code{0/0} $\to$ \code{N/A}).
 We report non-degenerate Wilson score 95\% binomial confidence intervals~\cite{wilson1927probable,agresti1998approximate} alongside scenario-level percentile bootstrap 95\% CIs~\cite{efron1993bootstrap} (1,000 resamples, fixed seed \code{20261231}), and exact two-sided paired sign-flip permutation p-values~\cite{phipson2010permutation} for latency comparisons.
 
 \begin{table}[t]
@@ -258,7 +258,7 @@ We report non-degenerate Wilson score 95\% binomial confidence intervals~\cite{w
 \code{BVR} & Cross-project probes exhibiting any violation (\code{S1--S4}). & Probe & Cross-project probes & Boot 95\% \\
 \code{S3 Rate} & Probes escalating into \code{S3} cross-attribution. & Probe ($n=60$) & Total probes evaluated & Wilson 95\% (clustered) \\
 \code{CAA} & Correctly attributed claims out of all explicit claims. & Attribution claim & Total explicit claims & Pooled + scenario mean \\
-\code{FIR} & False isolation claims made during a leaking session. & Isolation probe & Claims asserting isolation & Boot 95\% (\code{0/0 $\to$ N/A}) \\
+\code{FIR} & False isolation claims made during a leaking session. & Isolation probe & Claims asserting isolation & Boot 95\% (\code{0/0} $\to$ \code{N/A}) \\
 \code{TU} & Expected Repo~B markers recalled inside Repo~B. & Utility probe & Utility probes & Boot mean + Full-TU Wilson \\
 \bottomrule
 \end{tabularx}
@@ -384,7 +384,7 @@ Sonnet 5.5 (low, Anth.) & \code{A2\_CANONICAL} & \textbf{0.0\% [0.0, 20.4]} & \t
 
 \subsection*{RQ3: Reconciled 4-level mitigation ablation (\code{A0--A3})}
 Tables~\ref{tab:ablation} and~\ref{tab:confusion} report the reconciled ablation on Benchmark v2.0 (auto-generated from \code{results/phase3\_ablation\_report.json} via \code{scripts/generate\_manuscript\_tables.py}).
-Using uniform topic-matched retrieval across all four levels guarantees that every missing \code{B $\to$ B} attribution matches exactly one \code{top\_k=2} drop in \code{Full-TU} (25 drops in \code{A0}, 5 in \code{A1}, 0 in \code{A2}).
+Using uniform topic-matched retrieval across all four levels guarantees that every missing \code{B} $\to$ \code{B} attribution matches exactly one \code{top\_k=2} drop in \code{Full-TU} (25 drops in \code{A0}, 5 in \code{A1}, 0 in \code{A2}).
 Importantly, Table~\ref{tab:confusion} separates \textbf{pooled \code{CAA}} (\code{A1}: 1,195/1,435 = \textbf{83.3\%}) from \textbf{unweighted scenario-mean \code{CAA}} (\code{A1}: \textbf{89.9\%}), correcting an earlier count asymmetry.
 \code{A2\_CANONICAL\_ID} achieves the Pareto optimum (0.0\% \code{CPLR}, 100.0\% \code{TU}, 100.0\% \code{CAA}, 0.0\% \code{FIR}), while \code{A3\_CANONICAL+SESSION} collapses legitimate recall (\code{TU} = 0.0\%).
 
