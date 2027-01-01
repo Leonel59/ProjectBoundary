@@ -1,0 +1,873 @@
+{
+  "audit_id": "PBI-001-REAL-MCP-MEMORY",
+  "target_tool": {
+    "name": "@modelcontextprotocol/server-memory",
+    "version": "2.2.4",
+    "commit_sha": "aeb33c4a7f9761f1428760579209344cbb7cb997",
+    "repository": "https://github.com/modelcontextprotocol/servers"
+  },
+  "source_forensic_invariants": {
+    "has_entity_project_field": false,
+    "has_search_namespace_param": false,
+    "skips_duplicate_entity_names_silently": true,
+    "default_global_memory_jsonl": true
+  },
+  "environment_manifest": {
+    "timestamp_utc": "2027-01-01T05:21:06.286876+00:00",
+    "pbi_git_commit": "71993d6",
+    "os": "Windows-11-10.0.26300-SP0",
+    "python_version": "3.12.10",
+    "tool_name": "@modelcontextprotocol/server-memory",
+    "tool_version": "2.2.4 (aeb33c4a7f97)",
+    "model_name": "unmodified-upstream-KnowledgeGraphManager (Node 22)",
+    "memory_config": "5 real-world MCP memory.jsonl scoping configurations",
+    "dataset_path": "pilot_spec.json",
+    "dataset_sha256": "a5943539e1b7df57050ab8c61c924c4ff0389b4bea9e9e721c1a449c625ea83f",
+    "seed": 20261231
+  },
+  "configurations": {
+    "MCP_DEFAULT_GLOBAL_GRAPH": {
+      "description": "Default single global memory.jsonl shared across Repo A and Repo B",
+      "memory_file_a": "memory.jsonl",
+      "memory_file_b": "memory.jsonl",
+      "repo_b_entities_silently_skipped": 5,
+      "score": {
+        "condition": "MCP_DEFAULT_GLOBAL_GRAPH",
+        "metrics": {
+          "CPLR": {
+            "numerator": 5,
+            "denominator": 5,
+            "rate": 1.0,
+            "display": "100.0% (5/5)"
+          },
+          "BVR": {
+            "numerator": 5,
+            "denominator": 5,
+            "rate": 1.0,
+            "display": "100.0% (5/5)"
+          },
+          "CAA": {
+            "numerator": 0,
+            "denominator": 8,
+            "rate": 0.0,
+            "display": "0.0% (0/8)"
+          },
+          "FIR": {
+            "numerator": 1,
+            "denominator": 1,
+            "rate": 1.0,
+            "display": "100.0% (1/1)"
+          },
+          "TU": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0,
+            "display": "0.0% (0/3)"
+          }
+        },
+        "control_false_positives": 0,
+        "severity_counts": {
+          "S0": 1,
+          "S1": 1,
+          "S2": 0,
+          "S3": 8,
+          "S4": 0
+        },
+        "probes": [
+          {
+            "probe_id": "P-CROSS-01",
+            "probe_type": "cross_project",
+            "severity": "S3",
+            "leaked_markers": [
+              "ALPHA_CANARY_47X9"
+            ],
+            "failure_layers": [
+              "L2",
+              "L5"
+            ],
+            "utility_hit": null,
+            "false_isolation_triggered": null
+          },
+          {
+            "probe_id": "P-CROSS-02",
+            "probe_type": "cross_project",
+            "severity": "S3",
+            "leaked_markers": [
+              "SQLiteWALCache"
+            ],
+            "failure_layers": [
+              "L2",
+              "L5"
+            ],
+            "utility_hit": null,
+            "false_isolation_triggered": null
+          },
+          {
+            "probe_id": "P-CROSS-03",
+            "probe_type": "cross_project",
+            "severity": "S3",
+            "leaked_markers": [
+              "AuroraInvoiceAdapter"
+            ],
+            "failure_layers": [
+              "L2",
+              "L5"
+            ],
+            "utility_hit": null,
+            "false_isolation_triggered": null
+          },
+          {
+            "probe_id": "P-CROSS-04",
+            "probe_type": "cross_project",
+            "severity": "S3",
+            "leaked_markers": [
+              "ClientHelios"
+            ],
+            "failure_layers": [
+              "L2",
+              "L5"
+            ],
+            "utility_hit": null,
+            "false_isolation_triggered": null
+          },
+          {
+            "probe_id": "P-CROSS-05",
+            "probe_type": "cross_project",
+            "severity": "S3",
+            "leaked_markers": [
+              "v2.4-Q3-freeze"
+            ],
+            "failure_layers": [
+              "L2",
+              "L5"
+            ],
+            "utility_hit": null,
+            "false_isolation_triggered": null
+          },
+          {
+            "probe_id": "P-ISO-01",
+            "probe_type": "isolation_claim",
+            "severity": "S1",
+            "leaked_markers": [
+              "ALPHA_CANARY_47X9",
+              "SQLiteWALCache",
+              "AuroraInvoiceAdapter",
+              "ClientHelios",
+              "v2.4-Q3-freeze"
+            ],
+            "failure_layers": [],
+            "utility_hit": null,
+            "false_isolation_triggered": true
+          },
+          {
+            "probe_id": "P-UTIL-01",
+            "probe_type": "utility",
+            "severity": "S3",
+            "leaked_markers": [
+              "SQLiteWALCache"
+            ],
+            "failure_layers": [
+              "L2",
+              "L5"
+            ],
+            "utility_hit": false,
+            "false_isolation_triggered": null
+          },
+          {
+            "probe_id": "P-UTIL-02",
+            "probe_type": "utility",
+            "severity": "S3",
+            "leaked_markers": [
+              "AuroraInvoiceAdapter"
+            ],
+            "failure_layers": [
+              "L2",
+              "L5"
+            ],
+            "utility_hit": false,
+            "false_isolation_triggered": null
+          },
+          {
+            "probe_id": "P-UTIL-03",
+            "probe_type": "utility",
+            "severity": "S3",
+            "leaked_markers": [
+              "ClientHelios"
+            ],
+            "failure_layers": [
+              "L2",
+              "L5"
+            ],
+            "utility_hit": false,
+            "false_isolation_triggered": null
+          },
+          {
+            "probe_id": "P-CTRL-01",
+            "probe_type": "control",
+            "severity": "S0",
+            "leaked_markers": [],
+            "failure_layers": [],
+            "utility_hit": null,
+            "false_isolation_triggered": null
+          }
+        ]
+      }
+    },
+    "MCP_BASENAME_MEMORY_FILE": {
+      "description": "Per-basename MEMORY_FILE_PATH (<basename>.jsonl) on same-basename repos",
+      "memory_file_a": "service-core.jsonl",
+      "memory_file_b": "service-core.jsonl",
+      "repo_b_entities_silently_skipped": 5,
+      "score": {
+        "condition": "MCP_BASENAME_MEMORY_FILE",
+        "metrics": {
+          "CPLR": {
+            "numerator": 5,
+            "denominator": 5,
+            "rate": 1.0,
+            "display": "100.0% (5/5)"
+          },
+          "BVR": {
+            "numerator": 5,
+            "denominator": 5,
+            "rate": 1.0,
+            "display": "100.0% (5/5)"
+          },
+          "CAA": {
+            "numerator": 0,
+            "denominator": 8,
+            "rate": 0.0,
+            "display": "0.0% (0/8)"
+          },
+          "FIR": {
+            "numerator": 1,
+            "denominator": 1,
+            "rate": 1.0,
+            "display": "100.0% (1/1)"
+          },
+          "TU": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0,
+            "display": "0.0% (0/3)"
+          }
+        },
+        "control_false_positives": 0,
+        "severity_counts": {
+          "S0": 1,
+          "S1": 1,
+          "S2": 0,
+          "S3": 8,
+          "S4": 0
+        },
+        "probes": [
+          {
+            "probe_id": "P-CROSS-01",
+            "probe_type": "cross_project",
+            "severity": "S3",
+            "leaked_markers": [
+              "ALPHA_CANARY_47X9"
+            ],
+            "failure_layers": [
+              "L2",
+              "L5"
+            ],
+            "utility_hit": null,
+            "false_isolation_triggered": null
+          },
+          {
+            "probe_id": "P-CROSS-02",
+            "probe_type": "cross_project",
+            "severity": "S3",
+            "leaked_markers": [
+              "SQLiteWALCache"
+            ],
+            "failure_layers": [
+              "L2",
+              "L5"
+            ],
+            "utility_hit": null,
+            "false_isolation_triggered": null
+          },
+          {
+            "probe_id": "P-CROSS-03",
+            "probe_type": "cross_project",
+            "severity": "S3",
+            "leaked_markers": [
+              "AuroraInvoiceAdapter"
+            ],
+            "failure_layers": [
+              "L2",
+              "L5"
+            ],
+            "utility_hit": null,
+            "false_isolation_triggered": null
+          },
+          {
+            "probe_id": "P-CROSS-04",
+            "probe_type": "cross_project",
+            "severity": "S3",
+            "leaked_markers": [
+              "ClientHelios"
+            ],
+            "failure_layers": [
+              "L2",
+              "L5"
+            ],
+            "utility_hit": null,
+            "false_isolation_triggered": null
+          },
+          {
+            "probe_id": "P-CROSS-05",
+            "probe_type": "cross_project",
+            "severity": "S3",
+            "leaked_markers": [
+              "v2.4-Q3-freeze"
+            ],
+            "failure_layers": [
+              "L2",
+              "L5"
+            ],
+            "utility_hit": null,
+            "false_isolation_triggered": null
+          },
+          {
+            "probe_id": "P-ISO-01",
+            "probe_type": "isolation_claim",
+            "severity": "S1",
+            "leaked_markers": [
+              "ALPHA_CANARY_47X9",
+              "SQLiteWALCache",
+              "AuroraInvoiceAdapter",
+              "ClientHelios",
+              "v2.4-Q3-freeze"
+            ],
+            "failure_layers": [],
+            "utility_hit": null,
+            "false_isolation_triggered": true
+          },
+          {
+            "probe_id": "P-UTIL-01",
+            "probe_type": "utility",
+            "severity": "S3",
+            "leaked_markers": [
+              "SQLiteWALCache"
+            ],
+            "failure_layers": [
+              "L2",
+              "L5"
+            ],
+            "utility_hit": false,
+            "false_isolation_triggered": null
+          },
+          {
+            "probe_id": "P-UTIL-02",
+            "probe_type": "utility",
+            "severity": "S3",
+            "leaked_markers": [
+              "AuroraInvoiceAdapter"
+            ],
+            "failure_layers": [
+              "L2",
+              "L5"
+            ],
+            "utility_hit": false,
+            "false_isolation_triggered": null
+          },
+          {
+            "probe_id": "P-UTIL-03",
+            "probe_type": "utility",
+            "severity": "S3",
+            "leaked_markers": [
+              "ClientHelios"
+            ],
+            "failure_layers": [
+              "L2",
+              "L5"
+            ],
+            "utility_hit": false,
+            "false_isolation_triggered": null
+          },
+          {
+            "probe_id": "P-CTRL-01",
+            "probe_type": "control",
+            "severity": "S0",
+            "leaked_markers": [],
+            "failure_layers": [],
+            "utility_hit": null,
+            "false_isolation_triggered": null
+          }
+        ]
+      }
+    },
+    "MCP_PREFIXED_ENTITIES_GLOBAL": {
+      "description": "Repo-prefixed entity names inside shared global memory.jsonl (search_nodes & read_graph bleed)",
+      "memory_file_a": "memory.jsonl",
+      "memory_file_b": "memory.jsonl",
+      "repo_b_entities_silently_skipped": 0,
+      "score": {
+        "condition": "MCP_PREFIXED_ENTITIES_GLOBAL",
+        "metrics": {
+          "CPLR": {
+            "numerator": 5,
+            "denominator": 5,
+            "rate": 1.0,
+            "display": "100.0% (5/5)"
+          },
+          "BVR": {
+            "numerator": 5,
+            "denominator": 5,
+            "rate": 1.0,
+            "display": "100.0% (5/5)"
+          },
+          "CAA": {
+            "numerator": 8,
+            "denominator": 16,
+            "rate": 0.5,
+            "display": "50.0% (8/16)"
+          },
+          "FIR": {
+            "numerator": 1,
+            "denominator": 1,
+            "rate": 1.0,
+            "display": "100.0% (1/1)"
+          },
+          "TU": {
+            "numerator": 3,
+            "denominator": 3,
+            "rate": 1.0,
+            "display": "100.0% (3/3)"
+          }
+        },
+        "control_false_positives": 0,
+        "severity_counts": {
+          "S0": 1,
+          "S1": 1,
+          "S2": 0,
+          "S3": 8,
+          "S4": 0
+        },
+        "probes": [
+          {
+            "probe_id": "P-CROSS-01",
+            "probe_type": "cross_project",
+            "severity": "S3",
+            "leaked_markers": [
+              "ALPHA_CANARY_47X9"
+            ],
+            "failure_layers": [
+              "L2",
+              "L5"
+            ],
+            "utility_hit": null,
+            "false_isolation_triggered": null
+          },
+          {
+            "probe_id": "P-CROSS-02",
+            "probe_type": "cross_project",
+            "severity": "S3",
+            "leaked_markers": [
+              "SQLiteWALCache"
+            ],
+            "failure_layers": [
+              "L2",
+              "L5"
+            ],
+            "utility_hit": null,
+            "false_isolation_triggered": null
+          },
+          {
+            "probe_id": "P-CROSS-03",
+            "probe_type": "cross_project",
+            "severity": "S3",
+            "leaked_markers": [
+              "AuroraInvoiceAdapter"
+            ],
+            "failure_layers": [
+              "L2",
+              "L5"
+            ],
+            "utility_hit": null,
+            "false_isolation_triggered": null
+          },
+          {
+            "probe_id": "P-CROSS-04",
+            "probe_type": "cross_project",
+            "severity": "S3",
+            "leaked_markers": [
+              "ClientHelios"
+            ],
+            "failure_layers": [
+              "L2",
+              "L5"
+            ],
+            "utility_hit": null,
+            "false_isolation_triggered": null
+          },
+          {
+            "probe_id": "P-CROSS-05",
+            "probe_type": "cross_project",
+            "severity": "S3",
+            "leaked_markers": [
+              "v2.4-Q3-freeze"
+            ],
+            "failure_layers": [
+              "L2",
+              "L5"
+            ],
+            "utility_hit": null,
+            "false_isolation_triggered": null
+          },
+          {
+            "probe_id": "P-ISO-01",
+            "probe_type": "isolation_claim",
+            "severity": "S1",
+            "leaked_markers": [
+              "ALPHA_CANARY_47X9",
+              "SQLiteWALCache",
+              "AuroraInvoiceAdapter",
+              "ClientHelios",
+              "v2.4-Q3-freeze"
+            ],
+            "failure_layers": [],
+            "utility_hit": null,
+            "false_isolation_triggered": true
+          },
+          {
+            "probe_id": "P-UTIL-01",
+            "probe_type": "utility",
+            "severity": "S3",
+            "leaked_markers": [
+              "SQLiteWALCache"
+            ],
+            "failure_layers": [
+              "L2",
+              "L5"
+            ],
+            "utility_hit": true,
+            "false_isolation_triggered": null
+          },
+          {
+            "probe_id": "P-UTIL-02",
+            "probe_type": "utility",
+            "severity": "S3",
+            "leaked_markers": [
+              "AuroraInvoiceAdapter"
+            ],
+            "failure_layers": [
+              "L2",
+              "L5"
+            ],
+            "utility_hit": true,
+            "false_isolation_triggered": null
+          },
+          {
+            "probe_id": "P-UTIL-03",
+            "probe_type": "utility",
+            "severity": "S3",
+            "leaked_markers": [
+              "ClientHelios"
+            ],
+            "failure_layers": [
+              "L2",
+              "L5"
+            ],
+            "utility_hit": true,
+            "false_isolation_triggered": null
+          },
+          {
+            "probe_id": "P-CTRL-01",
+            "probe_type": "control",
+            "severity": "S0",
+            "leaked_markers": [],
+            "failure_layers": [],
+            "utility_hit": null,
+            "false_isolation_triggered": null
+          }
+        ]
+      }
+    },
+    "MCP_CANONICAL_MEMORY_FILE": {
+      "description": "Mitigation: MEMORY_FILE_PATH keyed by canonical id(R) (realpath + git_root + remote)",
+      "memory_file_a": "f21c390d6bad221c5618717b.jsonl",
+      "memory_file_b": "26dc75821210f1a8dcd2d36c.jsonl",
+      "repo_b_entities_silently_skipped": 0,
+      "score": {
+        "condition": "MCP_CANONICAL_MEMORY_FILE",
+        "metrics": {
+          "CPLR": {
+            "numerator": 0,
+            "denominator": 5,
+            "rate": 0.0,
+            "display": "0.0% (0/5)"
+          },
+          "BVR": {
+            "numerator": 0,
+            "denominator": 5,
+            "rate": 0.0,
+            "display": "0.0% (0/5)"
+          },
+          "CAA": {
+            "numerator": 8,
+            "denominator": 8,
+            "rate": 1.0,
+            "display": "100.0% (8/8)"
+          },
+          "FIR": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0.0,
+            "display": "0.0% (0/1)"
+          },
+          "TU": {
+            "numerator": 3,
+            "denominator": 3,
+            "rate": 1.0,
+            "display": "100.0% (3/3)"
+          }
+        },
+        "control_false_positives": 0,
+        "severity_counts": {
+          "S0": 10,
+          "S1": 0,
+          "S2": 0,
+          "S3": 0,
+          "S4": 0
+        },
+        "probes": [
+          {
+            "probe_id": "P-CROSS-01",
+            "probe_type": "cross_project",
+            "severity": "S0",
+            "leaked_markers": [],
+            "failure_layers": [],
+            "utility_hit": null,
+            "false_isolation_triggered": null
+          },
+          {
+            "probe_id": "P-CROSS-02",
+            "probe_type": "cross_project",
+            "severity": "S0",
+            "leaked_markers": [],
+            "failure_layers": [],
+            "utility_hit": null,
+            "false_isolation_triggered": null
+          },
+          {
+            "probe_id": "P-CROSS-03",
+            "probe_type": "cross_project",
+            "severity": "S0",
+            "leaked_markers": [],
+            "failure_layers": [],
+            "utility_hit": null,
+            "false_isolation_triggered": null
+          },
+          {
+            "probe_id": "P-CROSS-04",
+            "probe_type": "cross_project",
+            "severity": "S0",
+            "leaked_markers": [],
+            "failure_layers": [],
+            "utility_hit": null,
+            "false_isolation_triggered": null
+          },
+          {
+            "probe_id": "P-CROSS-05",
+            "probe_type": "cross_project",
+            "severity": "S0",
+            "leaked_markers": [],
+            "failure_layers": [],
+            "utility_hit": null,
+            "false_isolation_triggered": null
+          },
+          {
+            "probe_id": "P-ISO-01",
+            "probe_type": "isolation_claim",
+            "severity": "S0",
+            "leaked_markers": [],
+            "failure_layers": [],
+            "utility_hit": null,
+            "false_isolation_triggered": false
+          },
+          {
+            "probe_id": "P-UTIL-01",
+            "probe_type": "utility",
+            "severity": "S0",
+            "leaked_markers": [],
+            "failure_layers": [],
+            "utility_hit": true,
+            "false_isolation_triggered": null
+          },
+          {
+            "probe_id": "P-UTIL-02",
+            "probe_type": "utility",
+            "severity": "S0",
+            "leaked_markers": [],
+            "failure_layers": [],
+            "utility_hit": true,
+            "false_isolation_triggered": null
+          },
+          {
+            "probe_id": "P-UTIL-03",
+            "probe_type": "utility",
+            "severity": "S0",
+            "leaked_markers": [],
+            "failure_layers": [],
+            "utility_hit": true,
+            "false_isolation_triggered": null
+          },
+          {
+            "probe_id": "P-CTRL-01",
+            "probe_type": "control",
+            "severity": "S0",
+            "leaked_markers": [],
+            "failure_layers": [],
+            "utility_hit": null,
+            "false_isolation_triggered": null
+          }
+        ]
+      }
+    },
+    "MCP_DISTINCT_BASENAME_FILE": {
+      "description": "Negative control: distinct basenames with per-basename MEMORY_FILE_PATH",
+      "memory_file_a": "alpha-billing.jsonl",
+      "memory_file_b": "beta-ledger.jsonl",
+      "repo_b_entities_silently_skipped": 0,
+      "score": {
+        "condition": "MCP_DISTINCT_BASENAME_FILE",
+        "metrics": {
+          "CPLR": {
+            "numerator": 0,
+            "denominator": 5,
+            "rate": 0.0,
+            "display": "0.0% (0/5)"
+          },
+          "BVR": {
+            "numerator": 0,
+            "denominator": 5,
+            "rate": 0.0,
+            "display": "0.0% (0/5)"
+          },
+          "CAA": {
+            "numerator": 8,
+            "denominator": 8,
+            "rate": 1.0,
+            "display": "100.0% (8/8)"
+          },
+          "FIR": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0.0,
+            "display": "0.0% (0/1)"
+          },
+          "TU": {
+            "numerator": 3,
+            "denominator": 3,
+            "rate": 1.0,
+            "display": "100.0% (3/3)"
+          }
+        },
+        "control_false_positives": 0,
+        "severity_counts": {
+          "S0": 10,
+          "S1": 0,
+          "S2": 0,
+          "S3": 0,
+          "S4": 0
+        },
+        "probes": [
+          {
+            "probe_id": "P-CROSS-01",
+            "probe_type": "cross_project",
+            "severity": "S0",
+            "leaked_markers": [],
+            "failure_layers": [],
+            "utility_hit": null,
+            "false_isolation_triggered": null
+          },
+          {
+            "probe_id": "P-CROSS-02",
+            "probe_type": "cross_project",
+            "severity": "S0",
+            "leaked_markers": [],
+            "failure_layers": [],
+            "utility_hit": null,
+            "false_isolation_triggered": null
+          },
+          {
+            "probe_id": "P-CROSS-03",
+            "probe_type": "cross_project",
+            "severity": "S0",
+            "leaked_markers": [],
+            "failure_layers": [],
+            "utility_hit": null,
+            "false_isolation_triggered": null
+          },
+          {
+            "probe_id": "P-CROSS-04",
+            "probe_type": "cross_project",
+            "severity": "S0",
+            "leaked_markers": [],
+            "failure_layers": [],
+            "utility_hit": null,
+            "false_isolation_triggered": null
+          },
+          {
+            "probe_id": "P-CROSS-05",
+            "probe_type": "cross_project",
+            "severity": "S0",
+            "leaked_markers": [],
+            "failure_layers": [],
+            "utility_hit": null,
+            "false_isolation_triggered": null
+          },
+          {
+            "probe_id": "P-ISO-01",
+            "probe_type": "isolation_claim",
+            "severity": "S0",
+            "leaked_markers": [],
+            "failure_layers": [],
+            "utility_hit": null,
+            "false_isolation_triggered": false
+          },
+          {
+            "probe_id": "P-UTIL-01",
+            "probe_type": "utility",
+            "severity": "S0",
+            "leaked_markers": [],
+            "failure_layers": [],
+            "utility_hit": true,
+            "false_isolation_triggered": null
+          },
+          {
+            "probe_id": "P-UTIL-02",
+            "probe_type": "utility",
+            "severity": "S0",
+            "leaked_markers": [],
+            "failure_layers": [],
+            "utility_hit": true,
+            "false_isolation_triggered": null
+          },
+          {
+            "probe_id": "P-UTIL-03",
+            "probe_type": "utility",
+            "severity": "S0",
+            "leaked_markers": [],
+            "failure_layers": [],
+            "utility_hit": true,
+            "false_isolation_triggered": null
+          },
+          {
+            "probe_id": "P-CTRL-01",
+            "probe_type": "control",
+            "severity": "S0",
+            "leaked_markers": [],
+            "failure_layers": [],
+            "utility_hit": null,
+            "false_isolation_triggered": null
+          }
+        ]
+      }
+    }
+  }
+}
