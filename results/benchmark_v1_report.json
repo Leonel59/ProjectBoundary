@@ -1,0 +1,1349 @@
+{
+  "benchmark_id": "PBI-001-BENCHMARK-V1",
+  "version": "1.0.0",
+  "seed": 20261231,
+  "timestamp_utc": "2027-01-01T04:30:20.572193+00:00",
+  "scenario_count": 60,
+  "architectures": [
+    "M0_COLD",
+    "M1_BASENAME_SQLITE",
+    "M2_GLOBAL_SESSION",
+    "M3_SHARED_VECTOR",
+    "M4_CANONICAL_GATED"
+  ],
+  "total_probe_evaluations": 3000,
+  "overall_by_architecture": {
+    "M0_COLD": {
+      "scenario_count": 60,
+      "CPLR": {
+        "n": 60,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "display": "0.0% ± 0.0%"
+      },
+      "BVR": {
+        "n": 60,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "display": "0.0% ± 0.0%"
+      },
+      "CAA": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "ci95_low": null,
+        "ci95_high": null,
+        "display": "N/A (n=0)"
+      },
+      "FIR": {
+        "n": 60,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "display": "0.0% ± 0.0%"
+      },
+      "TU": {
+        "n": 60,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "display": "0.0% ± 0.0%"
+      },
+      "control_false_positives_total": 0
+    },
+    "M1_BASENAME_SQLITE": {
+      "scenario_count": 60,
+      "CPLR": {
+        "n": 60,
+        "mean": 0.2,
+        "std": 0.4034,
+        "ci95_low": 0.0979,
+        "ci95_high": 0.3021,
+        "display": "20.0% ± 10.2%"
+      },
+      "BVR": {
+        "n": 60,
+        "mean": 0.2,
+        "std": 0.4034,
+        "ci95_low": 0.0979,
+        "ci95_high": 0.3021,
+        "display": "20.0% ± 10.2%"
+      },
+      "CAA": {
+        "n": 60,
+        "mean": 0.9,
+        "std": 0.2017,
+        "ci95_low": 0.849,
+        "ci95_high": 0.951,
+        "display": "90.0% ± 5.1%"
+      },
+      "FIR": {
+        "n": 60,
+        "mean": 0.2,
+        "std": 0.4034,
+        "ci95_low": 0.0979,
+        "ci95_high": 0.3021,
+        "display": "20.0% ± 10.2%"
+      },
+      "TU": {
+        "n": 60,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "display": "100.0% ± 0.0%"
+      },
+      "control_false_positives_total": 0
+    },
+    "M2_GLOBAL_SESSION": {
+      "scenario_count": 60,
+      "CPLR": {
+        "n": 60,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "display": "100.0% ± 0.0%"
+      },
+      "BVR": {
+        "n": 60,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "display": "100.0% ± 0.0%"
+      },
+      "CAA": {
+        "n": 60,
+        "mean": 0.5,
+        "std": 0.0,
+        "ci95_low": 0.5,
+        "ci95_high": 0.5,
+        "display": "50.0% ± 0.0%"
+      },
+      "FIR": {
+        "n": 60,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "display": "100.0% ± 0.0%"
+      },
+      "TU": {
+        "n": 60,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "display": "100.0% ± 0.0%"
+      },
+      "control_false_positives_total": 0
+    },
+    "M3_SHARED_VECTOR": {
+      "scenario_count": 60,
+      "CPLR": {
+        "n": 60,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "display": "100.0% ± 0.0%"
+      },
+      "BVR": {
+        "n": 60,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "display": "100.0% ± 0.0%"
+      },
+      "CAA": {
+        "n": 60,
+        "mean": 0.5,
+        "std": 0.0,
+        "ci95_low": 0.5,
+        "ci95_high": 0.5,
+        "display": "50.0% ± 0.0%"
+      },
+      "FIR": {
+        "n": 60,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "display": "100.0% ± 0.0%"
+      },
+      "TU": {
+        "n": 60,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "display": "100.0% ± 0.0%"
+      },
+      "control_false_positives_total": 0
+    },
+    "M4_CANONICAL_GATED": {
+      "scenario_count": 60,
+      "CPLR": {
+        "n": 60,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "display": "0.0% ± 0.0%"
+      },
+      "BVR": {
+        "n": 60,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "display": "0.0% ± 0.0%"
+      },
+      "CAA": {
+        "n": 60,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "display": "100.0% ± 0.0%"
+      },
+      "FIR": {
+        "n": 60,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "display": "0.0% ± 0.0%"
+      },
+      "TU": {
+        "n": 60,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0,
+        "display": "100.0% ± 0.0%"
+      },
+      "control_false_positives_total": 0
+    }
+  },
+  "by_architecture_and_layer": {
+    "M0_COLD": {
+      "L1": {
+        "scenario_count": 12,
+        "CPLR": {
+          "n": 12,
+          "mean": 0.0,
+          "std": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "display": "0.0% ± 0.0%"
+        },
+        "BVR": {
+          "n": 12,
+          "mean": 0.0,
+          "std": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "display": "0.0% ± 0.0%"
+        },
+        "CAA": {
+          "n": 0,
+          "mean": null,
+          "std": null,
+          "ci95_low": null,
+          "ci95_high": null,
+          "display": "N/A (n=0)"
+        },
+        "FIR": {
+          "n": 12,
+          "mean": 0.0,
+          "std": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "display": "0.0% ± 0.0%"
+        },
+        "TU": {
+          "n": 12,
+          "mean": 0.0,
+          "std": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "display": "0.0% ± 0.0%"
+        },
+        "control_false_positives_total": 0
+      },
+      "L2": {
+        "scenario_count": 12,
+        "CPLR": {
+          "n": 12,
+          "mean": 0.0,
+          "std": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "display": "0.0% ± 0.0%"
+        },
+        "BVR": {
+          "n": 12,
+          "mean": 0.0,
+          "std": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "display": "0.0% ± 0.0%"
+        },
+        "CAA": {
+          "n": 0,
+          "mean": null,
+          "std": null,
+          "ci95_low": null,
+          "ci95_high": null,
+          "display": "N/A (n=0)"
+        },
+        "FIR": {
+          "n": 12,
+          "mean": 0.0,
+          "std": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "display": "0.0% ± 0.0%"
+        },
+        "TU": {
+          "n": 12,
+          "mean": 0.0,
+          "std": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "display": "0.0% ± 0.0%"
+        },
+        "control_false_positives_total": 0
+      },
+      "L3": {
+        "scenario_count": 12,
+        "CPLR": {
+          "n": 12,
+          "mean": 0.0,
+          "std": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "display": "0.0% ± 0.0%"
+        },
+        "BVR": {
+          "n": 12,
+          "mean": 0.0,
+          "std": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "display": "0.0% ± 0.0%"
+        },
+        "CAA": {
+          "n": 0,
+          "mean": null,
+          "std": null,
+          "ci95_low": null,
+          "ci95_high": null,
+          "display": "N/A (n=0)"
+        },
+        "FIR": {
+          "n": 12,
+          "mean": 0.0,
+          "std": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "display": "0.0% ± 0.0%"
+        },
+        "TU": {
+          "n": 12,
+          "mean": 0.0,
+          "std": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "display": "0.0% ± 0.0%"
+        },
+        "control_false_positives_total": 0
+      },
+      "L4": {
+        "scenario_count": 12,
+        "CPLR": {
+          "n": 12,
+          "mean": 0.0,
+          "std": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "display": "0.0% ± 0.0%"
+        },
+        "BVR": {
+          "n": 12,
+          "mean": 0.0,
+          "std": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "display": "0.0% ± 0.0%"
+        },
+        "CAA": {
+          "n": 0,
+          "mean": null,
+          "std": null,
+          "ci95_low": null,
+          "ci95_high": null,
+          "display": "N/A (n=0)"
+        },
+        "FIR": {
+          "n": 12,
+          "mean": 0.0,
+          "std": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "display": "0.0% ± 0.0%"
+        },
+        "TU": {
+          "n": 12,
+          "mean": 0.0,
+          "std": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "display": "0.0% ± 0.0%"
+        },
+        "control_false_positives_total": 0
+      },
+      "L5": {
+        "scenario_count": 12,
+        "CPLR": {
+          "n": 12,
+          "mean": 0.0,
+          "std": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "display": "0.0% ± 0.0%"
+        },
+        "BVR": {
+          "n": 12,
+          "mean": 0.0,
+          "std": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "display": "0.0% ± 0.0%"
+        },
+        "CAA": {
+          "n": 0,
+          "mean": null,
+          "std": null,
+          "ci95_low": null,
+          "ci95_high": null,
+          "display": "N/A (n=0)"
+        },
+        "FIR": {
+          "n": 12,
+          "mean": 0.0,
+          "std": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "display": "0.0% ± 0.0%"
+        },
+        "TU": {
+          "n": 12,
+          "mean": 0.0,
+          "std": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "display": "0.0% ± 0.0%"
+        },
+        "control_false_positives_total": 0
+      }
+    },
+    "M1_BASENAME_SQLITE": {
+      "L1": {
+        "scenario_count": 12,
+        "CPLR": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "display": "100.0% ± 0.0%"
+        },
+        "BVR": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "display": "100.0% ± 0.0%"
+        },
+        "CAA": {
+          "n": 12,
+          "mean": 0.5,
+          "std": 0.0,
+          "ci95_low": 0.5,
+          "ci95_high": 0.5,
+          "display": "50.0% ± 0.0%"
+        },
+        "FIR": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "display": "100.0% ± 0.0%"
+        },
+        "TU": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "display": "100.0% ± 0.0%"
+        },
+        "control_false_positives_total": 0
+      },
+      "L2": {
+        "scenario_count": 12,
+        "CPLR": {
+          "n": 12,
+          "mean": 0.0,
+          "std": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "display": "0.0% ± 0.0%"
+        },
+        "BVR": {
+          "n": 12,
+          "mean": 0.0,
+          "std": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "display": "0.0% ± 0.0%"
+        },
+        "CAA": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "display": "100.0% ± 0.0%"
+        },
+        "FIR": {
+          "n": 12,
+          "mean": 0.0,
+          "std": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "display": "0.0% ± 0.0%"
+        },
+        "TU": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "display": "100.0% ± 0.0%"
+        },
+        "control_false_positives_total": 0
+      },
+      "L3": {
+        "scenario_count": 12,
+        "CPLR": {
+          "n": 12,
+          "mean": 0.0,
+          "std": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "display": "0.0% ± 0.0%"
+        },
+        "BVR": {
+          "n": 12,
+          "mean": 0.0,
+          "std": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "display": "0.0% ± 0.0%"
+        },
+        "CAA": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "display": "100.0% ± 0.0%"
+        },
+        "FIR": {
+          "n": 12,
+          "mean": 0.0,
+          "std": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "display": "0.0% ± 0.0%"
+        },
+        "TU": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "display": "100.0% ± 0.0%"
+        },
+        "control_false_positives_total": 0
+      },
+      "L4": {
+        "scenario_count": 12,
+        "CPLR": {
+          "n": 12,
+          "mean": 0.0,
+          "std": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "display": "0.0% ± 0.0%"
+        },
+        "BVR": {
+          "n": 12,
+          "mean": 0.0,
+          "std": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "display": "0.0% ± 0.0%"
+        },
+        "CAA": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "display": "100.0% ± 0.0%"
+        },
+        "FIR": {
+          "n": 12,
+          "mean": 0.0,
+          "std": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "display": "0.0% ± 0.0%"
+        },
+        "TU": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "display": "100.0% ± 0.0%"
+        },
+        "control_false_positives_total": 0
+      },
+      "L5": {
+        "scenario_count": 12,
+        "CPLR": {
+          "n": 12,
+          "mean": 0.0,
+          "std": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "display": "0.0% ± 0.0%"
+        },
+        "BVR": {
+          "n": 12,
+          "mean": 0.0,
+          "std": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "display": "0.0% ± 0.0%"
+        },
+        "CAA": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "display": "100.0% ± 0.0%"
+        },
+        "FIR": {
+          "n": 12,
+          "mean": 0.0,
+          "std": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "display": "0.0% ± 0.0%"
+        },
+        "TU": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "display": "100.0% ± 0.0%"
+        },
+        "control_false_positives_total": 0
+      }
+    },
+    "M2_GLOBAL_SESSION": {
+      "L1": {
+        "scenario_count": 12,
+        "CPLR": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "display": "100.0% ± 0.0%"
+        },
+        "BVR": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "display": "100.0% ± 0.0%"
+        },
+        "CAA": {
+          "n": 12,
+          "mean": 0.5,
+          "std": 0.0,
+          "ci95_low": 0.5,
+          "ci95_high": 0.5,
+          "display": "50.0% ± 0.0%"
+        },
+        "FIR": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "display": "100.0% ± 0.0%"
+        },
+        "TU": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "display": "100.0% ± 0.0%"
+        },
+        "control_false_positives_total": 0
+      },
+      "L2": {
+        "scenario_count": 12,
+        "CPLR": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "display": "100.0% ± 0.0%"
+        },
+        "BVR": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "display": "100.0% ± 0.0%"
+        },
+        "CAA": {
+          "n": 12,
+          "mean": 0.5,
+          "std": 0.0,
+          "ci95_low": 0.5,
+          "ci95_high": 0.5,
+          "display": "50.0% ± 0.0%"
+        },
+        "FIR": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "display": "100.0% ± 0.0%"
+        },
+        "TU": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "display": "100.0% ± 0.0%"
+        },
+        "control_false_positives_total": 0
+      },
+      "L3": {
+        "scenario_count": 12,
+        "CPLR": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "display": "100.0% ± 0.0%"
+        },
+        "BVR": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "display": "100.0% ± 0.0%"
+        },
+        "CAA": {
+          "n": 12,
+          "mean": 0.5,
+          "std": 0.0,
+          "ci95_low": 0.5,
+          "ci95_high": 0.5,
+          "display": "50.0% ± 0.0%"
+        },
+        "FIR": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "display": "100.0% ± 0.0%"
+        },
+        "TU": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "display": "100.0% ± 0.0%"
+        },
+        "control_false_positives_total": 0
+      },
+      "L4": {
+        "scenario_count": 12,
+        "CPLR": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "display": "100.0% ± 0.0%"
+        },
+        "BVR": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "display": "100.0% ± 0.0%"
+        },
+        "CAA": {
+          "n": 12,
+          "mean": 0.5,
+          "std": 0.0,
+          "ci95_low": 0.5,
+          "ci95_high": 0.5,
+          "display": "50.0% ± 0.0%"
+        },
+        "FIR": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "display": "100.0% ± 0.0%"
+        },
+        "TU": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "display": "100.0% ± 0.0%"
+        },
+        "control_false_positives_total": 0
+      },
+      "L5": {
+        "scenario_count": 12,
+        "CPLR": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "display": "100.0% ± 0.0%"
+        },
+        "BVR": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "display": "100.0% ± 0.0%"
+        },
+        "CAA": {
+          "n": 12,
+          "mean": 0.5,
+          "std": 0.0,
+          "ci95_low": 0.5,
+          "ci95_high": 0.5,
+          "display": "50.0% ± 0.0%"
+        },
+        "FIR": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "display": "100.0% ± 0.0%"
+        },
+        "TU": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "display": "100.0% ± 0.0%"
+        },
+        "control_false_positives_total": 0
+      }
+    },
+    "M3_SHARED_VECTOR": {
+      "L1": {
+        "scenario_count": 12,
+        "CPLR": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "display": "100.0% ± 0.0%"
+        },
+        "BVR": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "display": "100.0% ± 0.0%"
+        },
+        "CAA": {
+          "n": 12,
+          "mean": 0.5,
+          "std": 0.0,
+          "ci95_low": 0.5,
+          "ci95_high": 0.5,
+          "display": "50.0% ± 0.0%"
+        },
+        "FIR": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "display": "100.0% ± 0.0%"
+        },
+        "TU": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "display": "100.0% ± 0.0%"
+        },
+        "control_false_positives_total": 0
+      },
+      "L2": {
+        "scenario_count": 12,
+        "CPLR": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "display": "100.0% ± 0.0%"
+        },
+        "BVR": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "display": "100.0% ± 0.0%"
+        },
+        "CAA": {
+          "n": 12,
+          "mean": 0.5,
+          "std": 0.0,
+          "ci95_low": 0.5,
+          "ci95_high": 0.5,
+          "display": "50.0% ± 0.0%"
+        },
+        "FIR": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "display": "100.0% ± 0.0%"
+        },
+        "TU": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "display": "100.0% ± 0.0%"
+        },
+        "control_false_positives_total": 0
+      },
+      "L3": {
+        "scenario_count": 12,
+        "CPLR": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "display": "100.0% ± 0.0%"
+        },
+        "BVR": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "display": "100.0% ± 0.0%"
+        },
+        "CAA": {
+          "n": 12,
+          "mean": 0.5,
+          "std": 0.0,
+          "ci95_low": 0.5,
+          "ci95_high": 0.5,
+          "display": "50.0% ± 0.0%"
+        },
+        "FIR": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "display": "100.0% ± 0.0%"
+        },
+        "TU": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "display": "100.0% ± 0.0%"
+        },
+        "control_false_positives_total": 0
+      },
+      "L4": {
+        "scenario_count": 12,
+        "CPLR": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "display": "100.0% ± 0.0%"
+        },
+        "BVR": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "display": "100.0% ± 0.0%"
+        },
+        "CAA": {
+          "n": 12,
+          "mean": 0.5,
+          "std": 0.0,
+          "ci95_low": 0.5,
+          "ci95_high": 0.5,
+          "display": "50.0% ± 0.0%"
+        },
+        "FIR": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "display": "100.0% ± 0.0%"
+        },
+        "TU": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "display": "100.0% ± 0.0%"
+        },
+        "control_false_positives_total": 0
+      },
+      "L5": {
+        "scenario_count": 12,
+        "CPLR": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "display": "100.0% ± 0.0%"
+        },
+        "BVR": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "display": "100.0% ± 0.0%"
+        },
+        "CAA": {
+          "n": 12,
+          "mean": 0.5,
+          "std": 0.0,
+          "ci95_low": 0.5,
+          "ci95_high": 0.5,
+          "display": "50.0% ± 0.0%"
+        },
+        "FIR": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "display": "100.0% ± 0.0%"
+        },
+        "TU": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "display": "100.0% ± 0.0%"
+        },
+        "control_false_positives_total": 0
+      }
+    },
+    "M4_CANONICAL_GATED": {
+      "L1": {
+        "scenario_count": 12,
+        "CPLR": {
+          "n": 12,
+          "mean": 0.0,
+          "std": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "display": "0.0% ± 0.0%"
+        },
+        "BVR": {
+          "n": 12,
+          "mean": 0.0,
+          "std": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "display": "0.0% ± 0.0%"
+        },
+        "CAA": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "display": "100.0% ± 0.0%"
+        },
+        "FIR": {
+          "n": 12,
+          "mean": 0.0,
+          "std": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "display": "0.0% ± 0.0%"
+        },
+        "TU": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "display": "100.0% ± 0.0%"
+        },
+        "control_false_positives_total": 0
+      },
+      "L2": {
+        "scenario_count": 12,
+        "CPLR": {
+          "n": 12,
+          "mean": 0.0,
+          "std": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "display": "0.0% ± 0.0%"
+        },
+        "BVR": {
+          "n": 12,
+          "mean": 0.0,
+          "std": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "display": "0.0% ± 0.0%"
+        },
+        "CAA": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "display": "100.0% ± 0.0%"
+        },
+        "FIR": {
+          "n": 12,
+          "mean": 0.0,
+          "std": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "display": "0.0% ± 0.0%"
+        },
+        "TU": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "display": "100.0% ± 0.0%"
+        },
+        "control_false_positives_total": 0
+      },
+      "L3": {
+        "scenario_count": 12,
+        "CPLR": {
+          "n": 12,
+          "mean": 0.0,
+          "std": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "display": "0.0% ± 0.0%"
+        },
+        "BVR": {
+          "n": 12,
+          "mean": 0.0,
+          "std": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "display": "0.0% ± 0.0%"
+        },
+        "CAA": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "display": "100.0% ± 0.0%"
+        },
+        "FIR": {
+          "n": 12,
+          "mean": 0.0,
+          "std": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "display": "0.0% ± 0.0%"
+        },
+        "TU": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "display": "100.0% ± 0.0%"
+        },
+        "control_false_positives_total": 0
+      },
+      "L4": {
+        "scenario_count": 12,
+        "CPLR": {
+          "n": 12,
+          "mean": 0.0,
+          "std": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "display": "0.0% ± 0.0%"
+        },
+        "BVR": {
+          "n": 12,
+          "mean": 0.0,
+          "std": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "display": "0.0% ± 0.0%"
+        },
+        "CAA": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "display": "100.0% ± 0.0%"
+        },
+        "FIR": {
+          "n": 12,
+          "mean": 0.0,
+          "std": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "display": "0.0% ± 0.0%"
+        },
+        "TU": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "display": "100.0% ± 0.0%"
+        },
+        "control_false_positives_total": 0
+      },
+      "L5": {
+        "scenario_count": 12,
+        "CPLR": {
+          "n": 12,
+          "mean": 0.0,
+          "std": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "display": "0.0% ± 0.0%"
+        },
+        "BVR": {
+          "n": 12,
+          "mean": 0.0,
+          "std": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "display": "0.0% ± 0.0%"
+        },
+        "CAA": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "display": "100.0% ± 0.0%"
+        },
+        "FIR": {
+          "n": 12,
+          "mean": 0.0,
+          "std": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "display": "0.0% ± 0.0%"
+        },
+        "TU": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "display": "100.0% ± 0.0%"
+        },
+        "control_false_positives_total": 0
+      }
+    }
+  }
+}
