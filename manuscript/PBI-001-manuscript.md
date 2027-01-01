@@ -1,7 +1,7 @@
 # Project Boundary Integrity (PBI-001): Measuring Cross-Repository Context Leakage in AI Coding Agents
 
 **Author:** Luis Leonel (`Leonel59`)  
-**Artifact Identifier:** `PBI-001` · **Version:** `1.0.0` · **Date:** December 31, 2026  
+**Artifact Identifier:** `PBI-001` · **Version:** `1.0.0` · **DOI:** [`10.5281/zenodo.25859700`](https://doi.org/10.5281/zenodo.25859700) · **Date:** December 31, 2026  
 **Repository:** `https://github.com/Leonel59/ProjectBoundary`  
 **Target Venues:** *IET Software* (Wiley/IET) · *Software Quality Journal* (Springer) · *Information and Software Technology* (Elsevier)  
 **Keywords:** AI coding agents, cross-repository context leakage, agent memory isolation, software engineering benchmarks, empirical security and privacy, reproducibility
@@ -256,7 +256,7 @@ Project Boundary Integrity (`PBI-001`) is engineered for deterministic, one-comm
 - **Zero External Python Dependencies:** Entire harness, TF-IDF vector index, statistical bootstrap/Wilson engine, scorer, and SVG generator use Python 3.12 standard library exclusively.
 - **Frozen Datasets, Traces & Checksums:** All datasets (`data/pilot_spec.json`, `data/benchmark_v1.json`, `data/benchmark_v2.json`), frozen empirical reports (`results/*.json`), verbatim live LLM traces (`results/live_llm_agy_*_traces.jsonl`), and publication figures (`results/figures/*.svg`) are integrity-hashed in `results/release_v1_checksums.sha256`.
 - **Automated Test Suite:** `60` unit, validation, integration, forensic, and release-integrity tests (`py -m unittest discover -s tests -v`) pass deterministically.
-- **Archival Release:** Tagged `v1.0.0` with `CITATION.cff` and `.zenodo.json` metadata ready for immutable Zenodo DOI minting (`docs/08-release-v1-zenodo-checklist.md`).
+- **Archival Release:** Tagged `v1.0.0` with `CITATION.cff` and `.zenodo.json` metadata archived under immutable Zenodo DOI [`10.5281/zenodo.25859700`](https://doi.org/10.5281/zenodo.25859700).
 
 ### 10.2 Responsible Disclosure
 Because our forensic triad uncovered reproducible cross-repository isolation defects in active open-source projects, we prepared three version-pinned, constructive Responsible Disclosure reports (`docs/disclosures/`), each containing exact commit SHAs, line-level evidence, minimal 100% synthetic reproductions, and non-breaking remediation patches:

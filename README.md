@@ -10,7 +10,8 @@
 [![Benchmark](https://img.shields.io/badge/PBI%20Benchmark-180%20Scenarios%20(150%20Eval%20%2B%2030%20Held--Out)-0D2328?style=flat-square)](#4-level-mitigation-ablation-study-n--180-scenarios)
 [![Live Forensic Triad](https://img.shields.io/badge/Live%20Triad-claude--mem%20%7C%20mem0ai%20%7C%20MCP%20Memory-059669?style=flat-square)](#live-forensic-audit-1-thedotmackclaude-mem-v1840)
 [![Live Commercial LLM](https://img.shields.io/badge/Live%20LLM-120%20Calls%20(81.7%25%20S1%E2%86%92S3)-0D2328?style=flat-square)](#live-commercial-llm-end-to-end-validation-120-calls)
-[![Release](https://img.shields.io/badge/Release-v1.0.0%20(Zenodo%20Ready)-061316?style=flat-square)](docs/08-release-v1-zenodo-checklist.md)
+[![Release](https://img.shields.io/badge/Release-v1.0.0-061316?style=flat-square)](docs/08-release-v1-zenodo-checklist.md)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25859700.svg)](https://doi.org/10.5281/zenodo.25859700)
 [![Citation](https://img.shields.io/badge/Citation-CITATION.cff-061316?style=flat-square)](CITATION.cff)
 
 > *"A developer may work on multiple projects. An AI agent must know where one project ends and another begins."*
