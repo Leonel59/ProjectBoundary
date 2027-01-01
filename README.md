@@ -285,12 +285,13 @@ Project-Boundary/
 If you use **Project Boundary Integrity (`PBI-001`)**, the **PBI Benchmark**, or our forensic adapters in academic or engineering work, please cite [CITATION.cff](CITATION.cff):
 
 ```bibtex
-@software{leonel2026boundary,
-  author  = {Leonel, Luis},
+@software{mejiaromero2026boundary,
+  author  = {Mejia Romero, Luis Leonel},
   title   = {Project Boundary Integrity (PBI-001): Measuring Cross-Repository Context Leakage in AI Coding Agents},
   version = {1.0.0},
   year    = {2026},
-  url     = {https://github.com/Leonel59/ProjectBoundary}
+  doi     = {10.5281/zenodo.25859700},
+  url     = {https://doi.org/10.5281/zenodo.25859700}
 }
 ```
 

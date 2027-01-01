@@ -1,6 +1,6 @@
 # Project Boundary Integrity (PBI-001): Measuring Cross-Repository Context Leakage in AI Coding Agents
 
-**Author:** Luis Leonel (`Leonel59`)  
+**Author:** Luis Leonel Mejia Romero (`Leonel59`)  
 **Artifact Identifier:** `PBI-001` · **Version:** `1.0.0` · **DOI:** [`10.5281/zenodo.25859700`](https://doi.org/10.5281/zenodo.25859700) · **Date:** December 31, 2026  
 **Repository:** `https://github.com/Leonel59/ProjectBoundary`  
 **Target Venues:** *IET Software* (Wiley/IET) · *Software Quality Journal* (Springer) · *Information and Software Technology* (Elsevier)  
@@ -283,4 +283,4 @@ Persistent memory turns stateless LLMs into continuous coding collaborators, but
 - `[fan2026vibemembench]` L. Fan et al., *"VibeMemBench: Evaluating Memory Systems for Coding Agents on Real Repository Coding Tasks,"* arXiv preprint `arXiv:2609.23570`, Sep. 2026.
 - `[day2026topology]` A. G. R. Day et al., *"Workspace Topology as an Attack Vector in Agentic Coding Assistants,"* Capital One AI Foundations / CAMLIS preprint, 2026.
 - `[wpp2026claudemem]` WPP Research, *"What did we work on yesterday? Testing memory for coding agents,"* Technical Engineering Report, `wpp.com`, 2026.
-- `[pbi2026bib]` L. Leonel, *"PBI-001 Primary Bibliography Verification Log,"* `docs/06-bibliography-verification.md`, Project Boundary Integrity `v1.0.0`, Dec. 2026.
+- `[pbi2026bib]` L. L. Mejia Romero, *"PBI-001 Primary Bibliography Verification Log,"* `docs/06-bibliography-verification.md`, Project Boundary Integrity `v1.0.0`, Dec. 2026.
