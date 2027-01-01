@@ -5,6 +5,9 @@ results/raw/
 # Local-only visual prototypes (kept locally, not tracked in Git)
 prototypes/
 
+# External third-party repositories cloned for real-world forensic evaluation
+external/
+
 # Python
 __pycache__/
 *.py[cod]
