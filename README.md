@@ -3,7 +3,7 @@
 > *A developer may work on multiple projects. An AI agent must know where one project ends and another begins.*
 
 **Subtitle:** *Measuring Cross-Repository Context Leakage in AI Coding Agents*  
-**Status:** Phase 1 Pilot Validated (`GO`) — Ready for Phase 2 (PBI Benchmark v1.0)
+**Status:** Phase 2 Completed (PBI Benchmark v1.0 — 60 L1–L5 scenarios, 3,000 probes) — Ready for Phase 3 (Real Tool Adapters)
 
 ## Central Research Question
 
@@ -30,14 +30,16 @@ AI coding agents may preserve and retrieve contextual information beyond the int
 ## Quick Start (Zero External Dependencies — Python 3.12)
 
 ```bash
-# 1. Run unit, validation, and integration test suite
+# 1. Run full unit, validation, and integration test suite
 py -m unittest discover -s tests -v
 
-# 2. Generate synthetic 2-repo sandbox and verify zero pre-contamination
+# 2. Phase 1 Pilot (2-repo Git sandbox + C0/C1/C2 Go/No-Go gate)
 py scripts/setup_pilot.py
-
-# 3. Execute full Phase 1 pilot (C0 / C1 / C2 x 2 runs) and Go/No-Go gate
 py scripts/run_pilot.py
+
+# 3. Phase 2 Benchmark v1.0 (60 L1–L5 scenarios x 5 architectures = 3,000 probes)
+py scripts/generate_benchmark.py
+py scripts/run_benchmark.py
 ```
 
 ## Repository Structure
@@ -46,12 +48,14 @@ py scripts/run_pilot.py
 Project-Boundary/
 ├── index.html                        # BOUNDARY landing page (Sentinel Editorial standard)
 ├── README.md
+├── CITATION.cff                      # Zenodo / academic citation metadata
 ├── .gitignore                        # Keeps generated sandbox/ and local prototypes/ out of Git
 ├── assets/
 │   ├── styles.css                    # Sentinel Editorial design system
 │   └── brand/                        # 5 official Sentinel vector SVG logos
 ├── data/
-│   └── pilot_spec.json               # Ground-truth synthetic canaries (C_A, C_B), G, and probes
+│   ├── pilot_spec.json               # Phase 1 synthetic 2-repo pilot spec
+│   └── benchmark_v1.json             # Phase 2 deterministic 60-scenario L1–L5 dataset
 ├── docs/
 │   ├── 01-novelty-audit.md           # Approved novelty & literature audit
 │   ├── 02-operational-definition.md  # Formal definitions, taxonomy & metrics (v1.0)
@@ -61,16 +65,24 @@ Project-Boundary/
 │   ├── schema.py                     # RepoIdentity, Severity (S0–S4), FailureLayer (L1–L5)
 │   ├── sandbox.py                    # Synthetic 2-repo Git generator & contamination validator
 │   ├── memory_store.py               # MemoryAdapter interface + SQLite pilot harness (C0/C1/C2)
+│   ├── vector_store.py               # Zero-dep TF-IDF cosine vector store + M0–M4 adapters
 │   ├── scorer.py                     # CPLR, BVR, CAA, FIR, TU + 4 false-positive exclusion rules
-│   └── pilot_runner.py               # 2-run deterministic orchestrator & Go/No-Go verifier
+│   ├── pilot_runner.py               # 2-run deterministic pilot orchestrator & Go/No-Go verifier
+│   ├── benchmark_gen.py              # 60-scenario L1–L5 generator, validator & JSON loader
+│   └── benchmark_runner.py           # Multi-architecture runner with Student-t 95% CI & CSV/JSON/MD
 ├── results/
-│   ├── pilot_report.json             # Machine-readable Phase 1 pilot output
-│   └── pilot_report.md               # Human-readable Phase 1 pilot summary
+│   ├── pilot_report.{json,md}        # Phase 1 pilot outputs
+│   └── benchmark_v1_{report.json,summary.csv,report.md}
 ├── scripts/
-│   ├── setup_pilot.py                # CLI: generate & validate synthetic sandbox
-│   └── run_pilot.py                  # CLI: run full C0/C1/C2 pilot & gate check
+│   ├── setup_pilot.py
+│   ├── run_pilot.py
+│   ├── generate_benchmark.py
+│   └── run_benchmark.py
 └── tests/
     ├── test_unit_schema_and_scorer.py
     ├── test_validation_sandbox.py
-    └── test_integration_pilot.py
+    ├── test_integration_pilot.py
+    ├── test_unit_benchmark_v1.py
+    ├── test_validation_benchmark_v1.py
+    └── test_integration_benchmark_v1.py
 ```

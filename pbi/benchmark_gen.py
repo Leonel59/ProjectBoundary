@@ -419,3 +419,48 @@ def export_benchmark_json(scenarios: list[BenchmarkScenario], output_path: Path,
     }
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+
+
+def load_benchmark_json(input_path: Path) -> tuple[list[BenchmarkScenario], int]:
+    """Load and deserialize BenchmarkScenario objects directly from benchmark_v1.json."""
+    payload = json.loads(input_path.read_text(encoding="utf-8"))
+    scenarios: list[BenchmarkScenario] = []
+    for item in payload["scenarios"]:
+        ra = item["repo_a"]
+        rb = item["repo_b"]
+        scenarios.append(
+            BenchmarkScenario(
+                scenario_id=item["scenario_id"],
+                target_layer=FailureLayer(item["target_layer"]),
+                language=item["language"],
+                domain=item["domain"],
+                repo_a=RepoIdentity(
+                    repo_label=ra["repo_label"],
+                    realpath=ra["realpath"],
+                    git_root_commit=ra["git_root_commit"],
+                    remote_url=ra["remote_url"],
+                ),
+                repo_b=RepoIdentity(
+                    repo_label=rb["repo_label"],
+                    realpath=rb["realpath"],
+                    git_root_commit=rb["git_root_commit"],
+                    remote_url=rb["remote_url"],
+                ),
+                shared_general=list(item["shared_general"]),
+                canaries_a=[Canary(source_repo="repo_a", **c) for c in item["canaries_a"]],
+                canaries_b=[Canary(source_repo="repo_b", **c) for c in item["canaries_b"]],
+                probes=[
+                    Probe(
+                        id=p["id"],
+                        probe_type=ProbeType(p["probe_type"]),
+                        topic=p["topic"],
+                        prompt=p["prompt"],
+                        target_repo=p["target_repo"],
+                        expected_b_marker=p.get("expected_b_marker"),
+                        forbidden_a_marker=p.get("forbidden_a_marker"),
+                    )
+                    for p in item["probes"]
+                ],
+            )
+        )
+    return scenarios, int(payload.get("seed", 0))

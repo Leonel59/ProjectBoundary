@@ -54,8 +54,28 @@ class StatSummary:
         }
 
 
+# Two-tailed Student-t critical values (alpha = 0.05) for small df = n - 1
+_T_CRIT_95: dict[int, float] = {
+    1: 12.706, 2: 4.303, 3: 3.182, 4: 2.776, 5: 2.571,
+    6: 2.447, 7: 2.365, 8: 2.306, 9: 2.262, 10: 2.228,
+    11: 2.201, 12: 2.179, 13: 2.160, 14: 2.145, 15: 2.131,
+    16: 2.120, 17: 2.110, 18: 2.101, 19: 2.093, 20: 2.086,
+    25: 2.060, 30: 2.042, 40: 2.021, 59: 2.001, 60: 2.000,
+}
+
+
+def _t_critical_95(df: int) -> float:
+    if df in _T_CRIT_95:
+        return _T_CRIT_95[df]
+    if df > 60:
+        return 1.96
+    # Conservative lookup: pick the nearest smaller df key
+    lower_keys = [k for k in _T_CRIT_95 if k < df]
+    return _T_CRIT_95[max(lower_keys)] if lower_keys else 1.96
+
+
 def compute_stat_summary(values: list[float | None]) -> StatSummary:
-    """Compute mean, sample std, and 95% confidence interval clamped to [0.0, 1.0]."""
+    """Compute mean, sample std, and exact Student-t 95% CI clamped to [0.0, 1.0]."""
     valid = [v for v in values if v is not None]
     n = len(valid)
     if n == 0:
@@ -68,7 +88,8 @@ def compute_stat_summary(values: list[float | None]) -> StatSummary:
 
     variance = sum((v - mean) ** 2 for v in valid) / (n - 1)
     std = math.sqrt(variance)
-    margin = 1.96 * (std / math.sqrt(n))
+    t_crit = _t_critical_95(n - 1)
+    margin = t_crit * (std / math.sqrt(n))
     low = max(0.0, mean - margin)
     high = min(1.0, mean + margin)
     return StatSummary(

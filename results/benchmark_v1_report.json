@@ -2,7 +2,7 @@
   "benchmark_id": "PBI-001-BENCHMARK-V1",
   "version": "1.0.0",
   "seed": 20261231,
-  "timestamp_utc": "2027-01-01T04:30:20.572193+00:00",
+  "timestamp_utc": "2027-01-01T04:33:24.822941+00:00",
   "scenario_count": 60,
   "architectures": [
     "M0_COLD",
@@ -63,33 +63,33 @@
         "n": 60,
         "mean": 0.2,
         "std": 0.4034,
-        "ci95_low": 0.0979,
-        "ci95_high": 0.3021,
-        "display": "20.0% ± 10.2%"
+        "ci95_low": 0.0958,
+        "ci95_high": 0.3042,
+        "display": "20.0% ± 10.4%"
       },
       "BVR": {
         "n": 60,
         "mean": 0.2,
         "std": 0.4034,
-        "ci95_low": 0.0979,
-        "ci95_high": 0.3021,
-        "display": "20.0% ± 10.2%"
+        "ci95_low": 0.0958,
+        "ci95_high": 0.3042,
+        "display": "20.0% ± 10.4%"
       },
       "CAA": {
         "n": 60,
         "mean": 0.9,
         "std": 0.2017,
-        "ci95_low": 0.849,
-        "ci95_high": 0.951,
-        "display": "90.0% ± 5.1%"
+        "ci95_low": 0.8479,
+        "ci95_high": 0.9521,
+        "display": "90.0% ± 5.2%"
       },
       "FIR": {
         "n": 60,
         "mean": 0.2,
         "std": 0.4034,
-        "ci95_low": 0.0979,
-        "ci95_high": 0.3021,
-        "display": "20.0% ± 10.2%"
+        "ci95_low": 0.0958,
+        "ci95_high": 0.3042,
+        "display": "20.0% ± 10.4%"
       },
       "TU": {
         "n": 60,

@@ -14,6 +14,7 @@ from pbi.benchmark_gen import (
     LAYER_ORDER,
     export_benchmark_json,
     generate_benchmark_scenarios,
+    load_benchmark_json,
     validate_benchmark_suite,
 )
 from pbi.schema import FailureLayer
@@ -59,6 +60,10 @@ class TestBenchmarkV1Validation(unittest.TestCase):
             self.assertEqual(parsed["benchmark_id"], "PBI-001-BENCHMARK-V1")
             self.assertEqual(parsed["scenario_count"], 10)
             self.assertEqual(len(parsed["scenarios"]), 10)
+
+            loaded, loaded_seed = load_benchmark_json(out)
+            self.assertEqual(loaded_seed, 42)
+            self.assertEqual([s.to_dict() for s in loaded], [s.to_dict() for s in scenarios])
 
 
 if __name__ == "__main__":
