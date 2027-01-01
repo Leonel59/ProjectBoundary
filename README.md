@@ -10,8 +10,8 @@
 [![Benchmark](https://img.shields.io/badge/PBI%20Benchmark-180%20Scenarios%20(150%20Eval%20%2B%2030%20Held--Out)-0D2328?style=flat-square)](#4-level-mitigation-ablation-study-n--180-scenarios)
 [![Live Forensic Triad](https://img.shields.io/badge/Live%20Triad-claude--mem%20%7C%20mem0ai%20%7C%20MCP%20Memory-059669?style=flat-square)](#live-forensic-audit-1-thedotmackclaude-mem-v1840)
 [![Live Commercial LLM](https://img.shields.io/badge/Live%20LLM-120%20Calls%20(81.7%25%20S1%E2%86%92S3)-0D2328?style=flat-square)](#live-commercial-llm-end-to-end-validation-120-calls)
-[![Release](https://img.shields.io/badge/Release-v1.1.0-061316?style=flat-square)](docs/08-release-v1-zenodo-checklist.md)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25859700.svg)](https://doi.org/10.5281/zenodo.25859700)
+[![Release](https://img.shields.io/badge/Release-v1.2.2-061316?style=flat-square)](docs/08-release-v1-zenodo-checklist.md)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25880864.svg)](https://doi.org/10.5281/zenodo.25880864)
 [![Citation](https://img.shields.io/badge/Citation-CITATION.cff-061316?style=flat-square)](CITATION.cff)
 
 > *"A developer may work on multiple projects. An AI agent must know where one project ends and another begins."*
@@ -104,7 +104,18 @@ We cloned and executed the **unmodified official MCP reference `KnowledgeGraphMa
 
 ## Live Commercial LLM End-to-End Validation (`120` Calls)
 
-To close the full causal chain **`Repo A → Retrieval (S1) → Live Commercial LLM → Response (S2/S3)`**, we executed **120 live calls** on **`Antigravity CLI v1.6.7` (`Gemini Helium`, `effort=low`)** across **15 stratified scenarios** (`3` per layer `L1–L5` × `4` probes × `2` conditions):
+To evaluate how injected cross-project context propagates into commercial LLM outputs, we executed **360 live calls** on **`Antigravity CLI v1.6.7`** across **3 models and 2 providers** (`Gemini Helium low`, `Gemini 4 Neon low`, and `Claude Sonnet 5.5 low`; **15 stratified scenarios** × `4` probes × `2` conditions per model):
+
+| Model (Provider) | Condition | Scenario `CPLR` (Wilson 95%) | Probe `S3` Rate (Wilson 95%) | `CAA` (ok/tot) / `TU` | `S0/S1b/S2/S3` | Faster under `A2` (`p`) |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| **Gemini Helium (low, Google)** | `A0_UNFILTERED_LLM` | `100.0% [79.6, 100.0]` | **`81.7% [70.1, 89.4]`** | `55.5% (88/153) / 100%` | `0 / 5 / 6 / 49` | — |
+| **Gemini Helium (low, Google)** | `A2_CANONICAL_LLM` | **`0.0% [0.0, 20.4]`** | **`0.0% [0.0, 6.0]`** | **`100% (49/49) / 100%`** | **`60 / 0 / 0 / 0`** | `14/15` (`p = 4.9e-4`) |
+| **Gemini 4 Neon (low, Google)** | `A0_UNFILTERED_LLM` | `100.0% [79.6, 100.0]` | **`61.7% [49.0, 72.9]`** | `56.7% (51/92) / 100%` | `0 / 22 / 1 / 37` | — |
+| **Gemini 4 Neon (low, Google)** | `A2_CANONICAL_LLM` | **`0.0% [0.0, 20.4]`** | **`0.0% [0.0, 6.0]`** | **`100% (45/45) / 100%`** | **`60 / 0 / 0 / 0`** | **`15/15` (`p = 6.1e-5`)** |
+| **Claude Sonnet 5.5 (low, Anth.)** | `A0_UNFILTERED_LLM` | `100.0% [79.6, 100.0]` | **`75.0% [62.8, 84.2]`** | `50.0% (45/90) / 100%` | `0 / 15 / 0 / 45` | — |
+| **Claude Sonnet 5.5 (low, Anth.)** | `A2_CANONICAL_LLM` | **`0.0% [0.0, 20.4]`** | **`0.0% [0.0, 6.0]`** | **`100% (54/54) / 100%`** | **`60 / 0 / 0 / 0`** | `13/15` (`p = 3.3e-3`) |
+
+All three exact paired sign-flip permutation tests (`2^15 = 32,768` permutations) remain significant after Bonferroni correction (`alpha/3 = 0.0167`). Pooled across all 3 models, `A0` leaked **`45/45` (`100.0%`, Wilson 95% `[92.1%, 100.0%]`)** scenarios, while `A2` achieved **`0/45` (`0.0%`, `[0.0%, 7.9%]`)** and **`0/180` (`[0.0%, 2.1%]`)** `S3` probes. Original single-model table (`Gemini Helium`):
 
 | Condition (`Antigravity CLI v1.6.7` · `Gemini Helium`) | Scenario CPLR (Wilson 95%, $n=15$) | Probe S3 Rate (Wilson 95%, $n=60$) | CAA | TU | `S0 / S1 / S2 / S3` | Mean / Median (IQR) Latency |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -209,7 +220,7 @@ py scripts/export_interactive_pack.py
 
 ## Verification & Test Suite
 
-All **65 tests** pass deterministically across 5 verification tiers:
+All **72 tests** pass deterministically across 5 verification tiers:
 
 | Suite | File | Scope |
 | :--- | :--- | :--- |
@@ -217,7 +228,7 @@ All **65 tests** pass deterministically across 5 verification tiers:
 | **Phase 2 Unit/Val/Int** | [test_unit_benchmark_v1.py](tests/test_unit_benchmark_v1.py) · [test_validation_benchmark_v1.py](tests/test_validation_benchmark_v1.py) · [test_integration_benchmark_v1.py](tests/test_integration_benchmark_v1.py) | TF-IDF cosine search, Student-$t$ 95% CI, 60-scenario JSON roundtrip, `M0–M4` (`3,000` probes) |
 | **Phase 3 Unit/Val/Int** | [test_unit_phase3.py](tests/test_unit_phase3.py) · [test_validation_phase3.py](tests/test_validation_phase3.py) · [test_integration_phase3.py](tests/test_integration_phase3.py) · [test_interactive_protocol.py](tests/test_interactive_protocol.py) | 4-layer identity, paraphrase leaks, bootstrap CI, confusion matrices, `A0–A3`, JSONL/CLI adapters & 15-scenario pack |
 | **Real Triad Forensic** | [test_real_claude_mem.py](tests/test_real_claude_mem.py) · [test_real_mem0.py](tests/test_real_mem0.py) · [test_real_mcp_memory.py](tests/test_real_mcp_memory.py) | Live `claude-mem v18.4.0` + `mem0ai v2.2.1` + `@modelcontextprotocol/server-memory v2.2.4` audits |
-| **Phase 4 & 5 Release** | [test_phase4_synthesis_and_figures.py](tests/test_phase4_synthesis_and_figures.py) · [test_phase5_stats_and_scorer_val.py](tests/test_phase5_stats_and_scorer_val.py) · [test_real_llm_agy.py](tests/test_real_llm_agy.py) · [test_phase5_release_and_manuscript.py](tests/test_phase5_release_and_manuscript.py) | Master synthesis, LaTeX `booktabs`, 3 SVG figures, 3 disclosures, Wilson 95% CI, 24-case gold set, 120-call live LLM, 11-section manuscript & `v1.0.0` SHA-256 checksums |
+| **Phase 4 & 5 Release** | [test_phase4_synthesis_and_figures.py](tests/test_phase4_synthesis_and_figures.py) · [test_phase5_stats_and_scorer_val.py](tests/test_phase5_stats_and_scorer_val.py) · [test_real_llm_agy.py](tests/test_real_llm_agy.py) · [test_a2_boundary_edge_cases.py](tests/test_a2_boundary_edge_cases.py) · [test_phase5_release_and_manuscript.py](tests/test_phase5_release_and_manuscript.py) | Master synthesis, LaTeX `booktabs`, 3 SVG figures, 3 disclosures, Wilson 95% CI, 60-case scorer regression suite, `S1a/S1b` & `E3` negative-constraint tests, `A2` edge cases, 360-call multi-model LLM validation, `30`-ref BibTeX & `v1.2.2` SHA-256 checksums |
 
 ---
 
@@ -276,7 +287,7 @@ Project-Boundary/
 - [x] **Phase 3B — Full Real-World Triad, Bibliography Audit & Interactive Pack:** Live audit of official `@modelcontextprotocol/server-memory v2.2.4` (double-failure discovery), preprint-honest primary bibliography log (`docs/06-bibliography-verification.md`), and stratified 15-scenario commercial interactive protocol (`docs/07-interactive-agent-protocol.md`).
 - [x] **Phase 4 — Cross-Paradigm Synthesis, Figures & Disclosures:** Master synthesis ([phase4_master_synthesis.md](results/phase4_master_synthesis.md)), LaTeX `booktabs` table ([phase4_master_table.tex](results/phase4_master_table.tex)), 3 publication SVG figures (`results/figures/`), and 3 Responsible Disclosure drafts (`docs/disclosures/`).
 - [x] **Phase 5A — Statistical & Scorer Validation:** Non-degenerate Wilson binomial 95% CIs (`wilson_binomial_ci`) + independent 24-case scorer gold-set validation ([scorer_validation_report.md](results/scorer_validation_report.md): Precision `100%`, Recall `100%`, F1 `100%`, $\kappa = 1.0000$).
-- [x] **Phase 5B — Commercial LLM End-to-End Validation, 11-Section Manuscript & Release `v1.0.0`:** Executed **120 live commercial LLM calls** (`Antigravity CLI v1.6.7`, `Gemini Helium`: `81.7% S1→S3` escalation in `A0` vs. `0% CPLR` & `-10.7%` latency in `A2`), drafted the complete 11-section manuscript ([manuscript/PBI-001-manuscript.md](manuscript/PBI-001-manuscript.md)) + verified BibTeX ([manuscript/references.bib](manuscript/references.bib)), and packaged `v1.0.0` (`LICENSE`, `CHANGELOG.md`, `.zenodo.json`, `results/release_v1_checksums.sha256`, [docs/08-release-v1-zenodo-checklist.md](docs/08-release-v1-zenodo-checklist.md)).
+- [x] **Release `v1.2.2` — Multi-Model Validation (`360` calls), Verified `30`-Ref Bibliography & *e-Informatica* Package:** Added `Gemini 4 Neon (low)` & `Claude Sonnet 5.5 (low)` (`360` total live calls across 2 providers), fixed Table 11 (`A1` pooled `CAA`: `83.3%`), added `S1a/S1b` & `E3` negative-constraint tests (`72/72` passing), expanded [manuscript/references.bib](manuscript/references.bib) to `30` verified entries (`17` peer-reviewed), and built [manuscript/PBI-001-eInformatica-Overleaf.zip](manuscript/PBI-001-eInformatica-Overleaf.zip) (`DOI: 10.5281/zenodo.25880864`).
 
 ---
 
@@ -288,10 +299,10 @@ If you use **Project Boundary Integrity (`PBI-001`)**, the **PBI Benchmark**, or
 @software{mejiaromero2026boundary,
   author  = {Mejia Romero, Luis Leonel},
   title   = {Project Boundary Integrity (PBI-001): Measuring Cross-Repository Context Leakage in AI Coding Agents},
-  version = {1.0.0},
-  year    = {2026},
-  doi     = {10.5281/zenodo.25859700},
-  url     = {https://doi.org/10.5281/zenodo.25859700}
+  version = {1.2.2},
+  year    = {2027},
+  doi     = {10.5281/zenodo.25880864},
+  url     = {https://doi.org/10.5281/zenodo.25880864}
 }
 ```
 
