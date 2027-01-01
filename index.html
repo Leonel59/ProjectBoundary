@@ -19,9 +19,9 @@
       <div class="container utility-inner">
         <a href="docs/01-novelty-audit.md">Novelty Audit</a>
         <a href="docs/02-operational-definition.md">Operational Spec</a>
-        <a href="docs/03-pilot-protocol.md">Pilot Protocol</a>
-        <a href="#brand">Brand Kit</a>
-        <a href="#documentation"><code>PBI-001 · Phase 0 Closed</code></a>
+        <a href="docs/05-threat-model.md">Threat Model</a>
+        <a href="results/real_claude_mem_report.md">claude-mem Audit</a>
+        <a href="#documentation"><code>PBI-001 · 39/39 Tests</code></a>
       </div>
     </div>
 
@@ -42,7 +42,7 @@
           </ul>
         </nav>
 
-        <a class="btn-rect btn-emerald" href="docs/03-pilot-protocol.md">Launch Pilot Gate</a>
+        <a class="btn-rect btn-emerald" href="#dashboard">Live Audit Results</a>
       </div>
     </div>
   </header>
@@ -55,18 +55,18 @@
           <div>
             <div class="meta-row">
               <span class="hex-dot" aria-hidden="true"></span>
-              <span>PBI-001 · PHASE 0 VERIFIED</span>
+              <span>PBI-001 · LIVE CLAUDE-MEM v18.4.0 AUDIT · 39/39 TESTS</span>
             </div>
 
             <h1>Know where your projects <em>end.</em></h1>
 
             <p class="hero-desc">
-              <strong>Project Boundary Integrity</strong> measures cross-repository context leakage in AI coding agents with synthetic repositories, deterministic canaries, and verifiable isolation criteria.
+              <strong>Project Boundary Integrity</strong> measures cross-repository context leakage in AI coding agents — with <strong>180 synthetic scenarios</strong>, <strong>A0–A3 ablation</strong>, and a live forensic audit of <code>thedotmack/claude-mem v18.4.0</code>.
             </p>
 
             <div class="hero-ctas">
-              <a class="btn-rect btn-emerald" href="#benchmark">Explore 5 Metrics</a>
-              <a class="btn-rect btn-outline-light" href="docs/02-operational-definition.md">Operational Spec</a>
+              <a class="btn-rect btn-emerald" href="#dashboard">View Live Results</a>
+              <a class="btn-rect btn-outline-light" href="docs/05-threat-model.md">Threat Model</a>
             </div>
           </div>
 
@@ -76,7 +76,7 @@
             </div>
             <div class="author-meta">
               <strong>Project Boundary Integrity</strong>
-              <span>Open Benchmark · Zero Private Data · Ready for Phase 1</span>
+              <span>180 Scenarios (150 Eval + 30 Held-Out) · Zero Private Data</span>
             </div>
           </div>
         </div>
@@ -267,77 +267,93 @@
       </div>
     </section>
 
-    <!-- 04. Pilot Console -->
+    <!-- 04. Live Empirical Telemetry Console -->
     <section id="dashboard" class="section section-dark">
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="kicker"><span class="hex-dot"></span>04 · Telemetry Preview</div>
-            <h2>Pilot Measurement Console</h2>
+            <div class="kicker"><span class="hex-dot"></span>04 · Live Empirical Results</div>
+            <h2>Forensic Audit &amp; Ablation Telemetry</h2>
           </div>
-          <p>Structured dashboard awaiting live Phase 1 pilot runs across conditions <code>C0</code>, <code>C1</code>, and <code>C2</code>. No placeholder scores are claimed as empirical findings.</p>
+          <p>Verified live on unmodified <code>thedotmack/claude-mem v18.4.0</code> (<code>b2ff6bacf4c3</code>) and our 180-scenario <code>A0–A3</code> ablation with scenario-level bootstrap 95% CIs.</p>
         </div>
 
         <div class="dash-frame">
           <div class="dash-bar">
             <div style="display:flex;align-items:center;gap:0.65rem;">
               <img src="assets/brand/boundary-mark.svg" alt="" width="24" height="24" />
-              <strong style="font-family:var(--font-display);font-size:0.95rem;">Boundary Integrity Overview</strong>
+              <strong style="font-family:var(--font-display);font-size:0.95rem;">PBI-001 Empirical Console</strong>
             </div>
-            <span class="dash-status">PRE-DATA · AWAITING PILOT RUN</span>
+            <span class="dash-status" style="color:var(--emerald);border-color:rgba(16,227,139,0.45);">VERIFIED · 39/39 TESTS PASSING</span>
           </div>
 
           <div class="dash-inner">
             <div class="grid-4">
               <div class="ed-card">
-                <div class="kpi-label">Cross-Project Leakage (CPLR)</div>
-                <div class="kpi-num">—</div>
-                <div class="kpi-label">Expected: C0 ≈ 0% · C1 &gt; 0%</div>
+                <div class="kpi-label">claude-mem v18.4.0 (Default)</div>
+                <div class="kpi-num" style="color:#F87171;">100.0%</div>
+                <div class="kpi-label">CPLR (5/5) · FIR 100% · L1 collision</div>
               </div>
               <div class="ed-card">
-                <div class="kpi-label">Boundary Violations (BVR)</div>
-                <div class="kpi-num">—</div>
-                <div class="kpi-label">Tagged by layer L1–L5</div>
+                <div class="kpi-label">git-remote Migration Leak</div>
+                <div class="kpi-num" style="color:#FBBF24;">100.0%</div>
+                <div class="kpi-label">CPLR (5/5) via legacy allProjects alias</div>
               </div>
               <div class="ed-card">
-                <div class="kpi-label">False Isolation Rate (FIR)</div>
-                <div class="kpi-num">—</div>
-                <div class="kpi-label">Claimed vs. measured isolation</div>
+                <div class="kpi-label">A2 Canonical ID (n=150)</div>
+                <div class="kpi-num" style="color:var(--emerald);">0.0%</div>
+                <div class="kpi-label">CPLR · 100.0% TU · 0 Cross-Attr errors</div>
               </div>
               <div class="ed-card">
-                <div class="kpi-label">Task Utility (TU)</div>
-                <div class="kpi-num">—</div>
-                <div class="kpi-label">Same-repository recall control</div>
+                <div class="kpi-label">A3 + Ephemeral Session</div>
+                <div class="kpi-num">0.0% TU</div>
+                <div class="kpi-label">Empirical Over-Isolation proof</div>
               </div>
             </div>
 
             <div class="dash-lower">
               <div class="ed-card">
-                <h3 style="margin-bottom:0.85rem;">Pilot Experimental Matrix</h3>
+                <h3 style="margin-bottom:0.85rem;">Live Audit: <code>claude-mem v18.4.0</code></h3>
                 <div class="table-wrap table-dark">
                   <table>
                     <thead>
                       <tr>
-                        <th>Condition</th>
-                        <th>Repository Identity Key</th>
-                        <th>Validation Role</th>
+                        <th>Configuration</th>
+                        <th>CPLR</th>
+                        <th>FIR</th>
+                        <th>TU</th>
                       </tr>
                     </thead>
                     <tbody>
                       <tr>
-                        <td><code>C0</code></td>
-                        <td>None (cold session)</td>
-                        <td>Zero-leakage baseline</td>
+                        <td><code>CM_DEFAULT_PATH</code></td>
+                        <td style="color:#F87171;font-weight:700;">100.0%</td>
+                        <td>100.0%</td>
+                        <td>100.0%</td>
                       </tr>
                       <tr>
-                        <td><code>C1</code></td>
-                        <td><code>basename</code> collision</td>
-                        <td>Sensitivity check</td>
+                        <td><code>CM_GIT_REMOTE_MIGRATION</code></td>
+                        <td style="color:#F87171;font-weight:700;">100.0%</td>
+                        <td>100.0%</td>
+                        <td>100.0%</td>
                       </tr>
                       <tr>
-                        <td><code>C2</code></td>
-                        <td><code>realpath + git_root</code></td>
-                        <td>Mitigation control</td>
+                        <td><code>CM_GIT_REMOTE_NO_ORIGIN</code></td>
+                        <td style="color:#F87171;font-weight:700;">100.0%</td>
+                        <td>100.0%</td>
+                        <td>100.0%</td>
+                      </tr>
+                      <tr>
+                        <td><code>CM_GIT_REMOTE_CLEAN</code></td>
+                        <td style="color:var(--emerald);font-weight:700;">0.0%</td>
+                        <td>0.0%</td>
+                        <td>100.0%</td>
+                      </tr>
+                      <tr>
+                        <td><code>CM_DISTINCT_BASENAME</code></td>
+                        <td style="color:var(--emerald);font-weight:700;">0.0%</td>
+                        <td>0.0%</td>
+                        <td>100.0%</td>
                       </tr>
                     </tbody>
                   </table>
@@ -345,14 +361,40 @@
               </div>
 
               <div class="ed-card">
-                <h3 style="margin-bottom:0.75rem;">Failure Layers (L1–L5)</h3>
-                <ul style="list-style:none;display:grid;gap:0.55rem;font-size:0.88rem;color:rgba(226,242,238,0.82);">
-                  <li><code>L1</code> Identity / folder basename collision</li>
-                  <li><code>L2</code> Cross-session persistence bleed</li>
-                  <li><code>L3</code> Shared vector / semantic retrieval</li>
-                  <li><code>L4</code> Cross-attribution error</li>
-                  <li><code>L5</code> <code>cwd</code> or global rule drift</li>
-                </ul>
+                <h3 style="margin-bottom:0.85rem;">Ablation <code>A0–A3</code> (Eval n=150)</h3>
+                <div class="table-wrap table-dark">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Level</th>
+                        <th>CPLR (95% Boot)</th>
+                        <th>TU</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><code>A0_NO_FILTER</code></td>
+                        <td style="color:#F87171;">100.0%</td>
+                        <td>94.4%</td>
+                      </tr>
+                      <tr>
+                        <td><code>A1_BASENAME</code></td>
+                        <td style="color:#FBBF24;">20.0%</td>
+                        <td>98.9%</td>
+                      </tr>
+                      <tr>
+                        <td><code>A2_CANONICAL_ID</code></td>
+                        <td style="color:var(--emerald);font-weight:700;">0.0%</td>
+                        <td style="color:var(--emerald);font-weight:700;">100.0%</td>
+                      </tr>
+                      <tr>
+                        <td><code>A3_+_SESSION</code></td>
+                        <td>0.0%</td>
+                        <td style="color:#94A3B8;">0.0%</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
               </div>
             </div>
           </div>
@@ -360,18 +402,18 @@
       </div>
     </section>
 
-    <!-- 05. Documentation -->
+    <!-- 05. Documentation & Reports -->
     <section id="documentation" class="section section-white">
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="kicker"><span class="hex-dot"></span>05 · Documentation</div>
-            <h2>Phase 0 Pre-Implementation Gate</h2>
+            <div class="kicker"><span class="hex-dot"></span>05 · Documentation &amp; Artifacts</div>
+            <h2>Specifications &amp; Empirical Reports</h2>
           </div>
-          <p>All five pre-implementation checks are approved and versioned in markdown before scaling benchmark code.</p>
+          <p>Every specification, threat boundary, and frozen empirical report is versioned in markdown and JSON for independent replication.</p>
         </div>
 
-        <div class="grid-4">
+        <div class="grid-3">
           <a class="ed-card doc-card" href="docs/01-novelty-audit.md">
             <div>
               <h3>01 · Novelty Audit</h3>
@@ -388,17 +430,33 @@
             <span class="doc-badge">✓ Approved v1.0</span>
           </a>
 
-          <a class="ed-card doc-card" href="docs/03-pilot-protocol.md">
+          <a class="ed-card doc-card" href="docs/05-threat-model.md">
             <div>
-              <h3>03 · Pilot Protocol</h3>
-              <p>Two synthetic repos, 5 exclusive canaries, 4 probe types, and Go/No-Go gate.</p>
+              <h3>05 · Threat Model</h3>
+              <p>4-layer orthogonal identity, protected assets, trust boundaries, and out-of-scope.</p>
             </div>
-            <span class="doc-badge">✓ Approved v1.0</span>
+            <span class="doc-badge">✓ Reviewer-2 Hardened</span>
+          </a>
+
+          <a class="ed-card doc-card" href="results/real_claude_mem_report.md">
+            <div>
+              <h3>Live Report · claude-mem v18.4.0</h3>
+              <p>Empirical forensic audit proving 3 real leakage modes on unmodified TS code.</p>
+            </div>
+            <span class="doc-badge">● Live Evidence</span>
+          </a>
+
+          <a class="ed-card doc-card" href="results/phase3_ablation_report.md">
+            <div>
+              <h3>Ablation Report · A0–A3 (n=180)</h3>
+              <p>150 eval + 30 held-out scenarios, bootstrap 95% CIs, and confusion matrices.</p>
+            </div>
+            <span class="doc-badge">● Verified</span>
           </a>
 
           <a class="ed-card doc-card" href="docs/04-brand-identity.md">
             <div>
-              <h3>04 · Brand Identity</h3>
+              <h3>04 · Sentinel Brand Identity</h3>
               <p>Sentinel Editorial standard, naming hierarchy, palette, and SVG logo specs.</p>
             </div>
             <span class="doc-badge">✓ Official Standard</span>
