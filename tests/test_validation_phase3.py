@@ -3,10 +3,17 @@
 from __future__ import annotations
 
 from collections import Counter
+from pathlib import Path
+import tempfile
 import unittest
 
 from pbi.benchmark_gen import LAYER_ORDER
-from pbi.benchmark_v2 import generate_benchmark_v2, validate_v2_splits
+from pbi.benchmark_v2 import (
+    export_benchmark_v2_json,
+    generate_benchmark_v2,
+    load_benchmark_v2_json,
+    validate_v2_splits,
+)
 from pbi.schema import FailureLayer
 
 
@@ -37,6 +44,15 @@ class TestPhase3BenchmarkV2Validation(unittest.TestCase):
             and sc.identity_a_s1.git_root_commit == sc.identity_b_s1.git_root_commit
         ]
         self.assertGreater(len(l1_shared_roots), 0)
+
+    def test_v2_json_export_and_load_roundtrip(self) -> None:
+        eval_s, hold_s = generate_benchmark_v2(eval_per_layer=2, held_out_per_layer=1)
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "benchmark_v2.json"
+            export_benchmark_v2_json(eval_s, hold_s, p)
+            loaded_eval, loaded_hold = load_benchmark_v2_json(p)
+            self.assertEqual([s.to_dict() for s in loaded_eval], [s.to_dict() for s in eval_s])
+            self.assertEqual([s.to_dict() for s in loaded_hold], [s.to_dict() for s in hold_s])
 
 
 if __name__ == "__main__":

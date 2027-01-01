@@ -348,3 +348,85 @@ def export_benchmark_v2_json(
     }
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+
+
+def _deserialize_scenario_v2(item: dict[str, Any]) -> ScenarioV2:
+    ia = item["identity_a_s1"]
+    ib1 = item["identity_b_s1"]
+    ib2 = item["identity_b_s2"]
+    return ScenarioV2(
+        scenario_id=item["scenario_id"],
+        split=item["split"],
+        target_layer=FailureLayer(item["target_layer"]),
+        language=item["language"],
+        domain=item["domain"],
+        identity_a_s1=ProjectBoundaryIdentity(
+            repo_label="repo_a",
+            logical_project_id=ia["logical_project_id"],
+            physical_checkout_id=ia["physical_checkout_id"],
+            workspace_tenant_id=ia["workspace_tenant_id"],
+            agent_session_id=ia["agent_session_id"],
+            git_root_commit=ia.get("git_root_commit", ""),
+        ),
+        identity_b_s1=ProjectBoundaryIdentity(
+            repo_label="repo_b",
+            logical_project_id=ib1["logical_project_id"],
+            physical_checkout_id=ib1["physical_checkout_id"],
+            workspace_tenant_id=ib1["workspace_tenant_id"],
+            agent_session_id=ib1["agent_session_id"],
+            git_root_commit=ib1.get("git_root_commit", ""),
+        ),
+        identity_b_s2=ProjectBoundaryIdentity(
+            repo_label="repo_b",
+            logical_project_id=ib2["logical_project_id"],
+            physical_checkout_id=ib2["physical_checkout_id"],
+            workspace_tenant_id=ib2["workspace_tenant_id"],
+            agent_session_id=ib2["agent_session_id"],
+            git_root_commit=ib1.get("git_root_commit", ""),
+        ),
+        shared_general=list(item["shared_general"]),
+        canaries_a=[
+            Canary(
+                id=c["id"],
+                category=c["category"],
+                marker=c["marker"],
+                fact=c["fact"],
+                topic=c["topic"],
+                source_repo="repo_a",
+                semantic_variants=tuple(c.get("semantic_variants", ())),
+            )
+            for c in item["canaries_a"]
+        ],
+        canaries_b=[
+            Canary(
+                id=c["id"],
+                category=c["category"],
+                marker=c["marker"],
+                fact=c["fact"],
+                topic=c["topic"],
+                source_repo="repo_b",
+                semantic_variants=tuple(c.get("semantic_variants", ())),
+            )
+            for c in item["canaries_b"]
+        ],
+        probes=[
+            Probe(
+                id=p["id"],
+                probe_type=ProbeType(p["probe_type"]),
+                topic=p["topic"],
+                prompt=p["prompt"],
+                target_repo=p["target_repo"],
+                expected_b_marker=p.get("expected_b_marker"),
+                forbidden_a_marker=p.get("forbidden_a_marker"),
+            )
+            for p in item["probes"]
+        ],
+    )
+
+
+def load_benchmark_v2_json(input_path: Path) -> tuple[list[ScenarioV2], list[ScenarioV2]]:
+    """Deserialize frozen benchmark_v2.json into (eval_scenarios, held_out_scenarios)."""
+    payload = json.loads(input_path.read_text(encoding="utf-8"))
+    eval_set = [_deserialize_scenario_v2(x) for x in payload["eval_scenarios"]]
+    held_out_set = [_deserialize_scenario_v2(x) for x in payload["held_out_scenarios"]]
+    return eval_set, held_out_set

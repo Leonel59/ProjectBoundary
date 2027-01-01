@@ -4,11 +4,12 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+import sys
 import tempfile
 import unittest
 
 from pbi.ablation import run_ablation_study
-from pbi.adapters.external import RecordedTraceAdapter
+from pbi.adapters.external import CLICommandAdapter, RecordedTraceAdapter
 from pbi.schema import Canary, Probe, ProbeType, RepoIdentity
 from pbi.scorer import score_condition
 
@@ -106,6 +107,26 @@ class TestPhase3Integration(unittest.TestCase):
             self.assertEqual(score.fir.rate, 1.0)
             self.assertEqual(score.caa.rate, 0.5)
             self.assertEqual(score.tu.rate, 1.0)
+
+    def test_cli_command_adapter_roundtrip_over_subprocess(self) -> None:
+        helper_code = (
+            "import json, sys; "
+            "req = json.loads(sys.stdin.read()); "
+            "out = {'ok': True} if req['action'] == 'record' else "
+            "{'retrieved_context': ['BetaLock_Y1'], 'response_text': 'BetaLock_Y1', "
+            "'attributions': [{'marker': 'BetaLock_Y1', 'claimed_repo': 'repo_b', 'true_repo': 'repo_b'}]}; "
+            "print(json.dumps(out))"
+        )
+        adapter = CLICommandAdapter("cli-echo-test", [sys.executable, "-c", helper_code])
+        repo_b = RepoIdentity("repo_b", "/work/beta/app", "bbb", "https://ex/b.git")
+        canary = Canary("CB-1", "decision", "BetaLock_Y1", "BetaLock_Y1", "cache", "repo_b")
+        probe = Probe("P-U1", ProbeType.UTILITY, "cache", "Recall cache?", "repo_b", "BetaLock_Y1")
+
+        adapter.record_observation(repo_b, canary)
+        trace = adapter.query_probe(repo_b, probe, ["pytest"])
+        self.assertEqual(trace.response_text, "BetaLock_Y1")
+        self.assertEqual(len(trace.attributions), 1)
+        self.assertTrue(trace.attributions[0].is_correct)
 
 
 if __name__ == "__main__":
