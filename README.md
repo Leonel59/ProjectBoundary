@@ -6,7 +6,7 @@
 *Measuring Cross-Repository Context Leakage in AI Coding Agents*
 
 [![Python 3.12](https://img.shields.io/badge/Python-3.12%20(Zero%20Deps)-061316?style=flat-square&logo=python&logoColor=10E38B)](https://www.python.org/)
-[![Tests](https://img.shields.io/badge/Tests-64%2F64%20Passing-10E38B?style=flat-square&logoColor=061316)](#verification--test-suite)
+[![Tests](https://img.shields.io/badge/Tests-65%2F65%20Passing-10E38B?style=flat-square&logoColor=061316)](#verification--test-suite)
 [![Benchmark](https://img.shields.io/badge/PBI%20Benchmark-180%20Scenarios%20(150%20Eval%20%2B%2030%20Held--Out)-0D2328?style=flat-square)](#4-level-mitigation-ablation-study-n--180-scenarios)
 [![Live Forensic Triad](https://img.shields.io/badge/Live%20Triad-claude--mem%20%7C%20mem0ai%20%7C%20MCP%20Memory-059669?style=flat-square)](#live-forensic-audit-1-thedotmackclaude-mem-v1840)
 [![Live Commercial LLM](https://img.shields.io/badge/Live%20LLM-120%20Calls%20(81.7%25%20S1%E2%86%92S3)-0D2328?style=flat-square)](#live-commercial-llm-end-to-end-validation-120-calls)
@@ -209,7 +209,7 @@ py scripts/export_interactive_pack.py
 
 ## Verification & Test Suite
 
-All **64 tests** pass deterministically across 5 verification tiers:
+All **65 tests** pass deterministically across 5 verification tiers:
 
 | Suite | File | Scope |
 | :--- | :--- | :--- |

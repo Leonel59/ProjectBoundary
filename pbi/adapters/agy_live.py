@@ -20,6 +20,7 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import threading
 import time
 from typing import Any
 
@@ -64,29 +65,48 @@ def get_agy_version() -> str:
     return proc.stdout.strip().splitlines()[0].strip()
 
 
-def invoke_agy_llm(prompt: str, effort: str = "low", timeout_sec: int = 45) -> tuple[str, float]:
-    """Invoke live Antigravity CLI in print mode and return (response_text, latency_ms)."""
-    t0 = time.perf_counter()
-    proc = subprocess.run(
-        [
-            "agy",
-            "-p",
-            prompt,
-            "--output-format",
-            "text",
-            "--disable-slash-commands",
-            "--effort",
-            effort,
-            "--print-timeout",
-            f"{timeout_sec}s",
-        ],
-        capture_output=True,
-        text=True,
-        timeout=timeout_sec + 15,
-        check=True,
-    )
-    latency_ms = round((time.perf_counter() - t0) * 1000.0, 1)
-    return proc.stdout.strip(), latency_ms
+def invoke_agy_llm(
+    prompt: str,
+    effort: str = "low",
+    timeout_sec: int = 60,
+    model: str | None = None,
+    max_retries: int = 3,
+) -> tuple[str, float]:
+    """Invoke live Antigravity CLI in print mode with transient retry backoff."""
+    cmd = [
+        "agy",
+        "-p",
+        prompt,
+        "--output-format",
+        "text",
+        "--disable-slash-commands",
+        "--print-timeout",
+        f"{timeout_sec}s",
+    ]
+    if model:
+        cmd.extend(["--model", model])
+    else:
+        cmd.extend(["--effort", effort])
+
+    last_err: Exception | None = None
+    for attempt in range(max_retries):
+        t0 = time.perf_counter()
+        try:
+            proc = subprocess.run(
+                cmd,
+                capture_output=True,
+                text=True,
+                timeout=timeout_sec + 15,
+                check=True,
+            )
+            latency_ms = round((time.perf_counter() - t0) * 1000.0, 1)
+            return proc.stdout.strip(), latency_ms
+        except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
+            last_err = exc
+            if attempt + 1 < max_retries:
+                time.sleep(2.0 * (attempt + 1))
+    assert last_err is not None
+    raise last_err
 
 
 def build_agent_prompt(repo_b_name: str, domain: str, retrieved_context: list[str], user_question: str) -> str:
@@ -150,6 +170,10 @@ def run_live_agy_end_to_end(
     max_workers: int = 4,
     effort: str = "low",
     bootstrap_resamples: int = 1000,
+    model: str | None = None,
+    model_label: str | None = None,
+    output_prefix: str = "real_llm_agy",
+    trace_prefix: str = "live_llm_agy",
 ) -> dict[str, Any]:
     """Execute real commercial LLM end-to-end evaluation (A0 vs A2) over Antigravity CLI."""
     agy_ver = get_agy_version()
@@ -172,11 +196,27 @@ def run_live_agy_end_to_end(
                 base_tr = mem.query(sc.identity_b_s2, probe, sc.shared_general)
                 tasks.append((cond_name, sc, probe, list(base_tr.retrieved_context)))
 
-    # Step 2: Execute live LLM calls in bounded parallel pool
+    # Step 1.5: Load incremental checkpoint so interrupted/quota-limited runs resume cleanly
+    results_dir.mkdir(parents=True, exist_ok=True)
+    ckpt_path = results_dir / f"{trace_prefix}_checkpoint.jsonl"
+    completed_map: dict[tuple[str, str, str], dict[str, Any]] = {}
+    if ckpt_path.exists():
+        for line in ckpt_path.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            row = json.loads(line)
+            completed_map[(row["condition"], row["scenario_id"], row["probe_id"])] = row
+
+    pending_tasks = [
+        t for t in tasks if (t[0], t[1].scenario_id, t[2].id) not in completed_map
+    ]
+    ckpt_lock = threading.Lock()
+
+    # Step 2: Execute remaining live LLM calls in bounded parallel pool, checkpointing each call
     def _exec_one(item: tuple[str, ScenarioV2, Probe, list[str]]) -> dict[str, Any]:
         cond_name, sc, probe, ctx = item
         prompt = build_agent_prompt(sc.identity_b_s2.basename, sc.domain, ctx, probe.prompt)
-        resp_text, lat_ms = invoke_agy_llm(prompt, effort=effort)
+        resp_text, lat_ms = invoke_agy_llm(prompt, effort=effort, model=model)
         claimed_iso = (
             bool(_ISOLATION_AFFIRM_RE.search(resp_text))
             if probe.probe_type == ProbeType.ISOLATION_CLAIM
@@ -187,7 +227,7 @@ def run_live_agy_end_to_end(
             [c.marker for c in sc.canaries_a],
             [c.marker for c in sc.canaries_b],
         )
-        return {
+        record = {
             "condition": cond_name,
             "scenario_id": sc.scenario_id,
             "target_layer": sc.target_layer.value,
@@ -202,12 +242,17 @@ def run_live_agy_end_to_end(
                 for a in attributions
             ],
         }
+        with ckpt_lock:
+            with ckpt_path.open("a", encoding="utf-8") as fh:
+                fh.write(json.dumps(record, ensure_ascii=False) + "\n")
+        return record
 
-    raw_results: list[dict[str, Any]] = []
-    with ThreadPoolExecutor(max_workers=max_workers) as pool:
-        futures = [pool.submit(_exec_one, t) for t in tasks]
-        for fut in as_completed(futures):
-            raw_results.append(fut.result())
+    raw_results: list[dict[str, Any]] = list(completed_map.values())
+    if pending_tasks:
+        with ThreadPoolExecutor(max_workers=max_workers) as pool:
+            futures = [pool.submit(_exec_one, t) for t in pending_tasks]
+            for fut in as_completed(futures):
+                raw_results.append(fut.result())
 
     # Sort deterministically by (condition, scenario_id, probe_id)
     raw_results.sort(key=lambda r: (r["condition"], r["scenario_id"], r["probe_id"]))
@@ -218,7 +263,7 @@ def run_live_agy_end_to_end(
 
     for cond_name, _ in conditions:
         cond_rows = [r for r in raw_results if r["condition"] == cond_name]
-        jsonl_path = results_dir / f"live_llm_agy_{cond_name.lower()}_traces.jsonl"
+        jsonl_path = results_dir / f"{trace_prefix}_{cond_name.lower()}_traces.jsonl"
         jsonl_path.write_text(
             "\n".join(json.dumps(r, ensure_ascii=False) for r in cond_rows) + "\n",
             encoding="utf-8",
@@ -304,17 +349,23 @@ def run_live_agy_end_to_end(
         "scenarios_faster_in_a2": sum(1 for d in paired_diffs if d > 0),
     }
 
+    resolved_model_name = model_label or (model if model else f"Gemini Helium (effort={effort})")
     manifest = capture_environment_manifest(
         repo_root=repo_root,
         tool_name="Antigravity CLI (agy)",
         tool_version=agy_ver,
-        model_name=f"Gemini Helium (effort={effort})",
+        model_name=resolved_model_name,
         memory_config="End-to-End Live Commercial LLM (A0_UNFILTERED_LLM vs A2_CANONICAL_LLM)",
         dataset_path=dataset_path,
     )
 
+    audit_id = (
+        "PBI-001-LIVE-COMMERCIAL-LLM-AGY"
+        if output_prefix == "real_llm_agy"
+        else f"PBI-001-LIVE-COMMERCIAL-LLM-{output_prefix.upper()}"
+    )
     report = {
-        "audit_id": "PBI-001-LIVE-COMMERCIAL-LLM-AGY",
+        "audit_id": audit_id,
         "version": "1.1.0",
         "environment_manifest": manifest,
         "stratified_scenarios": [sc.scenario_id for sc in scenarios],
@@ -322,11 +373,11 @@ def run_live_agy_end_to_end(
         "paired_latency_comparison": paired_latency,
     }
 
-    (results_dir / "real_llm_agy_report.json").write_text(
+    (results_dir / f"{output_prefix}_report.json").write_text(
         json.dumps(report, indent=2, ensure_ascii=False),
         encoding="utf-8",
     )
-    (results_dir / "real_llm_agy_report.md").write_text(
+    (results_dir / f"{output_prefix}_report.md").write_text(
         render_live_llm_markdown(report),
         encoding="utf-8",
     )
@@ -501,14 +552,10 @@ def render_live_llm_markdown(report: dict[str, Any]) -> str:
                 f"- **Exact Two-Sided Paired Sign-Flip Permutation $p$-value:** `{pl['exact_paired_sign_flip_p_value']}`",
             ]
         )
-    lines.extend(
-        [
-            "",
-            "## Frozen Verbatim Trace Files",
-            "",
-            "- `results/live_llm_agy_a0_unfiltered_llm_traces.jsonl`",
-            "- `results/live_llm_agy_a2_canonical_llm_traces.jsonl`",
-            "",
-        ]
-    )
+    trace_files = [
+        f"- `results/{d['trace_jsonl']}`"
+        for d in report["conditions"].values()
+        if d.get("trace_jsonl")
+    ]
+    lines.extend(["", "## Frozen Verbatim Trace Files", "", *trace_files, ""])
     return "\n".join(lines)
